@@ -8,11 +8,11 @@
 }
 
 .main {
-  width: min(100%, 960px);
+  width: min(100% - 32px, 1180px);
   margin: 0 auto;
-  padding: 112px 14px 34px;
+  padding: 126px 0 52px;
   display: grid;
-  gap: 16px;
+  gap: 22px;
 }
 
 .hero,
@@ -81,36 +81,48 @@
   line-height: 1.55;
 }
 
-.statsGrid {
-  display: grid;
-  grid-template-columns: minmax(180px, 260px);
-  gap: 10px;
+.pageIntro {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 8px 0 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.11);
 }
 
-.statsGrid div {
-  border: 1px solid rgba(255, 255, 255, 0.11);
-  border-radius: 18px;
-  padding: 14px;
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.095), rgba(255, 255, 255, 0.04)),
-    rgba(23, 25, 31, 0.72);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+.introCopy {
+  min-width: 0;
 }
 
-.statsGrid span {
-  display: block;
-  color: rgba(255, 255, 255, 0.58);
+.introEyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #baffc7;
   font-size: 12px;
-  font-weight: 800;
+  font-weight: 900;
+  text-transform: uppercase;
 }
 
-.statsGrid strong {
-  display: block;
-  margin-top: 6px;
-  color: #eef6ee;
-  font-size: 22px;
+.introEyebrow svg {
+  width: 15px;
+  height: 15px;
+}
+
+.pageIntro h1 {
+  margin: 10px 0 0;
+  color: #f4f7f4;
+  font-size: 44px;
+  font-weight: 900;
   line-height: 1;
+}
+
+.pageIntro p {
+  max-width: 54ch;
+  margin: 10px 0 0;
+  color: rgba(255, 255, 255, 0.68);
+  font-size: 15px;
+  line-height: 1.55;
 }
 
 .sectionHead {
@@ -124,6 +136,13 @@
   margin: 0;
   font-size: 22px;
   line-height: 1.1;
+}
+
+.sectionHead p {
+  margin: 6px 0 0;
+  color: rgba(255, 255, 255, 0.56);
+  font-size: 13px;
+  line-height: 1.45;
 }
 
 .refreshBtn,
@@ -144,15 +163,14 @@
 }
 
 .refreshBtn {
-  width: 42px;
-  padding: 0;
+  min-width: 106px;
+  padding: 0 16px;
 }
 
 .heistList {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 300px));
-  justify-content: center;
-  gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 24px;
   align-items: stretch;
 }
 
@@ -204,8 +222,9 @@
 
 .heistSkeleton {
   position: relative;
-  width: min(100%, 300px);
-  height: 420px;
+  width: min(100%, 420px);
+  height: 480px;
+  justify-self: center;
   overflow: hidden;
   border-radius: 30px;
   border: 1px solid rgba(255, 255, 255, 0.1);
@@ -506,6 +525,71 @@
   padding: 18px;
   display: grid;
   gap: 14px;
+}
+
+@media (max-width: 680px) {
+  .main {
+    width: min(100% - 24px, 520px);
+    padding: 108px 0 36px;
+    gap: 18px;
+  }
+
+  .pageIntro {
+    align-items: flex-start;
+    padding-bottom: 18px;
+  }
+
+  .pageIntro h1 {
+    font-size: 36px;
+  }
+
+  .pageIntro p {
+    font-size: 14px;
+  }
+
+  .refreshBtn {
+    min-width: 42px;
+    width: 42px;
+    padding: 0;
+    flex: 0 0 auto;
+  }
+
+  .refreshBtn span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+
+  .heistList {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .promoPanel {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .promoForm {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 420px) {
+  .heistSkeleton {
+    height: 440px;
+  }
+}
+
+@media (max-width: 420px) {
+  .pageIntro h1 {
+    font-size: 32px;
+  }
+
+  .sectionHead h2 {
+    font-size: 20px;
+  }
 }
 
 .promoPanel {

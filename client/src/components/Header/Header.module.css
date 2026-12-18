@@ -184,6 +184,8 @@
 .alertList {
   max-height: min(448px, calc(100vh - 154px));
   overflow-y: auto;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
   padding: 8px;
 }
 

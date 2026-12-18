@@ -50,6 +50,7 @@ export function ToastProvider({ children }) {
             onClick={() => remove(t.id)}
             title="Click to dismiss"
           >
+            {t.type === "success" ? <span className={styles.particleBurst} aria-hidden="true">{Array.from({ length: 8 }, (_, index) => <i key={index} />)}</span> : null}
             <span className={styles.dot} />
             <span className={styles.msg}>{t.message}</span>
             <button className={styles.x} type="button" onClick={() => remove(t.id)} aria-label="Dismiss">

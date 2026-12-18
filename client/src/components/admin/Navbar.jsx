@@ -3,6 +3,7 @@ import { NavLink, useNavigate } from "react-router-dom";
 import styles from "./Navbar.module.css";
 import { getAdminProfile } from "../../lib/admin";
 import { clearAuthSession } from "../../lib/auth";
+import ThemeToggle from "../ui/ThemeToggle";
 
 // react-icons
 import {
@@ -114,6 +115,7 @@ export default function AdminNavbar({ admin: adminProp }) {
         </div>
 
         <div className={styles.right}>
+          <ThemeToggle />
           {admin ? (
             <div className={styles.adminBadge}>
               <div className={styles.avatar}>

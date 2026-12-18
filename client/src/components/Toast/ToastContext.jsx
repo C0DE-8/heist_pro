@@ -52,6 +52,7 @@ export function ToastProvider({ children }) {
       <div className={styles.toastContainer}>
         {toasts.map((t) => (
           <div key={t.id} className={`${styles.toast} ${styles[t.type]}`}>
+            {t.type === "success" ? <span className={styles.particleBurst} aria-hidden="true">{Array.from({ length: 8 }, (_, index) => <i key={index} />)}</span> : null}
             <div className={styles.icon}>
               {t.type === "success" && <FiCheckCircle />}
               {t.type === "error" && <FiAlertCircle />}

@@ -1,0 +1,12 @@
+.progress {
+  position: fixed;
+  z-index: 99999;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, #baffc7, #76a7ff);
+  box-shadow: 0 0 12px rgba(186, 255, 199, 0.52);
+  transform-origin: left center;
+  pointer-events: none;
+}

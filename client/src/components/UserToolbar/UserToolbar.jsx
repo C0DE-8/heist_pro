@@ -22,6 +22,7 @@ import {
   PackageCheck,
 } from "lucide-react";
 import styles from "./UserToolbar.module.css";
+import ThemeToggle from "../ui/ThemeToggle";
 import { imgUrl } from "../../lib/api";
 import { clearAuthSession, getStoredToken } from "../../lib/auth";
 import { COPUP_EVENTS } from "../../lib/copupEvents";
@@ -260,6 +261,7 @@ export default function UserToolbar() {
       <aside className={`${styles.drawer} ${open ? styles.drawerOpen : ""}`}>
         <div className={styles.drawerTop}>
           <div className={styles.drawerTitle}>Copup Heist</div>
+          <ThemeToggle />
           <button type="button" className={styles.iconBtn} onClick={() => setOpen(false)}>
             <X size={18} />
           </button>

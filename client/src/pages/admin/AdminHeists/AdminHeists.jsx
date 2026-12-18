@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import { NavLink, useLocation } from "react-router-dom";
 import {
   FaArchive,
@@ -315,6 +316,7 @@ function AdminHeistsPage() {
   const [selectedId, setSelectedId] = useState(null);
   const [questions, setQuestions] = useState([]);
   const [questionBank, setQuestionBank] = useState([]);
+  const [selectedBankQuestionIds, setSelectedBankQuestionIds] = useState([]);
   const [questionBankSummary, setQuestionBankSummary] = useState(null);
   const [contentBank, setContentBank] = useState([]);
   const [contentBankSummary, setContentBankSummary] = useState(null);
@@ -1148,6 +1150,48 @@ function AdminHeistsPage() {
     }
   };
 
+  const toggleBankQuestion = (questionId) => {
+    setSelectedBankQuestionIds((current) => current.includes(questionId)
+      ? current.filter((id) => id !== questionId)
+      : [...current, questionId]);
+  };
+
+  const toggleAllUnusedBankQuestions = () => {
+    const unusedIds = questionBank.filter((question) => question.usage_status === "unused").map((question) => question.id);
+    const allSelected = unusedIds.length > 0 && unusedIds.every((id) => selectedBankQuestionIds.includes(id));
+    setSelectedBankQuestionIds(allSelected ? [] : unusedIds);
+  };
+
+  const deleteSelectedBankQuestions = async () => {
+    const selectedIds = selectedBankQuestionIds.filter((id) =>
+      questionBank.some((question) => question.id === id && question.usage_status === "unused")
+    );
+    if (!selectedIds.length || busy) return;
+
+    const confirmed = await adminDialog.confirm({
+      title: `Delete ${selectedIds.length} questions?`,
+      message: "Selected unused questions will be permanently removed from the question bank.",
+      confirmLabel: "Delete selected",
+      tone: "danger",
+    });
+    if (!confirmed) return;
+
+    setBusy(true);
+    try {
+      const results = await Promise.allSettled(selectedIds.map((id) => deleteAdminQuestionBankQuestion(id)));
+      const deletedCount = results.filter((result) => result.status === "fulfilled").length;
+      const failedCount = results.length - deletedCount;
+      setSelectedBankQuestionIds([]);
+      await loadQuestionBank();
+      if (deletedCount) toast.success(`${formatNum(deletedCount)} question(s) deleted`);
+      if (failedCount) toast.error(`${formatNum(failedCount)} question(s) could not be deleted`);
+    } catch (err) {
+      toast.error(err?.response?.data?.message || "Unable to delete selected questions.");
+    } finally {
+      setBusy(false);
+    }
+  };
+
   const createContent = async (event) => {
     event.preventDefault();
     if (busy) return;
@@ -1840,6 +1884,9 @@ function AdminHeistsPage() {
                 <h2>Question bank</h2>
               </div>
               <div className={styles.inlineActions}>
+                <button type="button" className={styles.softBtn} onClick={toggleAllUnusedBankQuestions} disabled={busy || !questionBank.some((question) => question.usage_status === "unused")}>
+                  {questionBank.filter((question) => question.usage_status === "unused").length > 0 && questionBank.filter((question) => question.usage_status === "unused").every((question) => selectedBankQuestionIds.includes(question.id)) ? "Clear selection" : "Select unused"}
+                </button>
                 <button
                   type="button"
                   className={styles.primaryBtn}
@@ -1855,6 +1902,15 @@ function AdminHeistsPage() {
               </div>
             </div>
 
+            <AnimatePresence initial={false}>
+              {selectedBankQuestionIds.length ? (
+                <motion.div className={styles.selectionBar} initial={{ opacity: 0, y: -8, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -8, scale: 0.98 }} layout>
+                  <strong>{formatNum(selectedBankQuestionIds.length)} selected</strong>
+                  <button type="button" onClick={deleteSelectedBankQuestions} disabled={busy}><FaTrash /> Delete selected</button>
+                </motion.div>
+              ) : null}
+            </AnimatePresence>
+
             <div className={styles.metaGrid}>
               <div><span>Total</span><strong>{formatNum(questionBankSummary?.total)}</strong></div>
               <div><span>Unused</span><strong>{formatNum(questionBankSummary?.unused)}</strong></div>
@@ -1864,7 +1920,8 @@ function AdminHeistsPage() {
             <div className={styles.rowsWide}>
               {questionBank.length ? (
                 questionBank.map((question) => (
-                  <div className={styles.dataRow} key={question.id}>
+                  <motion.div layout className={`${styles.dataRow} ${styles.bankQuestionRow} ${selectedBankQuestionIds.includes(question.id) ? styles.dataRowSelected : ""}`} key={question.id} onTouchStart={(event) => { event.currentTarget.dataset.swipeStart = String(event.touches[0]?.clientX ?? ""); }} onTouchEnd={(event) => { const startX = Number(event.currentTarget.dataset.swipeStart); const endX = event.changedTouches[0]?.clientX; if (Number.isFinite(startX) && endX !== undefined && startX - endX > 70 && question.usage_status === "unused") toggleBankQuestion(question.id); delete event.currentTarget.dataset.swipeStart; }}>
+                    {question.usage_status === "unused" ? <input className={styles.bankQuestionCheck} type="checkbox" checked={selectedBankQuestionIds.includes(question.id)} onChange={() => toggleBankQuestion(question.id)} aria-label={`Select question ${question.question_text}`} /> : <span className={styles.bankQuestionCheckSpacer} />}
                     <span>
                       <strong>{question.question_text}</strong>
                       <small>
@@ -1881,7 +1938,7 @@ function AdminHeistsPage() {
                         </button>
                       ) : null}
                     </div>
-                  </div>
+                  </motion.div>
                 ))
               ) : (
                 <div className={styles.emptyState}>No bank questions yet.</div>
@@ -2432,10 +2489,13 @@ function AdminHeistsPage() {
         ) : null}
 
 	        {activeDetailHeist ? (
-	          <section
+            <motion.section
 	            className={`${styles.mobileActionBar} ${
 	              mobileActionAwake ? "" : styles.mobileActionBarIdle
 	            }`}
+              initial={{ opacity: 0, y: 12, scale: 0.96 }}
+              animate={{ opacity: mobileActionAwake ? 1 : 0.42, y: 0, scale: mobileActionAwake ? 1 : 0.985 }}
+              transition={{ type: "spring", stiffness: 360, damping: 28 }}
 	            style={
 	              mobileActionPosition
 	                ? {
@@ -2505,7 +2565,7 @@ function AdminHeistsPage() {
 	              <FaTrophy />
 	              <span>Finalize</span>
 	            </button>
-          </section>
+            </motion.section>
         ) : null}
           </>
         ) : null}

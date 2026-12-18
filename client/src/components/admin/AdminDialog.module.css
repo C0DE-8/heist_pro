@@ -79,8 +79,30 @@
 }
 
 .dangerBtn {
+  position: relative;
+  overflow: hidden;
   background: linear-gradient(135deg, #fb7185, #ef4444);
   color: #fff;
+}
+
+.holdProgress {
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  width: 0;
+  background: rgba(255, 255, 255, 0.86);
+}
+
+.holdProgressActive {
+  width: 100%;
+  transition: width 850ms linear;
+}
+
+.holdHint {
+  display: block;
+  margin-top: -7px;
+  color: rgba(255, 255, 255, 0.62);
+  font-size: 12px;
 }
 
 .confirmBtn:disabled,

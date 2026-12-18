@@ -19,7 +19,7 @@
 .items, .checkout { display: grid; gap: 14px; }
 .sortControl { justify-self: end; display: inline-flex; align-items: center; gap: 9px; color: rgba(255,255,255,.62); font-size: 13px; font-weight: 800; }
 .sortControl select { min-height: 38px; border: 1px solid rgba(255,255,255,.12); border-radius: 12px; padding: 0 10px; background: rgba(255,255,255,.075); color: #fff; font: inherit; }
-.item { display: grid; grid-template-columns: 112px 1fr auto; gap: 14px; align-items: center; border-radius: 24px; padding: 12px; }
+.item { display: grid; grid-template-columns: 112px 1fr auto; gap: 14px; align-items: center; border-radius: 24px; padding: 12px; touch-action: pan-y; }
 .item img { width: 112px; height: 96px; object-fit: cover; border-radius: 18px; }
 .item h2, .item p { margin: 4px 0; }
 .item p, .panel p { color: rgba(255,255,255,.64); line-height: 1.5; }
@@ -38,6 +38,9 @@
 .primary:disabled, .location button:disabled { opacity: .48; cursor: not-allowed; }
 .iconButton, .deleteAddress { border: none; width: 40px; height: 40px; display: inline-grid; place-items: center; border-radius: 50%; background: rgba(255,84,84,.1); color: #ffb8b8; cursor: pointer; }
 .empty, .error { padding: 28px; border-radius: 22px; text-align: center; }
+.empty { animation: emptyReveal 240ms ease both; }
+@keyframes emptyReveal { from { opacity: 0; transform: translateY(8px) scale(.99); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@media (prefers-reduced-motion: reduce) { .empty { animation: none; } }
 .empty svg { font-size: 34px; color: #baffc7; }
 .error { color: #ffb8b8; background: rgba(255,84,84,.08); border-color: rgba(255,84,84,.18); }
 .addresses { display: grid; gap: 10px; }

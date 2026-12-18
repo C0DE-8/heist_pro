@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { FaExclamationTriangle } from "react-icons/fa";
 import Modal from "../ui/Modal";
 import styles from "./AdminDialog.module.css";
@@ -18,9 +18,29 @@ export default function AdminDialog({ dialog, onCancel, onConfirm }) {
 
 function AdminDialogContent({ dialog, onCancel, onConfirm }) {
   const [value, setValue] = useState(dialog.initialValue ?? "");
+  const holdTimer = useRef(null);
+  const [holding, setHolding] = useState(false);
+
+  useEffect(() => () => window.clearTimeout(holdTimer.current), []);
 
   const isPrompt = dialog.kind === "prompt";
   const destructive = dialog.tone === "danger";
+
+  const startHold = () => {
+    if (!destructive) return;
+    window.clearTimeout(holdTimer.current);
+    setHolding(true);
+    holdTimer.current = window.setTimeout(() => {
+      setHolding(false);
+      onConfirm(true);
+    }, 850);
+  };
+
+  const cancelHold = () => {
+    window.clearTimeout(holdTimer.current);
+    holdTimer.current = null;
+    setHolding(false);
+  };
 
   return (
     <Modal
@@ -37,10 +57,21 @@ function AdminDialogContent({ dialog, onCancel, onConfirm }) {
           <button
             type="button"
             className={destructive ? styles.dangerBtn : styles.confirmBtn}
-            onClick={() => onConfirm(isPrompt ? value : true)}
+            onClick={(event) => {
+              if (!destructive || event.detail === 0) onConfirm(isPrompt ? value : true);
+            }}
+            onPointerDown={(event) => {
+              if (!destructive) return;
+              event.currentTarget.setPointerCapture(event.pointerId);
+              startHold();
+            }}
+            onPointerUp={cancelHold}
+            onPointerCancel={cancelHold}
+            onPointerLeave={cancelHold}
             disabled={isPrompt && dialog.required !== false && !String(value).trim()}
           >
             {dialog.confirmLabel || (destructive ? "Delete" : "Confirm")}
+            {destructive ? <span className={`${styles.holdProgress} ${holding ? styles.holdProgressActive : ""}`} /> : null}
           </button>
         </>
       }
@@ -51,6 +82,7 @@ function AdminDialogContent({ dialog, onCancel, onConfirm }) {
         </div>
         <div>
           {dialog.message ? <p>{dialog.message}</p> : null}
+          {destructive ? <small className={styles.holdHint}>Press and hold to confirm, or press Enter.</small> : null}
           {isPrompt ? (
             <label className={styles.field}>
               <span>{dialog.label || "Value"}</span>

@@ -63,6 +63,28 @@ button:not(:disabled):active {
   scale: 0.97;
 }
 
+input:not([type="checkbox"]):not([type="radio"]),
+select,
+textarea {
+  transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+input:not([type="checkbox"]):not([type="radio"]):focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  transform: translateY(-1px);
+}
+
+input:user-invalid,
+select:user-invalid,
+textarea:user-invalid {
+  border-color: rgba(255, 120, 120, 0.72);
+}
+
+html[data-copup-theme="contrast"] :is(button, input, select, textarea, a, [tabindex]:not([tabindex="-1"])) {
+  filter: contrast(1.12);
+}
+
 @media (max-width: 700px) {
   html {
     scrollbar-gutter: auto;
@@ -80,5 +102,17 @@ button:not(:disabled):active {
 
   button:not(:disabled):active {
     scale: 1;
+  }
+
+  input:not([type="checkbox"]):not([type="radio"]),
+  select,
+  textarea {
+    transition: none;
+  }
+
+  input:not([type="checkbox"]):not([type="radio"]):focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    transform: none;
   }
 }

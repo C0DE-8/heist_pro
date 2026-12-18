@@ -1,10 +1,9 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
-import { FiGift, FiRefreshCw } from "react-icons/fi";
+import { FiGift, FiRefreshCw, FiTarget } from "react-icons/fi";
 import Header from "../../components/Header/Header";
 import Footer from "../../components/Footer/Footer";
 import { useToast } from "../../components/Toast/ToastContext";
-import AnimatedNumber from "../../components/ui/AnimatedNumber";
 import {
   getAvailableHeists,
   getCopupJrBalance,
@@ -203,11 +202,16 @@ export default function Heist() {
       <Header />
 
       <main className={styles.main}>
-        <section className={styles.statsGrid}>
-          <div>
-            <span>Available</span>
-            <strong>{loading ? "..." : <AnimatedNumber value={available.length} />}</strong>
+        <section className={styles.pageIntro}>
+          <div className={styles.introCopy}>
+            <span className={styles.introEyebrow}><FiTarget /> Mission board</span>
+            <h1>Heist Arena</h1>
+            <p>Choose a mission, check the entry fee and prize, then make your run count.</p>
           </div>
+          <button type="button" onClick={loadHeists} className={styles.refreshBtn} disabled={loading} aria-label="Refresh heists" title="Refresh heists">
+            <FiRefreshCw />
+            <span>{loading ? "Loading" : "Refresh"}</span>
+          </button>
         </section>
 
         {error ? (
@@ -221,11 +225,9 @@ export default function Heist() {
 
         <section className={styles.sectionHead}>
           <div>
-            <h2>Available Heists</h2>
+            <h2>Open missions</h2>
+            <p>Entry cost and prize are shown on every mission.</p>
           </div>
-          <button type="button" onClick={loadHeists} className={styles.refreshBtn}>
-            <FiRefreshCw />
-          </button>
         </section>
 
         <section className={styles.heistList}>

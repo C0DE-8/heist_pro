@@ -4,6 +4,7 @@ import { BrowserRouter as Router, Navigate, Routes, Route } from "react-router-d
 import BackgroundMusic from "./components/BackgroundMusic/BackgroundMusic";
 import ActivityTracker from "./components/ActivityTracker";
 import SEO from "./components/SEO/SEO";
+import RouteProgress from "./components/ui/RouteProgress";
 
 
 // Auth Pages
@@ -74,6 +75,7 @@ export default function App() {
     <Router>
       <MotionConfig reducedMotion="user">
         <SEO />
+        <RouteProgress />
         <BackgroundMusic />
         <ActivityTracker />
         <Routes>

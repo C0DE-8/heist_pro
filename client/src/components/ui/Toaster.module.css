@@ -9,6 +9,7 @@
 }
 
 .toast{
+  position: relative;
   display: grid;
   grid-template-columns: 10px 1fr 34px;
   gap: 10px;
@@ -22,6 +23,44 @@
   backdrop-filter: blur(12px);
   cursor: pointer;
   animation: pop 160ms ease;
+}
+
+.particleBurst {
+  position: absolute;
+  left: 18px;
+  top: 18px;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.particleBurst i {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: rgba(170, 255, 120, 0.95);
+  animation: particleBurst 560ms ease-out both;
+}
+
+.particleBurst i:nth-child(1) { --particle-x: -12px; --particle-y: -12px; }
+.particleBurst i:nth-child(2) { --particle-x: 0px; --particle-y: -16px; }
+.particleBurst i:nth-child(3) { --particle-x: 12px; --particle-y: -11px; }
+.particleBurst i:nth-child(4) { --particle-x: 16px; --particle-y: 1px; }
+.particleBurst i:nth-child(5) { --particle-x: 11px; --particle-y: 12px; }
+.particleBurst i:nth-child(6) { --particle-x: -1px; --particle-y: 16px; }
+.particleBurst i:nth-child(7) { --particle-x: -13px; --particle-y: 10px; }
+.particleBurst i:nth-child(8) { --particle-x: -16px; --particle-y: 0px; }
+
+@keyframes particleBurst {
+  from { opacity: 1; transform: translate(0, 0) scale(0.7); }
+  to { opacity: 0; transform: translate(var(--particle-x), var(--particle-y)) scale(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .particleBurst i {
+    animation: none;
+  }
 }
 
 @keyframes pop{

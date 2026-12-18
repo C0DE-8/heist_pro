@@ -55,6 +55,12 @@
   100%{ transform: translateX(140%); }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .shimmer {
+    animation: none;
+  }
+}
+
 @media (max-width: 380px){
   .row{ grid-template-columns: 1fr; }
   .btnRow{ grid-template-columns: 1fr; }
