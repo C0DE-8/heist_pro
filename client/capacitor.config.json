@@ -1,0 +1,24 @@
+{
+  "appId": "top.copupbid.app",
+  "appName": "CopUp Bid",
+  "webDir": "dist",
+  "server": {
+    "url": "https://copupbid.top/login",
+    "cleartext": false
+  },
+  "plugins": {
+    "StatusBar": {
+      "overlaysWebView": false,
+      "backgroundColor": "#070B14",
+      "style": "DARK"
+    },
+    "PushNotifications": {
+      "presentationOptions": ["badge", "sound", "alert"]
+    },
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_copup",
+      "iconColor": "#39D98A",
+      "sound": "default"
+    }
+  }
+}
