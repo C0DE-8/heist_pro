@@ -85,6 +85,12 @@ const EMPTY_QUESTION = {
   sort_order: "1",
 };
 
+let questionRowSequence = 0;
+
+function createQuestionRow(overrides = {}) {
+  return { ...EMPTY_QUESTION, ...overrides, clientKey: ++questionRowSequence };
+}
+
 const EMPTY_CONTENT = {
   name: "",
   description: "",
@@ -302,6 +308,7 @@ function AdminHeistsPage() {
   const location = useLocation();
   const actionDragRef = useRef(null);
   const actionIdleTimerRef = useRef(null);
+  const draggedQuestionIndexRef = useRef(null);
 
   const [heists, setHeists] = useState([]);
   const [detailHeist, setDetailHeist] = useState(null);
@@ -334,10 +341,10 @@ function AdminHeistsPage() {
 
   const [createForm, setCreateForm] = useState(EMPTY_HEIST);
   const [editForm, setEditForm] = useState(EMPTY_HEIST);
-  const [questionRows, setQuestionRows] = useState([
-    { ...EMPTY_QUESTION, sort_order: "1" },
-    { ...EMPTY_QUESTION, sort_order: "2" },
-    { ...EMPTY_QUESTION, sort_order: "3" },
+  const [questionRows, setQuestionRows] = useState(() => [
+    createQuestionRow({ sort_order: "1" }),
+    createQuestionRow({ sort_order: "2" }),
+    createQuestionRow({ sort_order: "3" }),
   ]);
   const [taskForm, setTaskForm] = useState(EMPTY_TASK);
   const [contentForm, setContentForm] = useState(EMPTY_CONTENT);
@@ -834,10 +841,23 @@ function AdminHeistsPage() {
     );
   };
 
+  const reorderQuestionRows = (targetIndex) => {
+    const sourceIndex = draggedQuestionIndexRef.current;
+    draggedQuestionIndexRef.current = null;
+    if (sourceIndex === null || sourceIndex === targetIndex) return;
+
+    setQuestionRows((prev) => {
+      const next = [...prev];
+      const [moved] = next.splice(sourceIndex, 1);
+      next.splice(targetIndex, 0, moved);
+      return next.map((row, index) => ({ ...row, sort_order: String(index + 1) }));
+    });
+  };
+
   const addQuestionRow = () => {
     setQuestionRows((prev) => [
       ...prev,
-      { ...EMPTY_QUESTION, sort_order: String(prev.length + 1) },
+      createQuestionRow({ sort_order: String(prev.length + 1) }),
     ]);
   };
 
@@ -861,7 +881,7 @@ function AdminHeistsPage() {
 
     setQuestionRows(
       parsedRows.map((row, index) => ({
-        ...row,
+        ...createQuestionRow(row),
         sort_order: String(index + 1),
       }))
     );
@@ -895,7 +915,7 @@ function AdminHeistsPage() {
     try {
       await addAdminQuestionBankQuestions(payload);
       toast.success("Questions added to bank");
-      setQuestionRows([{ ...EMPTY_QUESTION, sort_order: String(questions.length + 1) }]);
+      setQuestionRows([createQuestionRow({ sort_order: String(questions.length + 1) })]);
       setBulkQuestionText("");
       setQuestionsModalOpen(false);
       await loadQuestionBank();
@@ -3047,7 +3067,22 @@ function AdminHeistsPage() {
               </div>
             </div>
             {questionRows.map((row, index) => (
-              <div className={styles.questionRow} key={`question-${index}`}>
+              <motion.div layout transition={{ type: "spring", stiffness: 360, damping: 30 }} className={styles.questionRow} key={row.clientKey} onDragOver={(event) => event.preventDefault()} onDrop={() => reorderQuestionRows(index)}>
+                <button
+                  type="button"
+                  className={styles.questionDragHandle}
+                  draggable={!busy}
+                  aria-label={`Drag to reorder question ${index + 1}`}
+                  title="Drag to reorder"
+                  onDragStart={(event) => {
+                    draggedQuestionIndexRef.current = index;
+                    event.dataTransfer.effectAllowed = "move";
+                    event.dataTransfer.setData("text/plain", String(index));
+                  }}
+                  onDragEnd={() => { draggedQuestionIndexRef.current = null; }}
+                >
+                  <FaGripVertical />
+                </button>
                 <input
                   value={row.question_text}
                   onChange={(event) => updateQuestion(index, "question_text", event.target.value)}
@@ -3069,7 +3104,7 @@ function AdminHeistsPage() {
                 <button type="button" onClick={() => removeQuestionRow(index)} disabled={questionRows.length <= 1 || busy}>
                   <FaTrash />
                 </button>
-              </div>
+              </motion.div>
             ))}
           </form>
         </Modal>

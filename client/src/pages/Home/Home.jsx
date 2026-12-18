@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import {
   FiCopy,
@@ -12,6 +13,7 @@ import {
 import Header from "../../components/Header/Header";
 import Footer from "../../components/Footer/Footer";
 import DailyCheckInPrompt from "../../components/DailyCheckInPrompt/DailyCheckInPrompt";
+import AnimatedNumber from "../../components/ui/AnimatedNumber";
 import { getStoredToken } from "../../lib/auth";
 import { getUserProfile } from "../../lib/users";
 import { isWalletHidden, setWalletHidden, WALLET_HIDE_KEY, WALLET_VISIBILITY_EVENT } from "../../lib/walletVisibility";
@@ -20,11 +22,6 @@ import styles from "./Home.module.css";
 import m1Img from "../../assets/m1.png";
 import m2Img from "../../assets/m2.png";
 import m4Img from "../../assets/m4.png";
-
-function formatNum(value) {
-  const n = Number(value);
-  return Number.isFinite(n) ? n.toLocaleString() : "0";
-}
 
 function shortText(value, start = 6, end = 4) {
   const text = String(value || "");
@@ -134,7 +131,7 @@ export default function Home() {
 
           <div className={styles.balanceRow}>
             <h1 className={styles.balance}>
-              {loading ? "..." : hideWallet ? "••••••" : `${formatNum(copPoints)} CP`}
+              {loading ? "..." : hideWallet ? "••••••" : <><AnimatedNumber value={copPoints} /> CP</>}
             </h1>
 
             <button
@@ -143,7 +140,17 @@ export default function Home() {
               onClick={toggleWalletVisibility}
               title={hideWallet ? "Show balance" : "Hide balance"}
             >
-              {hideWallet ? <FiEye /> : <FiEyeOff />}
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.span
+                  key={hideWallet ? "show" : "hide"}
+                  initial={{ opacity: 0, rotate: -35, scale: 0.72 }}
+                  animate={{ opacity: 1, rotate: 0, scale: 1 }}
+                  exit={{ opacity: 0, rotate: 35, scale: 0.72 }}
+                  transition={{ duration: 0.16 }}
+                >
+                  {hideWallet ? <FiEye /> : <FiEyeOff />}
+                </motion.span>
+              </AnimatePresence>
             </button>
           </div>
 

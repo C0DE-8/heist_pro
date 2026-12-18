@@ -1,4 +1,5 @@
 import React from "react";
+import { MotionConfig } from "framer-motion";
 import { BrowserRouter as Router, Navigate, Routes, Route } from "react-router-dom";
 import BackgroundMusic from "./components/BackgroundMusic/BackgroundMusic";
 import ActivityTracker from "./components/ActivityTracker";
@@ -71,10 +72,11 @@ import AdminProducts from "./pages/admin/AdminProducts/AdminProducts";
 export default function App() {
   return (
     <Router>
-      <SEO />
-      <BackgroundMusic />
-      <ActivityTracker />
-      <Routes>
+      <MotionConfig reducedMotion="user">
+        <SEO />
+        <BackgroundMusic />
+        <ActivityTracker />
+        <Routes>
         {/* ================= AUTH ROUTES ================= */}
         <Route path="/" element={<Landing />} />
         <Route path="/login" element={<Login />} />
@@ -237,7 +239,8 @@ export default function App() {
         {/* ================= 404 FALLBACK ================= */}
         <Route path="/coming-soon" element={<ComingSoon />} />
         <Route path="*" element={<NotFound />} />
-      </Routes>
+        </Routes>
+      </MotionConfig>
     </Router>
   );
 }

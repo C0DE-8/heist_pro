@@ -59,6 +59,10 @@ textarea {
   -webkit-tap-highlight-color: transparent;
 }
 
+button:not(:disabled):active {
+  scale: 0.97;
+}
+
 @media (max-width: 700px) {
   html {
     scrollbar-gutter: auto;
@@ -72,5 +76,9 @@ textarea {
 @media (prefers-reduced-motion: reduce) {
   html:focus-within {
     scroll-behavior: auto;
+  }
+
+  button:not(:disabled):active {
+    scale: 1;
   }
 }

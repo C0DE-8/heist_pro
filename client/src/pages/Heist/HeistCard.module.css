@@ -36,6 +36,7 @@
 .card::after {
   z-index: 3;
   background:
+    radial-gradient(260px circle at var(--spot-x, 22%) var(--spot-y, 18%), rgba(186, 255, 199, 0.18), transparent 72%),
     radial-gradient(circle at 22% 18%, rgba(132, 95, 255, 0.38), transparent 28%),
     radial-gradient(circle at 78% 8%, rgba(78, 205, 255, 0.34), transparent 26%);
   mix-blend-mode: screen;
@@ -294,6 +295,11 @@
     0 14px 28px rgba(0, 0, 0, 0.3),
     inset 0 -1px 0 rgba(0, 0, 0, 0.08);
   outline: none;
+}
+
+.button > span:first-child {
+  display: inline-flex;
+  align-items: center;
 }
 
 .button:active {

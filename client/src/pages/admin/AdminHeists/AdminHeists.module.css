@@ -1031,8 +1031,21 @@
 
 .questionRow {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 110px 82px 44px;
+  grid-template-columns: 38px minmax(0, 1fr) 110px 82px 44px;
   gap: 8px;
+  align-items: center;
+}
+
+.questionDragHandle {
+  min-height: 42px;
+  display: grid;
+  place-items: center;
+  cursor: grab;
+  touch-action: none;
+}
+
+.questionDragHandle:active {
+  cursor: grabbing;
 }
 
 .questionRow button,

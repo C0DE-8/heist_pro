@@ -29,11 +29,20 @@ export function ToastProvider({ children }) {
     }
   }, [removeToast]);
 
+  const pushActionToast = useCallback((message, actionLabel, onAction, duration = 5000) => {
+    const id = ++idCounter;
+    setToasts((prev) => [...prev, { id, type: "info", message, actionLabel, onAction }]);
+    if (duration !== 0) {
+      setTimeout(() => removeToast(id), duration);
+    }
+  }, [removeToast]);
+
   const api = useMemo(() => ({
     success: (msg, duration) => pushToast("success", msg, duration),
     error: (msg, duration) => pushToast("error", msg, duration),
     info: (msg, duration) => pushToast("info", msg, duration),
-  }), [pushToast]);
+    action: (msg, label, onAction, duration) => pushActionToast(msg, label, onAction, duration),
+  }), [pushActionToast, pushToast]);
 
   return (
     <ToastContext.Provider value={api}>
@@ -51,8 +60,23 @@ export function ToastProvider({ children }) {
 
             <div className={styles.message}>{t.message}</div>
 
+            {t.actionLabel ? (
+              <button
+                type="button"
+                className={styles.action}
+                onClick={async () => {
+                  removeToast(t.id);
+                  await t.onAction?.();
+                }}
+              >
+                {t.actionLabel}
+              </button>
+            ) : null}
+
             <button
+              type="button"
               className={styles.close}
+              aria-label="Dismiss notification"
               onClick={() => removeToast(t.id)}
             >
               <FiX />

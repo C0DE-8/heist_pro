@@ -68,6 +68,10 @@
   cursor: pointer;
 }
 
+.eyeBtn > span {
+  display: inline-flex;
+}
+
 .topActionRow {
   display: flex;
   justify-content: center;

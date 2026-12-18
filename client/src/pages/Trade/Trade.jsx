@@ -1,5 +1,6 @@
 // src/pages/Trade/Trade.jsx
 import React, { useCallback, useEffect, useMemo, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import styles from "./Trade.module.css";
 import Header from "../../components/Header/Header";
 import Footer from "../../components/Footer/Footer";
@@ -56,6 +57,12 @@ function maskWallet(w) {
   return `${s.slice(0, 6)}...${s.slice(-6)}`;
 }
 
+const tabPanelVariants = {
+  enter: (direction) => ({ opacity: 0, x: direction > 0 ? 22 : -22 }),
+  center: { opacity: 1, x: 0 },
+  exit: (direction) => ({ opacity: 0, x: direction > 0 ? -22 : 22 }),
+};
+
 export default function Trade() {
   const isProd =
     (typeof import.meta !== "undefined" &&
@@ -87,6 +94,7 @@ export default function Trade() {
 
   // tabs
   const [tab, setTab] = useState("send"); // send | history
+  const [tabDirection, setTabDirection] = useState(1);
 
   // send form
   const [recipientWallet, setRecipientWallet] = useState("");
@@ -186,6 +194,12 @@ export default function Trade() {
 
   const txCount = transactions.length;
 
+  const changeTab = (nextTab) => {
+    if (nextTab === tab) return;
+    setTabDirection(nextTab === "history" ? 1 : -1);
+    setTab(nextTab);
+  };
+
   /* ---------------- actions ---------------- */
 
   const copyMyWallet = useCallback(async () => {
@@ -250,6 +264,7 @@ export default function Trade() {
 
       // refresh profile + tx
       await Promise.all([fetchProfile(), fetchTransactions()]);
+      setTabDirection(1);
       setTab("history");
     } catch (e) {
       const server = e?.response?.data || {};
@@ -378,8 +393,9 @@ export default function Trade() {
               </div>
 
               <div className={styles.heroActions}>
-                <button type="button" className={styles.btnPrimary} onClick={onRefresh} disabled={loading} aria-label="Refresh trade" title="Refresh trade">
+                <button type="button" className={`${styles.btnPrimary} ${styles.refreshButton}`} onClick={onRefresh} disabled={loading} aria-label="Refresh trade" title="Refresh trade">
                   <FiRefreshCw />
+                  <span className={styles.refreshLabel}>Refresh</span>
                 </button>
 
                 <button
@@ -400,20 +416,25 @@ export default function Trade() {
             ) : null}
 
             {/* tabs */}
-            <div className={styles.tabs}>
+            <div className={styles.tabs} role="tablist" aria-label="Trade views">
+              <motion.span className={styles.tabIndicator} animate={{ left: tab === "send" ? 5 : "calc(50% + 1.5px)" }} transition={{ type: "spring", stiffness: 420, damping: 34 }} aria-hidden="true" />
               <button
                 type="button"
                 className={tab === "send" ? styles.tabActive : styles.tab}
-                onClick={() => setTab("send")}
+                role="tab"
+                aria-selected={tab === "send"}
+                onClick={() => changeTab("send")}
               >
-                <FiSend style={{ marginRight: 8 }} /> Send
+                <motion.span animate={{ rotate: tab === "send" ? 0 : -12, scale: tab === "send" ? 1 : 0.94 }} transition={{ type: "spring", stiffness: 420, damping: 24 }}><FiSend style={{ marginRight: 8 }} /></motion.span> Send
               </button>
               <button
                 type="button"
                 className={tab === "history" ? styles.tabActive : styles.tab}
-                onClick={() => setTab("history")}
+                role="tab"
+                aria-selected={tab === "history"}
+                onClick={() => changeTab("history")}
               >
-                <FiClock style={{ marginRight: 8 }} /> History
+                <motion.span animate={{ rotate: tab === "history" ? 0 : 12, scale: tab === "history" ? 1 : 0.94 }} transition={{ type: "spring", stiffness: 420, damping: 24 }}><FiClock style={{ marginRight: 8 }} /></motion.span> History
               </button>
             </div>
           </div>
@@ -443,7 +464,18 @@ export default function Trade() {
             </div>
           ) : loading ? (
             <SkeletonGrid count={6} />
-          ) : tab === "send" ? (
+          ) : (
+            <AnimatePresence initial={false} mode="sync" custom={tabDirection}>
+              <motion.div
+                key={tab}
+                custom={tabDirection}
+                variants={tabPanelVariants}
+                initial="enter"
+                animate="center"
+                exit="exit"
+                transition={{ duration: 0.2, ease: "easeOut" }}
+              >
+          {tab === "send" ? (
             <div className={styles.gridTwo}>
               <div className={styles.card}>
                 <div className={styles.cardHeader}>
@@ -648,6 +680,9 @@ export default function Trade() {
                 </div>
               )}
             </div>
+          )}
+              </motion.div>
+            </AnimatePresence>
           )}
         </div>
       </section>

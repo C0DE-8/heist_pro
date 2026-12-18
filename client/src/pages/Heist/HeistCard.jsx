@@ -1,4 +1,5 @@
 import React from "react";
+import { motion, useSpring } from "framer-motion";
 import { FiEye, FiLock, FiPlay, FiPlus } from "react-icons/fi";
 import styles from "./HeistCard.module.css";
 import { imgUrl } from "../../lib/api";
@@ -67,6 +68,8 @@ function getHeistUiState(heist, isLocked) {
 }
 
 export default function HeistCard({ heist, onAction, isBusy }) {
+  const magneticX = useSpring(0, { stiffness: 320, damping: 22 });
+  const magneticY = useSpring(0, { stiffness: 320, damping: 22 });
   const isProduct = heist?.reward_type === "product";
   const imageSrc = isProduct && heist?.product?.primary_image ? imgUrl(heist.product.primary_image) : heist?.image || DEFAULT_HEIST_IMAGE;
   const title = heist?.name || "Heist";
@@ -85,8 +88,27 @@ export default function HeistCard({ heist, onAction, isBusy }) {
     event.currentTarget.src = DEFAULT_HEIST_IMAGE;
   };
 
+  const trackSpotlight = (event) => {
+    if (event.pointerType !== "mouse") return;
+    const bounds = event.currentTarget.getBoundingClientRect();
+    event.currentTarget.style.setProperty("--spot-x", `${event.clientX - bounds.left}px`);
+    event.currentTarget.style.setProperty("--spot-y", `${event.clientY - bounds.top}px`);
+  };
+
+  const moveActionButton = (event) => {
+    if (event.pointerType !== "mouse") return;
+    const bounds = event.currentTarget.getBoundingClientRect();
+    magneticX.set((event.clientX - bounds.left - bounds.width / 2) * 0.12);
+    magneticY.set((event.clientY - bounds.top - bounds.height / 2) * 0.12);
+  };
+
+  const resetActionButton = () => {
+    magneticX.set(0);
+    magneticY.set(0);
+  };
+
   return (
-    <article className={styles.card}>
+    <article className={styles.card} onPointerMove={trackSpotlight}>
       <img
         className={styles.image}
         src={imageSrc}
@@ -119,15 +141,25 @@ export default function HeistCard({ heist, onAction, isBusy }) {
             </div>
           </div>
 
-          <button
+          <motion.button
             type="button"
             className={styles.button}
             onClick={() => onAction?.(heist)}
             disabled={isBusy || action.disabled}
+            style={{ x: magneticX, y: magneticY }}
+            onPointerMove={moveActionButton}
+            onPointerLeave={resetActionButton}
           >
-            <ActionIcon />
+            <motion.span
+              key={`${action.label}-${isBusy}`}
+              initial={{ opacity: 0, scale: 0.7, rotate: -25 }}
+              animate={{ opacity: 1, scale: 1, rotate: 0 }}
+              transition={{ type: "spring", stiffness: 420, damping: 22 }}
+            >
+              <ActionIcon />
+            </motion.span>
             <span>{isBusy ? "Please wait" : action.label}</span>
-          </button>
+          </motion.button>
         </div>
       </div>
     </article>

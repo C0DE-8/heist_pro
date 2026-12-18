@@ -4,6 +4,7 @@ import { FiGift, FiRefreshCw } from "react-icons/fi";
 import Header from "../../components/Header/Header";
 import Footer from "../../components/Footer/Footer";
 import { useToast } from "../../components/Toast/ToastContext";
+import AnimatedNumber from "../../components/ui/AnimatedNumber";
 import {
   getAvailableHeists,
   getCopupJrBalance,
@@ -205,7 +206,7 @@ export default function Heist() {
         <section className={styles.statsGrid}>
           <div>
             <span>Available</span>
-            <strong>{loading ? "..." : formatNum(available.length)}</strong>
+            <strong>{loading ? "..." : <AnimatedNumber value={available.length} />}</strong>
           </div>
         </section>
 
