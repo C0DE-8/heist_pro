@@ -10,7 +10,7 @@ html[data-admin-theme] {
   --admin-soft: var(--color-background-muted);
   --admin-panel: var(--color-background-surface);
   --admin-bg: var(--color-background-body);
-  --admin-shadow: 0 2px 5px #0002;
+  --admin-shadow: var(--brand-shadow);
   --admin-header-height: 0px;
   --admin-rail: 218px;
   scroll-padding-top: calc(var(--admin-header-height) + 12px);
@@ -18,7 +18,6 @@ html[data-admin-theme] {
 
 html[data-admin-theme="light"] {
   color-scheme: light;
-  --admin-shadow: 0 2px 5px #132f5108;
 }
 
 html[data-admin-theme] body {
@@ -30,7 +29,7 @@ html[data-admin-theme] body {
 html[data-admin-theme] main {
   min-width: 0;
   overflow-wrap: anywhere;
-  padding-top: clamp(18px, 2vw, 32px);
+  padding-top: clamp(var(--space-5), 2vw, var(--space-8));
 }
 
 html[data-admin-theme] main > * { min-width: 0; }

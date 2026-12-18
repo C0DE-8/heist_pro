@@ -21,24 +21,24 @@
 .main {
   width: min(980px, 100%);
   margin: 0 auto;
-  padding: 112px 14px 34px;
+  padding: 112px var(--space-4) 36px;
   display: grid;
-  gap: 14px;
+  gap: var(--space-3);
 }
 
 .backBtn {
   border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--color-background-muted);
   color: #ffffff;
   border-radius: 999px;
   width: fit-content;
   height: 42px;
-  padding: 0 14px;
+  padding: 0 var(--space-4);
   font-weight: 800;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: var(--space-2);
   cursor: pointer;
 }
 
@@ -56,9 +56,9 @@
 .gameHud {
   display: grid;
   grid-template-columns: auto 1fr;
-  gap: 10px;
+  gap: var(--space-2);
   align-items: center;
-  padding: 10px;
+  padding: var(--space-3);
 }
 
 .avatarBtn {
@@ -68,10 +68,10 @@
   font: inherit;
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 10px 12px;
-  border-radius: 18px;
-  background: rgba(255, 255, 255, 0.06);
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border-radius: var(--brand-control);
+  background: var(--color-background-muted);
   color: var(--game-text);
   min-width: 0;
 }
@@ -88,7 +88,7 @@
   height: 42px;
   display: grid;
   place-items: center;
-  border-radius: 14px;
+  border-radius: var(--brand-control);
   background: linear-gradient(180deg, rgba(180, 146, 255, 0.22), rgba(118, 231, 255, 0.12));
   font-size: 1.2rem;
   font-weight: 950;
@@ -112,7 +112,7 @@
 
 .avatarSub {
   display: block;
-  margin-top: 2px;
+  margin-top: var(--space-1);
   color: var(--game-muted);
   font-size: 0.74rem;
   white-space: nowrap;
@@ -121,18 +121,18 @@
 .hudStats {
   display: flex;
   justify-content: center;
-  gap: 8px;
+  gap: var(--space-2);
   flex-wrap: wrap;
 }
 
 .hudPill {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 10px 12px;
+  gap: var(--space-2);
+  padding: var(--space-3);
   border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--color-background-muted);
   font-size: 0.86rem;
   min-width: 0;
   white-space: nowrap;
@@ -334,14 +334,14 @@
   height: 10px;
   border-radius: 999px;
   overflow: hidden;
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--color-background-muted);
   box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.3);
 }
 
 .enemyMiniFill {
   width: 0;
   height: 100%;
-  background: linear-gradient(90deg, #76e7ff, #61f6b5);
+  background: linear-gradient(90deg, var(--color-accent), var(--color-accent));
   transition: width 0.3s ease;
 }
 
@@ -353,7 +353,7 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  padding: 8px 12px;
+  padding: var(--space-2) var(--space-3);
   border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, 0.08);
   background: rgba(8, 11, 25, 0.68);
@@ -415,7 +415,7 @@
 .sprite {
   width: 84px;
   height: 84px;
-  border-radius: 28px;
+  border-radius: var(--brand-radius);
   display: grid;
   place-items: center;
   font-size: 4.2rem;
@@ -444,11 +444,11 @@
   letter-spacing: 0.08em;
   pointer-events: none;
   z-index: 8;
-  padding: 9px 12px;
+  padding: var(--space-2) var(--space-3);
   border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, 0.12);
   background: rgba(8, 11, 25, 0.7);
-  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.25);
+  box-shadow: var(--brand-shadow);
 }
 
 .playerEffect {
@@ -492,14 +492,14 @@
 }
 
 .gamePanel {
-  padding: 14px;
+  padding: var(--space-4);
 }
 
 .promptHead {
   display: flex;
   justify-content: center;
   align-items: center;
-  margin-bottom: 12px;
+  margin-bottom: var(--space-3);
   text-align: center;
 }
 
@@ -520,7 +520,7 @@
 }
 
 .promptCopy {
-  margin: 6px 0 0;
+  margin: var(--space-2) 0 0;
   color: var(--game-muted);
   font-size: 0.88rem;
   line-height: 1.4;
@@ -530,7 +530,7 @@
   position: relative;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(8px, 2.2vw, 12px);
+  gap: clamp(var(--space-2), 2.2vw, var(--space-3));
   align-items: stretch;
 }
 
@@ -563,7 +563,7 @@
   transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
   isolation: isolate;
   display: block;
-  padding: 12px;
+  padding: var(--space-3);
 }
 
 .playCard::before {
@@ -696,7 +696,7 @@
   display: flex;
   flex-direction: column;
   justify-content: end;
-  gap: 8px;
+  gap: var(--space-2);
   padding-top: 36px;
 }
 
@@ -704,12 +704,12 @@
   display: inline-flex;
   align-items: center;
   width: fit-content;
-  padding: 6px 10px;
+  padding: var(--space-2) var(--space-3);
   border-radius: 999px;
   font-size: 0.68rem;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--color-background-muted);
   border: 1px solid rgba(255, 255, 255, 0.1);
   color: rgba(255, 255, 255, 0.88);
 }
@@ -733,10 +733,10 @@
   margin-top: auto;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--space-1);
   width: fit-content;
-  padding: 7px 10px;
-  border-radius: 12px;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--brand-control);
   background: rgba(255, 214, 103, 0.1);
   border: 1px solid rgba(255, 214, 103, 0.18);
   color: #ffde7e;
@@ -746,12 +746,12 @@
 
 .errorBox {
   border-color: rgba(255, 84, 84, 0.18);
-  padding: 18px;
+  padding: var(--space-5);
   color: var(--color-text-error);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: var(--space-2);
 }
 
 .errorBox button {
@@ -759,8 +759,8 @@
   background: var(--color-error);
   color: var(--color-on-error);
   color: #ffffff;
-  padding: 10px 14px;
-  border-radius: 12px;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--brand-control);
   cursor: pointer;
   font-weight: 800;
 }
@@ -848,14 +848,14 @@
 @media (max-width: 760px) {
   .main {
     width: 100%;
-    padding: 104px 12px 28px;
+    padding: 104px var(--space-3) var(--space-7);
   }
 }
 
 @media (max-width: 620px) {
   .gameHud {
     grid-template-columns: 1fr;
-    gap: 8px;
+    gap: var(--space-2);
   }
 
   .hudStats {
@@ -883,7 +883,7 @@
   .sprite {
     width: 68px;
     height: 68px;
-    border-radius: 22px;
+    border-radius: var(--brand-radius);
     font-size: 3.3rem;
   }
 }
@@ -895,16 +895,17 @@
 
   .twoCard {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
+    gap: var(--space-2);
   }
 
   .gamePanel {
-    padding: 10px;
+    padding: var(--space-3);
   }
 
   .playCard {
-    border-radius: 16px;
-    padding: 8px;
+    border-radius: var(--brand-radius);
+    --panel-inset: var(--space-2);
+    padding: var(--panel-inset);
   }
 
   .cardCorner {
@@ -923,12 +924,12 @@
   }
 
   .cardBody {
-    gap: 6px;
-    padding-top: 30px;
+    gap: var(--space-1);
+    padding-top: var(--space-8);
   }
 
   .cardTag {
-    padding: 5px 8px;
+    padding: var(--space-1) var(--space-2);
     font-size: 0.56rem;
   }
 
@@ -943,8 +944,8 @@
   }
 
   .cardPrice {
-    padding: 6px 8px;
-    border-radius: 10px;
+    padding: var(--space-2);
+    border-radius: var(--radius-small);
     font-size: 0.66rem;
   }
 }
@@ -971,5 +972,5 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 14px;
+  gap: var(--space-3);
 }

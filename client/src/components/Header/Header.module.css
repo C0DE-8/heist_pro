@@ -18,16 +18,16 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: var(--space-3);
 
-  padding: 14px 0;
+  padding: var(--space-4) 0;
 }
 
 /* brand */
 .brand {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--space-2);
 
   text-decoration: none;
   color: var(--color-text-primary);
@@ -41,13 +41,13 @@
   border-radius: 999px;
   flex: 0 0 auto;
 
-  border: 1px solid rgba(186, 255, 199, 0.26);
-  box-shadow: 0 10px 28px rgba(57, 217, 138, 0.15);
+  border: 1px solid color-mix(in srgb, var(--color-accent) 26%, transparent);
+  box-shadow: var(--brand-shadow);
 }
 
 .brandText {
   display: grid;
-  gap: 2px;
+  gap: var(--space-1);
   min-width: 0;
 }
 
@@ -75,7 +75,7 @@
 .actions {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--space-2);
   flex: 0 0 auto;
 }
 
@@ -89,7 +89,7 @@
   width: 40px;
   height: 40px;
   border: 1px solid var(--color-border);
-  border-radius: 16px;
+  border-radius: var(--brand-control);
   display: grid;
   place-items: center;
   color: var(--color-accent);
@@ -102,7 +102,7 @@
 .alertBtn:hover,
 .alertBtnActive {
   transform: translateY(-1px);
-  border-color: rgba(186, 255, 199, 0.34);
+  border-color: color-mix(in srgb, var(--color-accent) 34%, transparent);
 }
 
 .alertCount {
@@ -111,7 +111,7 @@
   right: -5px;
   min-width: 18px;
   height: 18px;
-  padding: 0 5px;
+  padding: 0 var(--space-1);
   border-radius: 999px;
   display: inline-flex;
   align-items: center;
@@ -130,7 +130,7 @@
   width: min(380px, calc(100vw - 24px));
   max-height: min(520px, calc(100vh - 92px));
   overflow: hidden;
-  border-radius: 18px;
+  border-radius: var(--brand-radius);
   background: var(--color-background-surface);
   border: 1px solid var(--color-border);
   box-shadow: var(--brand-shadow);
@@ -141,21 +141,21 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding: 12px;
+  gap: var(--space-3);
+  padding: var(--space-3);
   border-bottom: 1px solid var(--color-border);
   color: var(--color-text-primary);
 }
 
 .alertPanelTop button {
-  border: 1px solid rgba(186, 255, 199, 0.18);
+  border: 1px solid color-mix(in srgb, var(--color-accent) 18%, transparent);
   background: var(--color-accent-muted);
   color: var(--color-accent);
   border-radius: 999px;
-  padding: 6px 9px;
+  padding: var(--space-2);
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: var(--space-1);
   font-weight: 800;
   cursor: pointer;
 }
@@ -170,7 +170,7 @@
   overflow-y: auto;
   overscroll-behavior-y: contain;
   -webkit-overflow-scrolling: touch;
-  padding: 8px;
+  padding: var(--space-2);
 }
 
 .alertItem {
@@ -180,9 +180,9 @@
   color: var(--color-text-primary);
   display: grid;
   grid-template-columns: 34px 1fr;
-  gap: 10px;
-  padding: 12px;
-  border-radius: 12px;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border-radius: var(--brand-control);
   text-align: left;
   cursor: pointer;
 }
@@ -193,7 +193,7 @@
 
 .alertItemUnread {
   background: var(--color-accent-muted);
-  border-color: rgba(186, 255, 199, 0.16);
+  border-color: color-mix(in srgb, var(--color-accent) 16%, transparent);
 }
 
 .alertIcon {
@@ -204,13 +204,13 @@
   place-items: center;
   color: var(--color-accent);
   background: var(--color-accent-muted);
-  border: 1px solid rgba(186, 255, 199, 0.18);
+  border: 1px solid color-mix(in srgb, var(--color-accent) 18%, transparent);
 }
 
 .alertText {
   min-width: 0;
   display: grid;
-  gap: 3px;
+  gap: var(--space-1);
 }
 
 .alertText strong {
@@ -231,7 +231,7 @@
 }
 
 .emptyAlerts {
-  padding: 18px 10px;
+  padding: var(--space-5) var(--space-3);
   text-align: center;
   color: var(--color-text-secondary);
   font-size: 13px;
@@ -244,7 +244,7 @@
   z-index: 1200;
   display: grid;
   place-items: center;
-  padding: 18px;
+  padding: var(--space-5);
   background: rgba(0, 0, 0, 0.56);
   backdrop-filter: blur(4px);
   -webkit-backdrop-filter: blur(4px);
@@ -254,14 +254,14 @@
   position: relative;
   width: min(380px, 100%);
   border-radius: var(--brand-radius);
-  padding: 26px 22px 22px;
+  padding: var(--space-7) var(--space-6) var(--space-6);
   text-align: center;
   color: var(--color-text-primary);
   background:
-    linear-gradient(180deg, rgba(186, 255, 199, 0.16), rgba(255, 255, 255, 0.055)),
+    linear-gradient(180deg, color-mix(in srgb, var(--color-accent) 16%, transparent), rgba(255, 255, 255, 0.055)),
     rgba(12, 15, 21, 0.96);
-  border: 1px solid rgba(186, 255, 199, 0.24);
-  box-shadow: 0 26px 70px rgba(0, 0, 0, 0.42);
+  border: 1px solid color-mix(in srgb, var(--color-accent) 24%, transparent);
+  box-shadow: var(--brand-shadow);
 }
 
 .winClose {
@@ -282,13 +282,13 @@
 .winIcon {
   width: 62px;
   height: 62px;
-  margin: 0 auto 14px;
+  margin: 0 auto var(--space-4);
   border-radius: 999px;
   display: grid;
   place-items: center;
   color: #18210d;
   background: linear-gradient(180deg, #d9f99d, #90c872);
-  box-shadow: 0 16px 34px rgba(144, 200, 114, 0.28);
+  box-shadow: var(--brand-shadow);
 }
 
 .winPopup p {
@@ -300,7 +300,7 @@
 }
 
 .winPopup h2 {
-  margin: 6px 0 12px;
+  margin: var(--space-2) 0 var(--space-3);
   font-size: 24px;
   line-height: 1.15;
   letter-spacing: 0;
@@ -311,16 +311,16 @@
   color: var(--color-accent);
   font-size: 26px;
   line-height: 1.1;
-  margin-bottom: 18px;
+  margin-bottom: var(--space-5);
 }
 
 .winBtn {
   width: 100%;
   height: 42px;
-  border: 1px solid rgba(186, 255, 199, 0.34);
-  border-radius: 14px;
-  background: linear-gradient(180deg, #5b6e4a 0%, #445337 100%);
-  color: var(--color-text-primary);
+  border: 1px solid color-mix(in srgb, var(--color-accent) 34%, transparent);
+  border-radius: var(--brand-control);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
   font-weight: 800;
   cursor: pointer;
 }
@@ -332,7 +332,7 @@
   justify-content: center;
 
   height: 38px;
-  padding: 0 14px;
+  padding: 0 var(--space-4);
   border-radius: 999px;
   font-weight: 800;
   text-decoration: none;
@@ -345,7 +345,7 @@
 
 .loginBtn {
   border: 1px solid var(--color-border);
-  background: rgba(255, 255, 255, 0.1);
+  background: var(--color-background-muted);
   color: var(--color-text-primary);
 }
 
@@ -354,15 +354,15 @@
 }
 
 .joinBtn {
-  border: 1px solid rgba(186, 255, 199, 0.34);
-  color: var(--color-text-primary);
-  background: linear-gradient(180deg, #5b6e4a 0%, #445337 100%);
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+  border: 1px solid color-mix(in srgb, var(--color-accent) 34%, transparent);
+  color: var(--color-on-accent);
+  background: var(--color-accent);
+  box-shadow: var(--brand-shadow);
 }
 
 .joinBtn:hover {
   background: linear-gradient(180deg, #647a51 0%, #4b5d3c 100%);
-  border-color: rgba(186, 255, 199, 0.5);
+  border-color: color-mix(in srgb, var(--color-accent) 50%, transparent);
   color: var(--color-text-primary);
   transform: translateY(-1px);
 }
@@ -377,8 +377,8 @@
 
   .inner {
     width: calc(100% - 20px);
-    padding: 12px 0;
-    gap: 10px;
+    padding: var(--space-3) 0;
+    gap: var(--space-2);
   }
 
   .logo {
@@ -396,13 +396,13 @@
   }
 
   .actions {
-    gap: 8px;
+    gap: var(--space-2);
   }
 
   .alertBtn {
     width: 36px;
     height: 36px;
-    border-radius: 14px;
+    border-radius: var(--brand-control);
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
   }
@@ -413,7 +413,7 @@
     right: 10px;
     width: auto;
     max-height: calc(100vh - 78px);
-    border-radius: 16px;
+    border-radius: var(--brand-radius);
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
   }
@@ -424,7 +424,7 @@
 
   .alertItem {
     grid-template-columns: 36px 1fr;
-    padding: 12px 10px;
+    padding: var(--space-3);
   }
 
   .alertIcon {
@@ -435,7 +435,7 @@
   .loginBtn,
   .joinBtn {
     height: 36px;
-    padding: 0 12px;
+    padding: 0 var(--space-3);
     font-size: 13px;
   }
 }
@@ -452,7 +452,7 @@
 
   .loginBtn,
   .joinBtn {
-    padding: 0 10px;
+    padding: 0 var(--space-3);
     font-size: 12px;
   }
 }

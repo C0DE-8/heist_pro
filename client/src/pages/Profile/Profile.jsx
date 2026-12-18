@@ -504,7 +504,7 @@ export default function Profile() {
               </div>
             </div>
 
-            <div className={`${styles.swapDeck} ${styles.settingsDeck}`}>
+            <div className={styles.swapDeck}>
               <form
                 className={`${styles.swapCard} ${styles.settingsCard}`}
                 data-active={activeSettingsSlide === 0 ? "true" : "false"}

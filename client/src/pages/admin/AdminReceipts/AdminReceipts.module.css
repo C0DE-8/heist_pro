@@ -8,28 +8,29 @@
 .main {
   width: min(1440px, calc(100% - clamp(28px, 4vw, 64px)));
   margin: 0 auto;
-  padding: 18px 0 46px;
+  padding: var(--space-5) 0 48px;
 }
 
 .workspace {
   display: grid;
   grid-template-columns: minmax(0, 0.94fr) minmax(360px, 0.72fr);
-  gap: 16px;
+  gap: var(--space-4);
   align-items: start;
 }
 
 .panel,
 .previewPanel {
   border: 1px solid var(--admin-line);
-  border-radius: 16px;
+  border-radius: var(--brand-radius);
   background: var(--admin-panel);
-  box-shadow: var(--admin-shadow);
-  padding: 18px;
+  box-shadow: var(--brand-shadow);
+  --panel-inset: var(--space-5);
+  padding: var(--panel-inset);
 }
 
 .panel {
   display: grid;
-  gap: 16px;
+  gap: var(--space-4);
 }
 
 .panelHead,
@@ -37,7 +38,7 @@
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 12px;
+  gap: var(--space-3);
 }
 
 .panelHead h2,
@@ -54,7 +55,7 @@
 }
 
 .kicker {
-  margin: 0 0 7px;
+  margin: 0 0 var(--space-2);
   color: var(--admin-accent);
   font-size: 0.72rem;
   font-weight: 750;
@@ -65,11 +66,12 @@
 .templateSwitch {
   width: fit-content;
   display: inline-flex;
-  gap: 4px;
-  padding: 4px;
+  gap: var(--space-1);
+  padding: var(--space-1);
   border: 1px solid var(--admin-line);
-  border-radius: 14px;
+  border-radius: var(--brand-radius);
   background: var(--admin-panel);
+  box-shadow: var(--brand-shadow);
 }
 
 .templateSwitch button,
@@ -89,19 +91,19 @@
 
 .templateSwitch button {
   min-height: 38px;
-  border-radius: 10px;
-  padding: 0 12px;
+  border-radius: var(--radius-small);
+  padding: 0 var(--space-3);
   background: transparent;
 }
 
 .templateActive {
-  background: rgba(34, 197, 94, 0.22) !important;
+  background: color-mix(in srgb, var(--color-accent) 22%, transparent) !important;
 }
 
 .formGrid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
+  gap: var(--space-3);
 }
 
 .formGrid label,
@@ -111,7 +113,7 @@
 
 .formGrid label {
   display: grid;
-  gap: 7px;
+  gap: var(--space-2);
 }
 
 .formGrid span {
@@ -124,12 +126,12 @@
   width: 100%;
   min-height: 46px;
   border: 1px solid var(--admin-line);
-  border-radius: 14px;
+  border-radius: var(--brand-control);
   background: var(--admin-soft);
   color: var(--admin-text);
   font: inherit;
   outline: none;
-  padding: 0 13px;
+  padding: 0 var(--space-3);
 }
 
 .formGrid input:focus {
@@ -156,7 +158,7 @@
   width: 30px;
   height: 30px;
   border: 0;
-  border-radius: 9px;
+  border-radius: var(--brand-control);
   background: var(--admin-panel);
   color: var(--admin-muted);
   cursor: pointer;
@@ -171,10 +173,11 @@
   max-height: 260px;
   overflow: auto;
   border: 1px solid var(--admin-line);
-  border-radius: 16px;
+  border-radius: var(--brand-radius);
   background: var(--admin-panel);
-  box-shadow: var(--admin-shadow);
-  padding: 6px;
+  box-shadow: var(--brand-shadow);
+  --panel-inset: var(--space-2);
+  padding: var(--panel-inset);
 }
 
 .bankOption,
@@ -182,25 +185,25 @@
   width: 100%;
   min-height: 40px;
   border: 0;
-  border-radius: 11px;
+  border-radius: var(--brand-control);
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: var(--space-2);
   background: transparent;
   color: var(--admin-text);
   font: inherit;
   text-align: left;
-  padding: 0 10px;
+  padding: 0 var(--space-3);
   cursor: pointer;
 }
 
 .bankOption:hover,
 .bankOptionSelected {
-  background: rgba(34, 197, 94, 0.18);
+  background: color-mix(in srgb, var(--color-accent) 18%, transparent);
 }
 
 .noBankResult {
-  padding: 13px;
+  padding: var(--space-3);
   color: var(--admin-muted);
   font-weight: 800;
 }
@@ -208,18 +211,18 @@
 .actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: var(--space-2);
 }
 
 .primaryBtn,
 .softBtn {
   min-height: 44px;
-  border-radius: 14px;
+  border-radius: var(--brand-control);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 9px;
-  padding: 0 15px;
+  gap: var(--space-2);
+  padding: 0 var(--space-4);
 }
 
 .primaryBtn {
@@ -240,17 +243,17 @@
 .verifiedBox,
 .warningBox {
   min-height: 44px;
-  border-radius: 14px;
+  border-radius: var(--brand-control);
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 11px 13px;
+  gap: var(--space-2);
+  padding: var(--space-3);
   font-size: 0.9rem;
   font-weight: 800;
 }
 
 .verifiedBox {
-  border: 1px solid rgba(34, 197, 94, 0.3);
+  border: 1px solid color-mix(in srgb, var(--color-accent) 30%, transparent);
   background: rgba(22, 163, 74, 0.14);
   color: var(--admin-accent);
 }
@@ -265,35 +268,36 @@
   position: sticky;
   top: calc(var(--admin-header-height) + 12px);
   display: grid;
-  gap: 16px;
+  gap: var(--space-4);
 }
 
 .previewActions {
   display: flex;
-  gap: 8px;
+  gap: var(--space-2);
 }
 
 .previewActions button {
   width: 42px;
   height: 42px;
-  border-radius: 12px;
+  border-radius: var(--brand-control);
 }
 
 .receiptStage {
   display: grid;
   justify-items: center;
-  padding: 12px;
-  border-radius: 20px;
+  --panel-inset: var(--space-3);
+  padding: var(--panel-inset);
+  border-radius: var(--brand-radius);
   background: rgba(2, 6, 23, 0.42);
 }
 
 .successReceipt {
   width: min(100%, 390px);
   min-height: 680px;
-  border-radius: 28px;
+  border-radius: var(--brand-radius);
   background: #050e24;
   color: #ffffff;
-  padding: 28px 20px;
+  padding: var(--space-7) var(--space-5);
   text-align: center;
   overflow: hidden;
 }
@@ -305,7 +309,7 @@
 }
 
 .successMark {
-  margin: 90px auto 22px;
+  margin: 92px auto var(--space-6);
   width: min(210px, 58%);
   aspect-ratio: 1.35;
   display: flex;
@@ -328,7 +332,7 @@
 }
 
 .successReceipt > p {
-  margin: 22px auto 58px;
+  margin: var(--space-6) auto 60px;
   max-width: 30ch;
   color: rgba(255, 255, 255, 0.62);
   font-size: 1.03rem;
@@ -336,11 +340,11 @@
 }
 
 .successCard {
-  border-radius: 18px;
+  border-radius: var(--brand-radius);
   background: #101b30;
-  padding: 24px 18px 28px;
+  padding: var(--space-6) var(--space-5) var(--space-7);
   display: grid;
-  gap: 13px;
+  gap: var(--space-3);
 }
 
 .successCard > strong {
@@ -361,8 +365,8 @@
   position: relative;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
-  margin-top: 18px;
+  gap: var(--space-2);
+  margin-top: var(--space-5);
 }
 
 .progressLine::before {
@@ -380,7 +384,7 @@
   z-index: 1;
   display: grid;
   justify-items: center;
-  gap: 9px;
+  gap: var(--space-2);
   min-width: 0;
 }
 
@@ -391,7 +395,7 @@
   display: grid;
   place-items: center;
   background: #22c55e;
-  box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.32);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-accent) 32%, transparent);
   font-size: 0.8rem;
 }
 
@@ -404,12 +408,12 @@
 .debitReceipt {
   width: min(100%, 390px);
   min-height: 720px;
-  border-radius: 22px;
+  border-radius: var(--brand-radius);
   background:
     linear-gradient(146deg, transparent 0 21%, #e0aa05 21.3% 25%, transparent 25.3% 68%, #e0aa05 68.3% 72%, transparent 72.3%),
     #0f6ae8;
   color: #111827;
-  padding: 30px 16px 22px;
+  padding: var(--space-8) var(--space-4) var(--space-6);
   overflow: hidden;
 }
 
@@ -417,9 +421,9 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: var(--space-2);
   color: #ffffff;
-  margin-bottom: 26px;
+  margin-bottom: var(--space-7);
 }
 
 .debitBrand span,
@@ -428,7 +432,7 @@
   place-items: center;
   width: 40px;
   height: 34px;
-  border-radius: 11px;
+  border-radius: var(--brand-control);
   background: #ffffff;
   color: #0f6ae8;
   font-weight: 950;
@@ -443,7 +447,7 @@
 
 .debitBrand small {
   display: block;
-  margin-top: 3px;
+  margin-top: var(--space-1);
   text-transform: uppercase;
   letter-spacing: 0.18em;
   font-size: 0.48rem;
@@ -453,7 +457,7 @@
 .paper {
   border-radius: 18px 18px 0 0;
   background: #ffffff;
-  padding: 22px 16px 28px;
+  padding: var(--space-6) var(--space-4) var(--space-7);
 }
 
 .debitPill,
@@ -461,7 +465,7 @@
 .greenPill {
   width: fit-content;
   border-radius: 5px;
-  padding: 4px 8px;
+  padding: var(--space-1) var(--space-2);
   font-weight: 900;
 }
 
@@ -480,8 +484,8 @@
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 12px;
-  margin: 10px 0 26px;
+  gap: var(--space-3);
+  margin: var(--space-3) 0 var(--space-7);
 }
 
 .amountLine strong {
@@ -492,13 +496,13 @@
 
 .receiptRows {
   margin: 0;
-  border-radius: 12px;
+  border-radius: var(--brand-control);
   background: #f1f5fb;
-  padding: 10px 18px;
+  padding: var(--space-3) var(--space-5);
 }
 
 .receiptRows div {
-  padding: 13px 0;
+  padding: var(--space-3) 0;
   border-bottom: 1px solid #dfe6f1;
 }
 
@@ -510,7 +514,7 @@
   color: #7b8798;
   font-size: 0.82rem;
   line-height: 1.2;
-  margin-bottom: 7px;
+  margin-bottom: var(--space-2);
 }
 
 .receiptRows dd {
@@ -543,8 +547,9 @@
 
   .panel,
   .previewPanel {
-    border-radius: 18px;
-    padding: 14px;
+    border-radius: var(--brand-radius);
+    --panel-inset: var(--space-4);
+    padding: var(--panel-inset);
   }
 
   .formGrid {

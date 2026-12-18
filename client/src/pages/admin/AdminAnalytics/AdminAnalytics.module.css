@@ -8,9 +8,9 @@
 .main {
   width: min(1440px, calc(100% - clamp(28px, 4vw, 64px)));
   margin: 0 auto;
-  padding: 18px 0 48px;
+  padding: var(--space-5) 0 48px;
   display: grid;
-  gap: 18px;
+  gap: var(--space-4);
 }
 
 .hero,
@@ -19,20 +19,20 @@
 .errorBox {
   border: 1px solid var(--admin-line);
   background: var(--admin-panel);
-  box-shadow: var(--admin-shadow);
+  box-shadow: var(--brand-shadow);
 }
 
 .hero {
-  border-radius: 16px;
-  padding: 24px;
+  border-radius: var(--brand-radius);
+  padding: var(--space-6);
   display: grid;
   grid-template-columns: 1fr auto;
-  gap: 18px;
+  gap: var(--space-4);
   align-items: center;
 }
 
 .kicker {
-  margin: 0 0 8px;
+  margin: 0 0 var(--space-2);
   color: var(--admin-accent);
   font-size: 0.72rem;
   font-weight: 750;
@@ -52,7 +52,7 @@
 }
 
 .hero p {
-  margin: 12px 0 0;
+  margin: var(--space-3) 0 0;
   max-width: 62ch;
   color: var(--admin-muted);
   line-height: 1.55;
@@ -64,12 +64,12 @@
   min-height: 44px;
   border: 1px solid var(--admin-line);
   border-radius: 999px;
-  padding: 0 16px;
+  padding: 0 var(--space-4);
   color: var(--admin-text);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: var(--space-2);
   font: inherit;
   font-weight: 750;
   cursor: pointer;
@@ -89,14 +89,15 @@
 .statsGrid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
+  gap: var(--space-3);
 }
 
 .statBox {
-  border-radius: 16px;
-  padding: 16px;
+  border-radius: var(--brand-radius);
+  --panel-inset: var(--space-4);
+  padding: var(--panel-inset);
   display: grid;
-  gap: 8px;
+  gap: var(--space-2);
 }
 
 .statBox svg {
@@ -118,21 +119,22 @@
 .contentGrid {
   display: grid;
   grid-template-columns: minmax(0, 1.3fr) minmax(320px, 0.7fr);
-  gap: 16px;
+  gap: var(--space-4);
   align-items: start;
 }
 
 .panel {
-  border-radius: 16px;
-  padding: 18px;
+  border-radius: var(--brand-radius);
+  --panel-inset: var(--space-5);
+  padding: var(--panel-inset);
   display: grid;
-  gap: 16px;
+  gap: var(--space-4);
 }
 
 .panelHead {
   display: flex;
   justify-content: space-between;
-  gap: 14px;
+  gap: var(--space-3);
   align-items: flex-start;
 }
 
@@ -149,7 +151,7 @@
 .statsGridCompact {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 10px;
+  gap: var(--space-2);
 }
 
 .summaryGrid span,
@@ -157,8 +159,8 @@
 .reconcileRow,
 .reconcileTotal {
   border: 1px solid var(--admin-line);
-  border-radius: 16px;
-  padding: 12px;
+  border-radius: var(--brand-control);
+  padding: var(--space-3);
   background: var(--admin-soft);
 }
 
@@ -172,14 +174,14 @@
   width: 100%;
   min-height: 46px;
   border: 1px solid var(--admin-line);
-  border-radius: 16px;
-  padding: 0 14px;
+  border-radius: var(--brand-control);
+  padding: 0 var(--space-4);
   background: var(--admin-soft);
   color: var(--admin-text);
   display: grid;
   grid-template-columns: auto 1fr;
   align-items: center;
-  gap: 10px;
+  gap: var(--space-2);
 }
 
 .searchBox svg {
@@ -197,8 +199,8 @@
 }
 
 .searchBox:focus-within {
-  border-color: rgba(34, 211, 238, 0.55);
-  box-shadow: 0 0 0 4px rgba(34, 211, 238, 0.08);
+  border-color: color-mix(in srgb, var(--color-accent) 55%, transparent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-accent) 8%, transparent);
 }
 
 .tableWrap {
@@ -211,7 +213,7 @@
   max-height: 420px;
   overflow: auto;
   border: 1px solid var(--admin-line);
-  border-radius: 18px;
+  border-radius: var(--brand-control);
 }
 
 .userTableWrap .table {
@@ -233,7 +235,7 @@
 
 .table th,
 .table td {
-  padding: 12px;
+  padding: var(--space-3);
   border-bottom: 1px solid var(--admin-line);
   text-align: left;
   vertical-align: middle;
@@ -257,7 +259,7 @@
 }
 
 .table td small {
-  margin-top: 4px;
+  margin-top: var(--space-1);
   color: var(--admin-muted);
   font-size: 0.76rem;
   font-weight: 750;
@@ -265,7 +267,7 @@
 
 .table td small svg {
   color: var(--admin-warning);
-  margin-right: 4px;
+  margin-right: var(--space-1);
 }
 
 .excludedRow {
@@ -275,7 +277,7 @@
 .switch {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-2);
   color: var(--admin-muted);
   font-size: 0.78rem;
   font-weight: 750;
@@ -287,7 +289,7 @@
 
 .reconcileList {
   display: grid;
-  gap: 10px;
+  gap: var(--space-2);
 }
 
 .reconcileRow,
@@ -295,7 +297,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: var(--space-3);
 }
 
 .reconcileRow span,
@@ -305,13 +307,13 @@
 }
 
 .reconcileTotal {
-  border-color: rgba(34, 211, 238, 0.28);
+  border-color: color-mix(in srgb, var(--color-accent) 28%, transparent);
   background: var(--color-accent-muted);
 }
 
 .statsGridCompact div {
   display: grid;
-  gap: 6px;
+  gap: var(--space-1);
 }
 
 .statsGridCompact strong {
@@ -328,14 +330,14 @@
   min-height: 0;
   display: grid;
   grid-template-rows: auto minmax(0, 1fr);
-  gap: 14px;
+  gap: var(--space-3);
   overflow: hidden;
 }
 
 .analyticsStrip {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 10px;
+  gap: var(--space-2);
 }
 
 .analyticsCard,
@@ -347,11 +349,12 @@
 
 .analyticsCard {
   min-height: 112px;
-  border-radius: 18px;
-  padding: 13px;
+  border-radius: var(--brand-radius);
+  --panel-inset: var(--space-3);
+  padding: var(--panel-inset);
   display: grid;
   align-content: space-between;
-  gap: 8px;
+  gap: var(--space-2);
   min-width: 0;
 }
 
@@ -397,22 +400,23 @@
   width: var(--value, 0%);
   height: 100%;
   border-radius: inherit;
-  background: linear-gradient(90deg, #22d3ee, #9fffe7);
+  background: linear-gradient(90deg, var(--color-accent), #9fffe7);
 }
 
 .chartGrid {
   min-height: 0;
   display: grid;
   grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.9fr) minmax(260px, 0.7fr);
-  gap: 12px;
+  gap: var(--space-3);
 }
 
 .chartPanel {
-  border-radius: 16px;
-  padding: 14px;
+  border-radius: var(--brand-radius);
+  --panel-inset: var(--space-4);
+  padding: var(--panel-inset);
   display: grid;
   grid-template-rows: auto minmax(0, 1fr);
-  gap: 12px;
+  gap: var(--space-3);
   min-width: 0;
   min-height: 0;
   overflow: hidden;
@@ -422,12 +426,12 @@
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 12px;
+  gap: var(--space-3);
 }
 
 .chartHead strong {
   display: block;
-  margin-top: 4px;
+  margin-top: var(--space-1);
   color: var(--admin-text);
   font-size: 1rem;
   line-height: 1.1;
@@ -449,13 +453,13 @@
 
 .barList {
   display: grid;
-  gap: 11px;
-  padding-right: 2px;
+  gap: var(--space-3);
+  padding-right: var(--space-1);
 }
 
 .barRow {
   display: grid;
-  gap: 7px;
+  gap: var(--space-2);
 }
 
 .barRow > div:first-child,
@@ -464,7 +468,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  gap: 10px;
+  gap: var(--space-2);
 }
 
 .barRow span,
@@ -485,7 +489,7 @@
 
 .dualBars {
   display: grid;
-  gap: 5px;
+  gap: var(--space-1);
 }
 
 .dualBars i,
@@ -497,7 +501,7 @@
 }
 
 .dualBars i {
-  background: linear-gradient(90deg, #22d3ee, #9fffe7);
+  background: linear-gradient(90deg, var(--color-accent), #9fffe7);
 }
 
 .dualBars b {
@@ -507,23 +511,23 @@
 .statusBars {
   display: grid;
   align-content: start;
-  gap: 9px;
+  gap: var(--space-2);
 }
 
 .statusBars div {
   display: grid;
   grid-template-columns: minmax(92px, auto) auto minmax(90px, 1fr);
   align-items: center;
-  gap: 9px;
+  gap: var(--space-2);
 }
 
 .participantBars {
-  margin-top: 12px;
-  padding-top: 12px;
+  margin-top: var(--space-3);
+  padding-top: var(--space-3);
   border-top: 1px solid var(--admin-line);
   display: grid;
   align-content: start;
-  gap: 10px;
+  gap: var(--space-2);
 }
 
 .participantBars i,
@@ -534,11 +538,11 @@
 .balanceGauge {
   display: grid;
   align-content: start;
-  gap: 14px;
+  gap: var(--space-3);
 }
 
 .balanceGauge div {
-  gap: 8px 10px;
+  gap: var(--space-2) var(--space-2);
 }
 
 .emptyChart {
@@ -552,7 +556,7 @@
   max-height: 100%;
   overflow: auto;
   border: 1px solid var(--admin-line);
-  border-radius: 18px;
+  border-radius: var(--brand-control);
 }
 
 .heistTableWrap .table {
@@ -569,14 +573,14 @@
 .statusPill {
   width: fit-content;
   border-radius: 999px;
-  padding: 5px 10px;
+  padding: var(--space-1) var(--space-3);
   font-size: 0.72rem;
   font-weight: 750;
   text-transform: capitalize;
 }
 
 .statusCompleted {
-  background: rgba(34, 197, 94, 0.14);
+  background: color-mix(in srgb, var(--color-accent) 14%, transparent);
   color: var(--admin-accent);
 }
 
@@ -605,13 +609,14 @@
 
 .errorBox {
   border-color: rgba(248, 113, 113, 0.22);
-  border-radius: 16px;
-  padding: 16px;
+  border-radius: var(--brand-radius);
+  --panel-inset: var(--space-4);
+  padding: var(--panel-inset);
   color: var(--admin-danger);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: var(--space-3);
 }
 
 .errorBox button {
@@ -670,8 +675,9 @@
 
   .hero,
   .panel {
-    border-radius: 16px;
-    padding: 14px;
+    border-radius: var(--brand-radius);
+    --panel-inset: var(--space-4);
+    padding: var(--panel-inset);
   }
 
   .refreshBtn,
@@ -685,8 +691,9 @@
 
   .chartPanel {
     min-height: 240px;
-    border-radius: 18px;
-    padding: 12px;
+    border-radius: var(--brand-radius);
+    --panel-inset: var(--space-3);
+    padding: var(--panel-inset);
   }
 
   .statusBars div {

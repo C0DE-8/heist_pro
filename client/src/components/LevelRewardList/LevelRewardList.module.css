@@ -1,20 +1,20 @@
 .list {
   display: grid;
-  gap: 10px;
+  gap: var(--space-2);
 }
 
 .reward,
 .empty {
   border: 1px solid var(--color-border);
-  border-radius: 18px;
+  border-radius: var(--brand-control);
   background: var(--color-background-muted);
 }
 
 .reward {
-  padding: 12px;
+  padding: var(--space-3);
   display: grid;
   grid-template-columns: 54px 1fr auto;
-  gap: 11px;
+  gap: var(--space-3);
   align-items: center;
 }
 
@@ -22,21 +22,21 @@
   width: 54px;
   height: 54px;
   object-fit: contain;
-  border-radius: 14px;
+  border-radius: var(--brand-control);
   background: rgba(0, 0, 0, 0.14);
 }
 
 .info {
   min-width: 0;
   display: grid;
-  gap: 5px;
+  gap: var(--space-1);
 }
 
 .top {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: var(--space-2);
 }
 
 .top strong {
@@ -46,7 +46,7 @@
 
 .top span {
   border-radius: 999px;
-  padding: 4px 8px;
+  padding: var(--space-1) var(--space-2);
   background: var(--color-background-muted);
   color: var(--color-text-secondary);
   font-size: 10px;
@@ -60,8 +60,8 @@
 }
 
 .top span[data-status="redeemed"] {
-  background: rgba(34, 197, 94, 0.14);
-  color: #bbf7d0;
+  background: color-mix(in srgb, var(--color-accent) 14%, transparent);
+  color: var(--color-accent);
 }
 
 .info small,
@@ -74,8 +74,8 @@
 .info code {
   width: fit-content;
   max-width: 100%;
-  border-radius: 10px;
-  padding: 6px 8px;
+  border-radius: var(--radius-small);
+  padding: var(--space-2);
   background: rgba(0, 0, 0, 0.2);
   color: var(--color-accent);
   font-size: 12px;
@@ -85,15 +85,15 @@
 .actions {
   display: grid;
   justify-items: center;
-  gap: 8px;
+  gap: var(--space-2);
 }
 
 .actions button {
   width: 38px;
   height: 38px;
   border: 1px solid var(--color-border);
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.09);
+  border-radius: var(--brand-control);
+  background: var(--color-background-muted);
   color: var(--color-text-primary);
   display: grid;
   place-items: center;
@@ -110,7 +110,7 @@
 }
 
 .empty {
-  padding: 18px;
+  padding: var(--space-5);
   color: var(--color-text-secondary);
   text-align: center;
   font-weight: 800;

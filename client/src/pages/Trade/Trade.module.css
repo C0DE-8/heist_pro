@@ -33,7 +33,7 @@
 .hero {
   position: relative;
   z-index: 2;
-  padding: 18px 0 12px;
+  padding: var(--space-5) 0 var(--space-3);
 }
 
 .heroCard,
@@ -48,8 +48,8 @@
 .heroCard {
   position: relative;
   overflow: hidden;
-  border-radius: 32px;
-  padding: 22px;
+  border-radius: var(--brand-radius);
+  padding: var(--space-6);
 }
 
 .heroCard::before {
@@ -57,7 +57,7 @@
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(circle at 18% 12%, rgba(186, 255, 199, 0.18), transparent 28%),
+    radial-gradient(circle at 18% 12%, color-mix(in srgb, var(--color-accent) 18%, transparent), transparent 28%),
     radial-gradient(circle at 82% 8%, rgba(118, 167, 255, 0.16), transparent 24%);
   pointer-events: none;
 }
@@ -69,7 +69,7 @@
 
 .heroTop {
   display: flex;
-  gap: 16px;
+  gap: var(--space-4);
   align-items: flex-start;
   justify-content: space-between;
   flex-wrap: wrap;
@@ -79,13 +79,13 @@
 .stateIcon {
   width: 52px;
   height: 52px;
-  border-radius: 18px;
+  border-radius: var(--brand-control);
   display: grid;
   place-items: center;
   flex: 0 0 auto;
   color: var(--color-accent);
   background: var(--color-accent-muted);
-  border: 1px solid rgba(186, 255, 199, 0.16);
+  border: 1px solid color-mix(in srgb, var(--color-accent) 16%, transparent);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
   font-size: 22px;
 }
@@ -105,7 +105,7 @@
 }
 
 .heroSub {
-  margin-top: 12px;
+  margin-top: var(--space-3);
   max-width: 62ch;
   color: var(--color-text-secondary);
   font-size: 0.95rem;
@@ -114,15 +114,15 @@
 
 .heroActions {
   display: flex;
-  gap: 10px;
+  gap: var(--space-2);
   flex-wrap: wrap;
   justify-content: flex-end;
 }
 
 .pills {
-  margin-top: 16px;
+  margin-top: var(--space-4);
   display: flex;
-  gap: 10px;
+  gap: var(--space-2);
   flex-wrap: wrap;
 }
 
@@ -131,12 +131,12 @@
   min-height: 38px;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-2);
   max-width: 100%;
   color: rgba(255, 255, 255, 0.86);
   border: 1px solid var(--color-border);
   border-radius: 999px;
-  padding: 0 12px;
+  padding: 0 var(--space-3);
   background: var(--color-background-muted);
   font-size: 0.78rem;
   font-weight: 800;
@@ -178,14 +178,14 @@
 .tabs {
   position: relative;
   isolation: isolate;
-  margin-top: 18px;
+  margin-top: var(--space-5);
   width: min(100%, 420px);
   border: 1px solid var(--color-border);
-  border-radius: 18px;
-  padding: 5px;
+  border-radius: var(--brand-control);
+  padding: var(--space-1);
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 5px;
+  gap: var(--space-1);
   background: var(--color-background-muted);
 }
 
@@ -195,8 +195,8 @@
   z-index: 1;
   border: 0;
   min-height: 42px;
-  border-radius: 14px;
-  padding: 0 12px;
+  border-radius: var(--brand-control);
+  padding: 0 var(--space-3);
   background: transparent;
   color: var(--color-text-secondary);
   display: inline-flex;
@@ -238,9 +238,9 @@
   bottom: 5px;
   left: 5px;
   width: calc(50% - 8.5px);
-  border-radius: 14px;
+  border-radius: var(--brand-control);
   background: linear-gradient(180deg, rgba(90, 255, 141, 0.22), rgba(68, 83, 55, 0.72));
-  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.22);
+  box-shadow: var(--brand-shadow);
   pointer-events: none;
 }
 
@@ -250,7 +250,7 @@
 
 .refreshButton:hover,
 .refreshButton:focus-visible {
-  gap: 8px;
+  gap: var(--space-2);
 }
 
 .refreshLabel {
@@ -269,18 +269,19 @@
 .body {
   position: relative;
   z-index: 2;
-  padding: 10px 0 80px;
+  padding: var(--space-3) 0 80px;
 }
 
 .card,
 .sideCard,
 .stateCard {
   border-radius: var(--brand-radius);
-  padding: 18px;
+  --panel-inset: var(--space-5);
+  padding: var(--panel-inset);
 }
 
 .cardHeader {
-  margin-bottom: 16px;
+  margin-bottom: var(--space-4);
 }
 
 .cardTitle,
@@ -293,12 +294,12 @@
 }
 
 .sideTitle:not(:first-child) {
-  margin-top: 18px;
+  margin-top: var(--space-5);
 }
 
 .cardSub,
 .stateSub {
-  margin-top: 6px;
+  margin-top: var(--space-2);
   color: var(--color-text-secondary);
   font-size: 0.88rem;
   line-height: 1.5;
@@ -307,18 +308,18 @@
 .gridTwo {
   display: grid;
   grid-template-columns: minmax(0, 1.12fr) minmax(340px, 0.88fr);
-  gap: 16px;
+  gap: var(--space-4);
   align-items: start;
 }
 
 .form {
   display: grid;
-  gap: 14px;
+  gap: var(--space-3);
 }
 
 .field {
   display: grid;
-  gap: 8px;
+  gap: var(--space-2);
 }
 
 .label {
@@ -327,15 +328,15 @@
   font-weight: 800;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-2);
 }
 
 .input {
   width: 100%;
   min-height: 46px;
   border: 1px solid var(--color-border);
-  border-radius: 16px;
-  padding: 0 14px;
+  border-radius: var(--brand-control);
+  padding: 0 var(--space-4);
   background: rgba(0, 0, 0, 0.28);
   color: var(--color-text-primary);
   font: inherit;
@@ -349,8 +350,8 @@
 }
 
 .input:focus {
-  border-color: rgba(186, 255, 199, 0.42);
-  box-shadow: 0 0 0 4px rgba(186, 255, 199, 0.08);
+  border-color: color-mix(in srgb, var(--color-accent) 42%, transparent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-accent) 8%, transparent);
 }
 
 .hint {
@@ -361,8 +362,8 @@
 .warn,
 .alertErr,
 .alertOk {
-  border-radius: 16px;
-  padding: 11px 12px;
+  border-radius: var(--brand-control);
+  padding: var(--space-3);
   font-size: 0.82rem;
   line-height: 1.45;
   font-weight: 800;
@@ -388,16 +389,16 @@
 
 .actions {
   display: flex;
-  gap: 10px;
+  gap: var(--space-2);
   flex-wrap: wrap;
-  margin-top: 2px;
+  margin-top: var(--space-1);
 }
 
 .btnPrimary,
 .btnGhost {
   min-height: 44px;
   border-radius: 999px;
-  padding: 0 16px;
+  padding: 0 var(--space-4);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -415,8 +416,8 @@
 .btnPrimary {
   border: 0;
   color: #04111f;
-  background: linear-gradient(90deg, #baffc7, #76a7ff);
-  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.2);
+  background: linear-gradient(90deg, var(--color-accent), #76a7ff);
+  box-shadow: var(--brand-shadow);
 }
 
 .btnPrimary:hover {
@@ -446,7 +447,7 @@
 }
 
 .softNote {
-  margin-top: 4px;
+  margin-top: var(--space-1);
   color: var(--color-text-secondary);
   font-size: 0.78rem;
   line-height: 1.5;
@@ -460,12 +461,12 @@
 
 .sideCard {
   display: grid;
-  gap: 14px;
+  gap: var(--space-3);
 }
 
 .sideList {
   margin: 0;
-  padding-left: 18px;
+  padding-left: var(--space-5);
   color: var(--color-text-secondary);
   font-size: 0.86rem;
   line-height: 1.55;
@@ -474,9 +475,9 @@
 .sideMini {
   color: var(--color-text-secondary);
   border: 1px dashed var(--color-border);
-  border-radius: 16px;
+  border-radius: var(--brand-control);
   background: rgba(0, 0, 0, 0.18);
-  padding: 12px;
+  padding: var(--space-3);
   font-size: 0.8rem;
   line-height: 1.45;
 }
@@ -487,7 +488,7 @@
 
 .skeletonShape {
   display: block;
-  border-radius: 12px;
+  border-radius: var(--brand-control);
   background: linear-gradient(100deg, rgba(255, 255, 255, 0.06) 20%, rgba(255, 255, 255, 0.13) 45%, rgba(255, 255, 255, 0.06) 70%);
   background-size: 220% 100%;
   animation: tradeSkeletonPulse 1.25s ease-in-out infinite;
@@ -501,17 +502,17 @@
 .skeletonSubtitle {
   width: 68%;
   height: 12px;
-  margin-top: 9px;
+  margin-top: var(--space-2);
 }
 
 .skeletonFields {
   display: grid;
-  gap: 14px;
+  gap: var(--space-3);
 }
 
 .skeletonField {
   display: grid;
-  gap: 8px;
+  gap: var(--space-2);
 }
 
 .skeletonLabel {
@@ -524,13 +525,13 @@
 .skeletonInput {
   width: 100%;
   height: 46px;
-  border-radius: 16px;
+  border-radius: var(--brand-control);
 }
 
 .skeletonActions {
   display: flex;
-  gap: 10px;
-  margin-top: 2px;
+  gap: var(--space-2);
+  margin-top: var(--space-1);
 }
 
 .skeletonButton,
@@ -547,7 +548,7 @@
 .skeletonNote {
   width: 82%;
   height: 12px;
-  margin-top: 3px;
+  margin-top: var(--space-1);
 }
 
 .skeletonSafetyLine {
@@ -558,8 +559,8 @@
 
 .skeletonTransactions {
   display: grid;
-  gap: 10px;
-  margin-top: 10px;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
 }
 
 .skeletonTransaction {
@@ -568,22 +569,23 @@
   display: grid;
   grid-template-columns: 42px minmax(0, 1fr) 78px;
   align-items: center;
-  gap: 12px;
-  padding: 12px;
+  gap: var(--space-3);
+  --panel-inset: var(--space-3);
+  padding: var(--panel-inset);
   border: 1px solid var(--color-border);
-  border-radius: 20px;
+  border-radius: var(--brand-radius);
   background: var(--color-background-muted);
 }
 
 .skeletonTransactionIcon {
   width: 42px;
   height: 42px;
-  border-radius: 16px;
+  border-radius: var(--brand-control);
 }
 
 .skeletonTransactionCopy {
   display: grid;
-  gap: 8px;
+  gap: var(--space-2);
 }
 
 .skeletonTransactionCopy span:first-child {
@@ -611,17 +613,18 @@
 
 .txList {
   display: grid;
-  gap: 10px;
-  margin-top: 10px;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
 }
 
 .txRow {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
-  gap: 12px;
+  gap: var(--space-3);
   align-items: center;
-  padding: 12px;
-  border-radius: 20px;
+  --panel-inset: var(--space-3);
+  padding: var(--panel-inset);
+  border-radius: var(--brand-radius);
   border: 1px solid var(--color-border);
   background: var(--color-background-muted);
 }
@@ -630,7 +633,7 @@
 .txIconIn {
   width: 42px;
   height: 42px;
-  border-radius: 16px;
+  border-radius: var(--brand-control);
   display: grid;
   place-items: center;
   flex: 0 0 auto;
@@ -658,7 +661,7 @@
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 10px;
+  gap: var(--space-2);
   flex-wrap: wrap;
 }
 
@@ -675,7 +678,7 @@
 }
 
 .txSub {
-  margin-top: 5px;
+  margin-top: var(--space-1);
   overflow-wrap: anywhere;
 }
 
@@ -684,19 +687,19 @@
   border: 1px solid var(--color-border);
   border-radius: 999px;
   background: rgba(0, 0, 0, 0.2);
-  padding: 7px 10px;
+  padding: var(--space-2) var(--space-3);
   font-size: 0.72rem;
   font-weight: 800;
   text-transform: capitalize;
 }
 
 .emptyMini {
-  margin-top: 10px;
+  margin-top: var(--space-3);
   border: 1px dashed var(--color-border);
-  border-radius: 18px;
+  border-radius: var(--brand-control);
   background: var(--color-background-muted);
   color: var(--color-text-secondary);
-  padding: 18px;
+  padding: var(--space-5);
   text-align: center;
   font-size: 0.9rem;
 }
@@ -704,23 +707,23 @@
 .stateTop {
   display: flex;
   align-items: flex-start;
-  gap: 12px;
+  gap: var(--space-3);
 }
 
 .stateActions {
-  margin-top: 14px;
+  margin-top: var(--space-4);
   display: flex;
-  gap: 10px;
+  gap: var(--space-2);
   flex-wrap: wrap;
 }
 
 .devHint {
-  margin-top: 12px;
+  margin-top: var(--space-3);
   color: var(--color-text-secondary);
   border: 1px dashed var(--color-border);
-  border-radius: 16px;
+  border-radius: var(--brand-control);
   background: rgba(0, 0, 0, 0.2);
-  padding: 10px 12px;
+  padding: var(--space-3);
   font-size: 0.78rem;
   line-height: 1.45;
   overflow: hidden;
@@ -729,7 +732,7 @@
 .devHint span {
   color: var(--color-text-secondary);
   font-weight: 800;
-  margin-right: 6px;
+  margin-right: var(--space-2);
 }
 
 @media (max-width: 980px) {
@@ -748,7 +751,7 @@
   }
 
   .hero {
-    padding-top: 10px;
+    padding-top: var(--space-3);
   }
 
   .heroCard,
@@ -756,7 +759,8 @@
   .sideCard,
   .stateCard {
     border-radius: var(--brand-radius);
-    padding: 16px;
+    --panel-inset: var(--space-4);
+    padding: var(--panel-inset);
   }
 
   .heroTop {
@@ -804,7 +808,7 @@
 
   .skeletonTransactionBadge {
     grid-column: 1 / -1;
-    margin-left: 54px;
+    margin-left: 56px;
   }
 
   .txBadge {

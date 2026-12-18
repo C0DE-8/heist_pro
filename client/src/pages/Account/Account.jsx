@@ -1,10 +1,12 @@
+import AnimatedNumber from "../../components/ui/AnimatedNumber";
 import { Skeleton, SkeletonRows } from "../../components/ui/Skeleton";
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import { FiArrowLeft, FiCopy, FiCreditCard, FiDownload, FiShield } from "react-icons/fi";
+import { FiArrowLeft, FiCheck, FiChevronDown, FiCopy, FiCreditCard, FiDownload, FiShield } from "react-icons/fi";
 import Header from "../../components/Header/Header";
 import Footer from "../../components/Footer/Footer";
 import { useToast } from "../../components/Toast/ToastContext";
+import { useWalletHidden } from "../../lib/walletVisibility";
 import { getStoredToken } from "../../lib/auth";
 import {
   getPayinRequests,
@@ -71,9 +73,7 @@ export default function Account() {
   const token = useMemo(() => getStoredToken(), []);
   const selectedTab = new URLSearchParams(location.search).get("tab") || "topup";
 
-  const [activeTab, setActiveTab] = useState(
-    selectedTab === "withdraw" ? "withdraw" : "topup"
-  );
+  const activeTab = selectedTab === "withdraw" ? "withdraw" : "topup";
   const [profileData, setProfileData] = useState(null);
   const [paymentInfo, setPaymentInfo] = useState(null);
   const [payins, setPayins] = useState([]);
@@ -83,7 +83,8 @@ export default function Account() {
   const [payinPage, setPayinPage] = useState(1);
   const [payoutPage, setPayoutPage] = useState(1);
   const [loading, setLoading] = useState(Boolean(token));
-  const [historyLoading, setHistoryLoading] = useState(false);
+  const [payinsLoading, setPayinsLoading] = useState(Boolean(token));
+  const [payoutsLoading, setPayoutsLoading] = useState(Boolean(token));
   const [transactionLoading, setTransactionLoading] = useState(false);
   const [payinStage, setPayinStage] = useState("idle");
   const [coinAmount, setCoinAmount] = useState("10");
@@ -110,10 +111,13 @@ export default function Account() {
   const [resolvingAccount, setResolvingAccount] = useState(false);
   const [resolvedAccount, setResolvedAccount] = useState(null);
   const [error, setError] = useState("");
-  const [copied, setCopied] = useState(false);
+  const [copied, setCopied] = useState(null);
+  const copyTimer = useRef(null);
+  useEffect(() => () => clearTimeout(copyTimer.current), []);
   const bankSelectRef = useRef(null);
 
   const user = profileData?.user || null;
+  const hideWallet = useWalletHidden();
   const copPoints = Number(user?.cop_point || 0);
   const coinRate = paymentInfo?.coin_rate || null;
   const paymentAccount = paymentInfo?.payment_account || null;
@@ -163,7 +167,7 @@ export default function Account() {
   const loadPayins = useCallback(async () => {
     if (!token) return;
 
-    setHistoryLoading(true);
+    setPayinsLoading(true);
     try {
       const data = await getPayinRequests({ page: payinPage, limit: HISTORY_LIMIT });
       setPayins(Array.isArray(data?.payins) ? data.payins : []);
@@ -172,14 +176,14 @@ export default function Account() {
       console.error("Pay-in history error:", err);
       setError(err?.response?.data?.message || "Unable to load pay-in history.");
     } finally {
-      setHistoryLoading(false);
+      setPayinsLoading(false);
     }
   }, [payinPage, token]);
 
   const loadPayouts = useCallback(async () => {
     if (!token) return;
 
-    setHistoryLoading(true);
+    setPayoutsLoading(true);
     try {
       const data = await getPayoutRequests({ page: payoutPage, limit: HISTORY_LIMIT });
       setPayouts(Array.isArray(data?.payouts) ? data.payouts : []);
@@ -188,7 +192,7 @@ export default function Account() {
       console.error("Payout history error:", err);
       setError(err?.response?.data?.message || "Unable to load payout history.");
     } finally {
-      setHistoryLoading(false);
+      setPayoutsLoading(false);
     }
   }, [payoutPage, token]);
 
@@ -299,64 +303,35 @@ export default function Account() {
     };
   }, [resolvedAccount, toast, withdrawAccountNumber, withdrawBankCode]);
 
-  const copyWallet = async () => {
-    if (!user?.wallet_address) return;
-
+  const copyValue = async (label, value) => {
+    if (!value) return;
     try {
-      await navigator.clipboard.writeText(String(user.wallet_address));
-      setCopied(true);
-      toast.success("Wallet copied");
-      setTimeout(() => setCopied(false), 1400);
+      await navigator.clipboard.writeText(String(value));
+      clearTimeout(copyTimer.current);
+      setCopied(label);
+      copyTimer.current = setTimeout(() => setCopied(null), 1500);
+      toast.success(`${label} copied`);
     } catch {
-      setCopied(false);
-      toast.error("Unable to copy wallet address.");
+      toast.error(`Unable to copy ${label.toLowerCase()}.`);
     }
   };
 
   const changeTab = (tab) => {
-    setActiveTab(tab);
-    navigate(`/account?tab=${tab}`, { replace: true });
+    if (tab !== activeTab) navigate(`/account?tab=${tab}`, { replace: true });
+  };
+
+  const handleTabKey = (event) => {
+    const { key, currentTarget } = event;
+    if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(key)) return;
+    event.preventDefault();
+    const first = key === "Home" || (key !== "End" && activeTab === "withdraw");
+    currentTarget.querySelectorAll("button")[first ? 0 : 1].focus();
+    changeTab(first ? "topup" : "withdraw");
   };
 
   const chooseCoins = (coins) => {
     setCoinAmount(String(coins));
     setError("");
-  };
-
-  const revealPaymentDetails = async () => {
-    if (payinStage === "loading") return;
-    setError("");
-    setPayinStage("loading");
-    await new Promise((resolve) => window.setTimeout(resolve, 900));
-    setPayinStage("ready");
-  };
-
-  const copyPaymentAccount = async () => {
-    if (!paymentAccount?.account_number) return;
-
-    try {
-      await navigator.clipboard.writeText(String(paymentAccount.account_number));
-      setCopied(true);
-      toast.success("Account number copied");
-      setTimeout(() => setCopied(false), 1400);
-    } catch {
-      setCopied(false);
-      toast.error("Unable to copy account number.");
-    }
-  };
-
-  const copyPayinAmount = async () => {
-    if (!calculatedPayinAmount) return;
-
-    try {
-      await navigator.clipboard.writeText(String(calculatedPayinAmount));
-      setCopied(true);
-      toast.success("Amount copied");
-      setTimeout(() => setCopied(false), 1400);
-    } catch {
-      setCopied(false);
-      toast.error("Unable to copy amount.");
-    }
   };
 
   const chooseReceiptImage = async () => {
@@ -386,6 +361,10 @@ export default function Account() {
     }
     if (!paymentAccount) {
       toast.error("Payment details are not available yet.");
+      return;
+    }
+    if (payinStage === "idle") {
+      setPayinStage("ready");
       return;
     }
     if (!receiptFile) {
@@ -548,30 +527,46 @@ export default function Account() {
           <span>Dashboard</span>
         </button>
 
-        <section className={styles.hero}>
+        <section className={styles.hero} onPointerMove={(event) => {
+          if (event.pointerType !== "mouse") return;
+          const card = event.currentTarget;
+          const bounds = card.getBoundingClientRect();
+          card.style.setProperty("--x", `${event.clientX - bounds.left}px`);
+          card.style.setProperty("--y", `${event.clientY - bounds.top}px`);
+        }}>
           <div>
             <p className={styles.kicker}>CopUp Wallet</p>
-            <h1>{loading ? <Skeleton /> : `${formatNum(copPoints)} CP`}</h1>
-            <p className={styles.copy}>
-              Submit pay-ins, request withdrawals, and track every CopUpCoin transaction.
-            </p>
+            <h1 aria-label={hideWallet ? "Balance hidden" : loading ? "Loading balance" : `${formatNum(copPoints)} CP`}>
+              {hideWallet ? "••••••" : loading ? (
+                <Skeleton width="4em" />
+              ) : (
+                <><AnimatedNumber value={copPoints} /> CP</>
+              )}
+            </h1>
+            <p className={styles.copy}>Available balance</p>
           </div>
-
           <div className={styles.walletLine}>
-            <span>{shortText(user?.wallet_address)}</span>
-            <button type="button" onClick={copyWallet} title="Copy wallet address">
-              <FiCopy />
+            <div>
+              <small>Wallet address</small>
+              {loading ? <Skeleton width="9em" /> : <span>{shortText(user?.wallet_address)}</span>}
+            </div>
+            <button type="button" onClick={() => copyValue("Wallet address", user?.wallet_address)}
+              disabled={!user?.wallet_address} aria-label="Copy wallet address">
+              <CopyIcon done={copied === "Wallet address"} />
             </button>
           </div>
-
-          {copied ? <div className={styles.notice}>Wallet copied</div> : null}
         </section>
 
         <section className={styles.panel}>
-          <div className={styles.tabs} role="tablist" aria-label="Wallet action">
+          <div className={styles.tabs} role="tablist" aria-label="Wallet action"
+            data-tab={activeTab} onKeyDown={handleTabKey}>
             <button
               type="button"
-              className={activeTab === "topup" ? styles.activeTab : ""}
+              role="tab"
+              id="tab-topup"
+              aria-controls="wallet-action"
+              aria-selected={activeTab === "topup"}
+              tabIndex={activeTab === "topup" ? 0 : -1}
               onClick={() => changeTab("topup")}
             >
               <FiCreditCard />
@@ -580,7 +575,11 @@ export default function Account() {
 
             <button
               type="button"
-              className={activeTab === "withdraw" ? styles.activeTab : ""}
+              role="tab"
+              id="tab-withdraw"
+              aria-controls="wallet-action"
+              aria-selected={activeTab === "withdraw"}
+              tabIndex={activeTab === "withdraw" ? 0 : -1}
               onClick={() => changeTab("withdraw")}
             >
               <FiDownload />
@@ -588,38 +587,33 @@ export default function Account() {
             </button>
           </div>
 
-          <div className={styles.actionCard}>
-            <div className={styles.iconWrap}>
-              {activeTab === "topup" ? <FiCreditCard /> : <FiDownload />}
-            </div>
-
+          <div className={styles.actionCard} role="tabpanel" id="wallet-action"
+            aria-labelledby={`tab-${activeTab}`} data-tab={activeTab}>
             {activeTab === "topup" ? (
               <form className={styles.topupForm} onSubmit={startTopup}>
                 <div>
                   <h2>Buy CopUpCoin</h2>
                   <p>
-                    Choose the coins you want, let the system prepare payment details, then upload
-                    your receipt for confirmation.
+                    Choose an amount, transfer to the account shown, then upload your receipt.
                   </p>
                 </div>
 
                 <div className={styles.rateBox}>
                   <span>Rate</span>
                   <strong>
-                    {formatNum(coinRate?.unit || 1)} CP ={" "}
-                    {formatMoney(coinRate?.price || 0, rateCurrency)}
+                    {loading ? <Skeleton /> : coinRate ? `${formatNum(coinRate.unit)} CP = ${formatMoney(coinRate.price, rateCurrency)}` : "Rate unavailable"}
                   </strong>
                   <button
                     type="button"
                     className={styles.amountCopy}
-                    onClick={copyPayinAmount}
+                    onClick={() => copyValue("Amount", calculatedPayinAmount)}
+                    title="Copy amount"
                     disabled={!calculatedPayinAmount}
                   >
                     <span>Amount to pay</span>
-                    <b>{formatMoney(calculatedPayinAmount, rateCurrency)}</b>
-                    <FiCopy />
+                    <b key={calculatedPayinAmount}>{loading ? <Skeleton width="4em" /> : formatMoney(calculatedPayinAmount, rateCurrency)}</b>
+                    <CopyIcon done={copied === "Amount"} />
                   </button>
-                  {copied ? <small className={styles.copiedText}>Copied!</small> : null}
                 </div>
 
                 <div className={styles.amountGrid}>
@@ -627,6 +621,7 @@ export default function Account() {
                     <button
                       type="button"
                       key={coins}
+                      aria-pressed={Number(coinAmount) === coins}
                       className={Number(coinAmount) === coins ? styles.selectedAmount : ""}
                       onClick={() => chooseCoins(coins)}
                     >
@@ -651,23 +646,11 @@ export default function Account() {
                   />
                 </label>
 
-                {payinStage === "idle" || payinStage === "loading" ? (
-                  <button
-                    type="button"
-                    className={styles.payBtn}
-                    onClick={revealPaymentDetails}
-                    disabled={payinStage === "loading" || !paymentAccount}
-                  >
-                    {payinStage === "loading" ? (
-                      <span className={styles.loaderText}>
-                        <span className={styles.spinner} />
-                        Preparing payment...
-                      </span>
-                    ) : (
-                      "Submit Pay-In Request"
-                    )}
+                {payinStage === "idle" && (
+                  <button type="submit" className={styles.payBtn} disabled={!paymentAccount || !calculatedPayinAmount}>
+                    View payment details
                   </button>
-                ) : null}
+                )}
 
                 {payinStage === "success" ? (
                   <div className={styles.successBox}>
@@ -696,8 +679,8 @@ export default function Account() {
                         <span className={styles.accountNumberLabel}>Account number</span>
                         <div className={styles.copyAccount}>
                           <b>{paymentAccount.account_number}</b>
-                          <button type="button" onClick={copyPaymentAccount} title="Copy account number">
-                            <FiCopy />
+                          <button type="button" onClick={() => copyValue("Account number", paymentAccount.account_number)} title="Copy account number">
+                            <CopyIcon done={copied === "Account number"} />
                           </button>
                         </div>
                       </React.Fragment>
@@ -806,7 +789,7 @@ export default function Account() {
                   <input
                     type="number"
                     min="1"
-                    max={copPoints || undefined}
+                    max={hideWallet ? undefined : copPoints || undefined}
                     inputMode="numeric"
                     value={withdrawForm.cop_points}
                     onChange={(event) =>
@@ -977,8 +960,9 @@ export default function Account() {
 
         <section className={styles.historyGrid}>
           <TransactionHistory
+            active={activeTab === "topup"}
             title="Pay-ins"
-            loading={historyLoading}
+            loading={payinsLoading}
             rows={payins}
             pagination={payinPagination}
             onPrev={() => setPayinPage((page) => Math.max(1, page - 1))}
@@ -998,8 +982,9 @@ export default function Account() {
           />
 
           <TransactionHistory
+            active={activeTab === "withdraw"}
             title="Payouts"
-            loading={historyLoading}
+            loading={payoutsLoading}
             rows={payouts}
             pagination={payoutPagination}
             onPrev={() => setPayoutPage((page) => Math.max(1, page - 1))}
@@ -1022,14 +1007,15 @@ export default function Account() {
               </div>
             )}
           />
-        </section>
 
-        <section className={styles.security}>
-          <FiShield />
-          <div>
-            <h3>Account protected</h3>
-            <p>Wallet actions stay behind the logged-in user route.</p>
-          </div>
+          <section className={styles.security}>
+            <FiShield />
+            <div>
+              <h3>Keep your wallet safe</h3>
+              <p>Never share your password or verification codes.</p>
+            </div>
+          </section>
+
         </section>
 
         {error ? (
@@ -1047,40 +1033,53 @@ export default function Account() {
   );
 }
 
-function TransactionHistory({ title, loading, rows, pagination, onPrev, onNext, renderRow }) {
+function TransactionHistory({ active, title, loading, rows, pagination, onPrev, onNext, renderRow }) {
+  const [expanded, setExpanded] = useState(true);
   const page = pagination?.page || 1;
   const totalPages = pagination?.total_pages || 1;
 
   return (
-    <section className={styles.historyPanel}>
-      <div className={styles.historyHead}>
-        <div>
-          <p className={styles.kicker}>History</p>
-          <h2>{title}</h2>
-        </div>
+    <section className={styles.historyPanel} data-active={active}>
+      <button type="button" className={styles.historyHead} aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>
         <span>
-          Page {page} / {totalPages}
+          <span className={styles.kicker}>History</span>
+          <strong>{title}</strong>
         </span>
-      </div>
+        <span>
+          {totalPages > 1 && `Page ${page} / ${totalPages}`}
+          <FiChevronDown aria-hidden="true" />
+        </span>
+      </button>
 
-      <div className={styles.historyRows}>
-        {loading ? (
-          <SkeletonRows label="Loading transactions" />
-        ) : rows.length ? (
-          rows.map(renderRow)
-        ) : (
-          <div className={styles.emptyState}>No transactions yet.</div>
-        )}
-      </div>
+      <div className={styles.disclosure} inert={!expanded}>
+        <div className={styles.historyBody}>
 
-      <div className={styles.pagination}>
-        <button type="button" onClick={onPrev} disabled={!pagination?.has_prev || loading}>
-          Previous
-        </button>
-        <button type="button" onClick={onNext} disabled={!pagination?.has_next || loading}>
-          Next
-        </button>
+          <div className={styles.historyRows}>
+            {loading ? (
+              <SkeletonRows label="Loading transactions" />
+            ) : rows.length ? (
+              rows.map(renderRow)
+            ) : (
+              <div className={styles.emptyState}>No transactions yet.</div>
+            )}
+          </div>
+
+          {totalPages > 1 && <div className={styles.pagination}>
+            <button type="button" onClick={onPrev} disabled={!pagination?.has_prev || loading}>
+              Previous
+            </button>
+            <button type="button" onClick={onNext} disabled={!pagination?.has_next || loading}>
+              Next
+            </button>
+          </div>}
+        </div>
       </div>
     </section>
   );
+}
+
+
+function CopyIcon({ done }) {
+  const Icon = done ? FiCheck : FiCopy;
+  return <Icon className={styles.copyIcon} aria-hidden="true" />;
 }

@@ -18,12 +18,12 @@
 .mobile, .top, .account, .brand, .account a, .navigation a {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--space-2);
 }
 
 .top, .account {
   justify-content: space-between;
-  padding: 12px 2px;
+  padding: var(--space-3) var(--space-1);
 }
 
 .brand, .account a, .navigation a {
@@ -37,17 +37,17 @@
   font-size: 18px;
   font-weight: 850;
   letter-spacing: -.6px;
-  gap: 6px;
+  gap: var(--space-1);
 }
 
 .brand small {
   color: var(--admin-accent);
   background: var(--admin-tint);
-  padding: 4px 6px;
+  padding: var(--space-1) var(--space-2);
   font-size: 10px;
   letter-spacing: .06em;
   text-transform: uppercase;
-  border-radius: 6px;
+  border-radius: var(--radius-small);
 }
 
 .icon {
@@ -59,7 +59,7 @@
   background: transparent;
   color: var(--admin-muted);
   border: 1px solid var(--admin-line);
-  border-radius: 11px;
+  border-radius: var(--brand-control);
   cursor: pointer;
 }
 
@@ -75,13 +75,13 @@
   letter-spacing: .12em;
   text-transform: uppercase;
   color: var(--admin-muted);
-  margin: 18px 12px 6px;
+  margin: var(--space-5) var(--space-3) var(--space-2);
 }
 
 .navigation a, .account a {
-  border-radius: 9px;
+  border-radius: var(--radius-small);
   min-height: 39px;
-  padding: 0 12px;
+  padding: 0 var(--space-3);
   color: var(--admin-muted);
   font-size: 14px;
   font-weight: 600;

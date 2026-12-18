@@ -8,9 +8,9 @@
 .main {
   width: min(1440px, calc(100% - clamp(28px, 4vw, 64px)));
   margin: 0 auto;
-  padding: 18px 0 42px;
+  padding: var(--space-5) 0 44px;
   display: grid;
-  gap: 18px;
+  gap: var(--space-4);
 }
 
 .stat,
@@ -21,20 +21,20 @@
 .skeletonRow {
   border: 1px solid var(--admin-line);
   background: var(--admin-panel);
-  box-shadow: var(--admin-shadow);
+  box-shadow: var(--brand-shadow);
 }
 
 .grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
+  gap: var(--space-3);
 }
 
 .stat,
 .skeletonStat {
   min-height: 138px;
-  border-radius: 16px;
-  padding: 16px;
+  border-radius: var(--brand-control);
+  padding: var(--space-4);
   display: grid;
   align-content: space-between;
   overflow: hidden;
@@ -55,16 +55,17 @@
 }
 
 .panel {
-  border-radius: 16px;
-  padding: 18px;
+  border-radius: var(--brand-radius);
+  --panel-inset: var(--space-5);
+  padding: var(--panel-inset);
 }
 
 .panelHead {
   display: flex;
   justify-content: space-between;
-  gap: 12px;
+  gap: var(--space-3);
   align-items: flex-start;
-  margin-bottom: 14px;
+  margin-bottom: var(--space-4);
 }
 
 .panelHead h2 {
@@ -76,13 +77,13 @@
 .form {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 10px;
+  gap: var(--space-2);
   align-items: end;
 }
 
 .form label {
   display: grid;
-  gap: 7px;
+  gap: var(--space-2);
   color: var(--admin-muted);
   font-size: 0.84rem;
   font-weight: 750;
@@ -95,8 +96,8 @@
   width: 100%;
   min-height: 42px;
   border: 1px solid var(--admin-line);
-  border-radius: 14px;
-  padding: 0 12px;
+  border-radius: var(--brand-control);
+  padding: 0 var(--space-3);
   color: var(--admin-text);
   background: var(--admin-soft);
   font: inherit;
@@ -104,7 +105,7 @@
 
 .form textarea {
   min-height: 88px;
-  padding: 10px 12px;
+  padding: var(--space-3);
   resize: vertical;
 }
 
@@ -128,11 +129,11 @@
   border: 1px solid var(--admin-line);
   border-radius: 999px;
   min-height: 42px;
-  padding: 0 14px;
+  padding: 0 var(--space-4);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: var(--space-2);
   font: inherit;
   font-weight: 750;
   cursor: pointer;
@@ -142,7 +143,7 @@
 .primaryBtn {
   background: var(--color-accent);
   color: var(--color-on-accent);
-  border-color: rgba(186, 255, 199, 0.28);
+  border-color: color-mix(in srgb, var(--color-accent) 28%, transparent);
 }
 
 .secondaryBtn {
@@ -180,7 +181,7 @@
 .table th,
 .table td {
   border-bottom: 1px solid var(--admin-line);
-  padding: 11px 9px;
+  padding: var(--space-3) var(--space-2);
   text-align: left;
   vertical-align: middle;
 }
@@ -199,13 +200,13 @@
   display: block;
   color: var(--admin-muted);
   font-size: 0.86rem;
-  margin-top: 4px;
+  margin-top: var(--space-1);
   line-height: 1.4;
 }
 
 .actions {
   display: flex;
-  gap: 8px;
+  gap: var(--space-2);
   flex-wrap: wrap;
 }
 
@@ -215,15 +216,15 @@
   border-radius: 999px;
   background: var(--admin-soft);
   color: var(--admin-muted);
-  padding: 7px 10px;
+  padding: var(--space-2) var(--space-3);
   font-size: 0.76rem;
   font-weight: 750;
 }
 
 .notice,
 .error {
-  border-radius: 18px;
-  padding: 14px;
+  border-radius: var(--brand-control);
+  padding: var(--space-4);
   font-weight: 750;
 }
 
@@ -272,13 +273,13 @@
 .skeletonRow {
   position: relative;
   overflow: hidden;
-  border-radius: 18px;
-  padding: 14px;
+  border-radius: var(--brand-control);
+  padding: var(--space-4);
   display: grid;
   grid-template-columns: 1.4fr 1fr 0.8fr 1fr;
-  gap: 12px;
+  gap: var(--space-3);
   align-items: center;
-  margin-bottom: 10px;
+  margin-bottom: var(--space-3);
 }
 
 @keyframes shimmer {

@@ -1,4 +1,4 @@
-import { ToastContext } from "./ToastContext";
+import { ToastContext } from "./ToastContext.js";
 
 import React, { useCallback, useMemo, useState } from "react";
 import styles from "./Toast.module.css";

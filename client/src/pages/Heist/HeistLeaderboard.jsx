@@ -90,7 +90,7 @@ export default function HeistLeaderboard() {
           <section className={board.leader} aria-label="Current leader">
             <Trophy aria-hidden="true" />
             <div>
-              <span>Current leader{Number(topRow.is_demo) === 1 ? " · Demo" : ""}</span>
+              <span>Current leader</span>
               <h2>{topRow.username || "Player"}</h2>
               <p>{formatNum(topRow.correct_count)} correct · {formatNum(topRow.total_time_seconds)}s</p>
             </div>

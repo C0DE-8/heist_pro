@@ -947,10 +947,10 @@ export default function HeistPlay() {
   };
 
   return (
-    <div className={`${styles.page} ${styles.playPage}`}>
+    <div className={styles.page}>
       <Header />
 
-      <main className={`${styles.main} ${styles.playMain}`}>
+      <main className={styles.main}>
         <button type="button" className={styles.backBtn} onClick={() => navigate("/heist")}>
           <FiArrowLeft />
           <span>Heists</span>

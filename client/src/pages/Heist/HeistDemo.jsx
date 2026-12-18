@@ -1,8 +1,9 @@
 import React, { useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { FiArrowLeft, FiAward, FiClock, FiTarget } from "react-icons/fi";
+import { FiArrowLeft, FiAward } from "react-icons/fi";
 import Header from "../../components/Header/Header";
 import Footer from "../../components/Footer/Footer";
+import Standings from "./Standings";
 import HeistCard from "./HeistCard";
 import heistStyles from "./Heist.module.css";
 import playStyles from "./HeistPlay.module.css";
@@ -160,10 +161,10 @@ export default function HeistDemo() {
           : "Choose True or False. Correct answers rank first, then fastest time.";
 
   return (
-    <div className={`${playStyles.page} ${playStyles.playPage}`}>
+    <div className={playStyles.page}>
       <Header />
 
-      <main className={`${playStyles.main} ${playStyles.playMain}`}>
+      <main className={playStyles.main}>
         <button type="button" className={playStyles.backBtn} onClick={() => navigate("/how-to-play")}>
           <FiArrowLeft />
           <span>How To Play</span>
@@ -351,43 +352,7 @@ export default function HeistDemo() {
               </div>
             </div>
 
-            <div className={heistStyles.leaderboardTableWrap}>
-              <table className={heistStyles.leaderboardTable}>
-                <thead>
-                  <tr>
-                    <th>Rank</th>
-                    <th>Player</th>
-                    <th>Correct</th>
-                    <th>Wrong</th>
-                    <th>Score</th>
-                    <th>Time</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {result.leaderboard.map((row) => (
-                    <tr
-                      key={`${row.rank}-${row.username}`}
-                      className={row.is_user ? heistStyles.userDemoRow : undefined}
-                    >
-                      <td>
-                        <strong>#{formatNum(row.rank)}</strong>
-                      </td>
-                      <td>{row.username}</td>
-                      <td>
-                        <FiTarget />
-                        {formatNum(row.correct_count)}
-                      </td>
-                      <td>{formatNum(row.wrong_count)}</td>
-                      <td>{formatNum(row.score_percent)}%</td>
-                      <td>
-                        <FiClock />
-                        {formatNum(row.total_time_seconds)}s
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+            <Standings rows={result.leaderboard} />
 
             <div className={heistStyles.demoActions}>
               <button type="button" className={heistStyles.secondaryBtn} onClick={() => navigate("/heist")}>

@@ -31,7 +31,7 @@ import { getUserProfile } from "../../lib/users";
 import { getMyClan } from "../../lib/clans";
 import { getCopupJrBalance } from "../../lib/heists";
 import { getSoundEnabled, setSoundEnabled } from "../../lib/sound";
-import { isWalletHidden, setWalletHidden, WALLET_HIDE_KEY, WALLET_VISIBILITY_EVENT } from "../../lib/walletVisibility";
+import { isWalletHidden, setWalletHidden, useWalletHidden } from "../../lib/walletVisibility";
 import {
   canUseWebPush,
   enableWebPushNotifications,
@@ -50,9 +50,7 @@ export default function UserToolbar() {
   const [hasClan, setHasClan] = useState(false);
   const [loading, setLoading] = useState(false);
   const [soundOn, setSoundOn] = useState(() => getSoundEnabled());
-  const [hideCoins, setHideCoins] = useState(
-    () => isWalletHidden()
-  );
+  const hideCoins = useWalletHidden();
   const [webPushStatus, setWebPushStatus] = useState(() => getWebPushStatus());
   const [enablingAlerts, setEnablingAlerts] = useState(false);
   const [alertMessage, setAlertMessage] = useState("");
@@ -162,17 +160,6 @@ export default function UserToolbar() {
     if (!token) return;
     fetchProfile();
   }, [token, fetchProfile]);
-
-  useEffect(() => {
-    const syncVisibility = () => setHideCoins(isWalletHidden());
-    const onStorage = (event) => event.key === WALLET_HIDE_KEY && syncVisibility();
-    window.addEventListener("storage", onStorage);
-    window.addEventListener(WALLET_VISIBILITY_EVENT, syncVisibility);
-    return () => {
-      window.removeEventListener("storage", onStorage);
-      window.removeEventListener(WALLET_VISIBILITY_EVENT, syncVisibility);
-    };
-  }, []);
 
   // ✅ 3) listen for balance updates (buy/bid/heist) and refetch immediately
   useEffect(() => {

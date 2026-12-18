@@ -8,17 +8,17 @@
 .main {
   width: min(var(--brand-width), 100% - 2 * var(--brand-gutter));
   margin: auto;
-  padding: 110px 0 48px;
+  padding: 112px 0 48px;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 18px;
+  gap: var(--space-4);
   overflow-wrap: anywhere;
 }
 
 .title, .byline, .story, .reward, .eyebrow, .main a, .main button, .archiveSearch {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--space-2);
 }
 
 .title, .story { justify-content: space-between; }
@@ -30,7 +30,7 @@
   text-transform: uppercase;
   letter-spacing: .1em;
   font-weight: 750;
-  margin-bottom: 6px;
+  margin-bottom: var(--space-2);
 }
 
 .main button, .main a {
@@ -39,7 +39,7 @@
   border: 1px solid var(--color-border);
   background: var(--color-background-muted);
   border-radius: var(--brand-control);
-  padding: 10px 14px;
+  padding: var(--space-3) var(--space-4);
   min-height: 44px;
   font-weight: 650;
   font-size: 14px;
@@ -55,22 +55,22 @@
   border-radius: var(--brand-radius);
   background: var(--color-background-surface);
   border: 1px solid var(--color-border);
-  box-shadow: var(--brand-shadow);
-  padding: clamp(16px, 2vw, 26px);
+  box-shadow: var(--shadow-floating);
+  padding: clamp(var(--space-4), 2vw, var(--space-7));
 }
 
 .selectorRow {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
-  gap: 14px;
+  gap: var(--space-3);
   align-items: center;
-  padding: 14px;
+  padding: var(--space-4);
 }
 
 .selectorMid { position: relative; }
 .main .pageBtn { padding: 0; width: 44px; font-size: 20px; }
 .main .archiveTrigger { width: 100%; justify-content: space-between; text-align: left; }
-.archiveTrigger > span, .archiveOption > span:last-child { display: grid; gap: 4px; min-width: 0; }
+.archiveTrigger > span, .archiveOption > span:last-child { display: grid; gap: var(--space-1); min-width: 0; }
 .archiveTrigger strong, .archiveTrigger small { white-space: nowrap; text-overflow: ellipsis; overflow: hidden; }
 .main small, .card p, .story p, .selectorSub, .byline, .clanMeta, .clanStats span, .softNote {
   color: var(--color-text-secondary);
@@ -79,22 +79,22 @@
   font-weight: 500;
 }
 
-.selectorSub { margin-top: 5px; }
-.archiveMenu { position: absolute; inset: calc(100% + 6px) 0 auto; z-index: 10; padding: 10px; }
-.archiveSearch { padding: 0 10px; background: var(--color-background-muted); border-radius: var(--brand-control); }
+.selectorSub { margin-top: var(--space-1); }
+.archiveMenu { position: absolute; inset: calc(100% + 6px) 0 auto; z-index: 10; padding: var(--space-3); }
+.archiveSearch { padding: 0 var(--space-3); background: var(--color-background-muted); border-radius: var(--brand-control); }
 .archiveSearch input { min-width: 0; width: 100%; background: transparent; border: 0; color: inherit; min-height: 44px; }
-.archiveOptions { max-height: min(42dvh, 320px); overflow: auto; margin-top: 6px; }
+.archiveOptions { max-height: min(42dvh, 320px); overflow: auto; margin-top: var(--space-2); }
 .main .archiveOption { width: 100%; text-align: left; justify-content: start; background: transparent; border-color: transparent; }
 .main .archiveOptionActive { background: var(--color-accent-muted); }
 .archiveOptionMark { width: 24px; flex: none; color: var(--color-accent); }
-.archiveEmpty, .softNote { padding: 16px 0; }
+.archiveEmpty, .softNote { padding: var(--space-4) 0; }
 
 .spotlight {
   display: grid;
   grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-  gap: 20px;
+  gap: var(--space-5);
   align-items: center;
-  background: radial-gradient(ellipse at top left, color-mix(in srgb, var(--color-text-warning) 15%, transparent), transparent 70%), var(--color-background-surface);
+  background: var(--brand-spotlight);
 }
 
 .spotlight .eyebrow { color: var(--color-text-warning); }
@@ -102,21 +102,21 @@
 .byline { flex-wrap: wrap; min-height: 44px; }
 .selectorTitle { min-height: 63px; display: grid; align-items: center; }
 .main .copy { padding: 0; border: none; background: transparent; color: var(--color-accent); }
-.reward { gap: 16px; }
-.reward > svg, .reward img { width: 62px; height: 62px; object-fit: cover; border-radius: 14px; }
-.reward > svg { padding: 14px; background: var(--color-accent-muted); color: var(--color-accent); }
+.reward { gap: var(--space-4); }
+.reward > svg, .reward img { width: 62px; height: 62px; object-fit: cover; border-radius: var(--brand-control); }
+.reward > svg { padding: var(--space-4); background: var(--color-accent-muted); color: var(--color-accent); }
 .reward strong { font-size: clamp(20px, 3vw, 28px); }
-.story { min-height: 61px; grid-column: 1 / -1; border-top: 1px solid var(--color-border); padding-top: 16px; }
+.story { min-height: 61px; grid-column: 1 / -1; border-top: 1px solid var(--color-border); padding-top: var(--space-4); }
 .story p { font-size: 15px; }
-.card h2 { font-size: 20px; margin-bottom: 4px; }
-.clanList { margin-top: 16px; }
+.card h2 { font-size: 20px; margin-bottom: var(--space-1); }
+.clanList { margin-top: var(--space-4); }
 .clanRankCard {
   display: grid;
   grid-template-columns: 32px 40px minmax(0, 1fr) 75px 105px;
-  gap: 12px;
+  gap: var(--space-3);
   align-items: center;
   border-top: 1px solid var(--color-border);
-  padding-block: 14px;
+  padding-block: var(--space-4);
 }
 
 .clanRank { color: var(--color-accent); }
@@ -127,14 +127,14 @@
 .clanStats { display: grid; text-align: right; }
 
 @media (max-width: 640px) {
-  .main { padding-top: 92px; gap: 12px; }
-  .selectorRow { gap: 6px; padding: 10px 6px; }
+  .main { padding-top: 92px; gap: var(--space-3); }
+  .selectorRow { gap: var(--space-1); padding: var(--space-3) var(--space-2); }
   .main .pageBtn { width: 36px; }
   .archiveMenu { inset-inline: -42px; }
   .selectorMid .eyebrow { font-size: 10px; }
   .selectorSub { font-size: 11px; }
-  .spotlight { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .spotlight { grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
   .story { flex-direction: column; align-items: stretch; }
-  .clanRankCard { grid-template-columns: 26px 34px minmax(0, 1fr) auto; gap: 8px; }
-  .clanRankCard > :nth-child(5) { grid-column: 3 / -1; display: flex; gap: 6px; align-items: center; }
+  .clanRankCard { grid-template-columns: 26px 34px minmax(0, 1fr) auto; gap: var(--space-2); }
+  .clanRankCard > :nth-child(5) { grid-column: 3 / -1; display: flex; gap: var(--space-1); align-items: center; }
 }

@@ -142,7 +142,7 @@ export default function Affiliate() {
           </div>
         ) : null}
 
-        <section className={`${styles.statsGrid} ${styles.statsList}`}>
+        <section className={styles.statsGrid}>
           <div>
             <FiUsers />
             <span>Direct affiliates</span>

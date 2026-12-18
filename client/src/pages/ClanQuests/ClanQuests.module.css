@@ -9,9 +9,9 @@
 .main {
   width: min(var(--brand-width), calc(100% - 28px));
   margin: 0 auto;
-  padding: 112px 0 42px;
+  padding: 112px 0 44px;
   display: grid;
-  gap: 16px;
+  gap: var(--space-4);
   flex: 1 0 auto;
 }
 
@@ -26,17 +26,17 @@
 }
 
 .hero {
-  border-radius: 30px;
-  padding: 24px;
+  border-radius: var(--brand-radius);
+  padding: var(--space-6);
   display: grid;
   grid-template-columns: 1fr auto;
-  gap: 18px;
+  gap: var(--space-4);
   align-items: center;
 }
 
 .kicker,
 .status {
-  margin: 0 0 8px;
+  margin: 0 0 var(--space-2);
   color: var(--color-accent);
   font-size: 0.74rem;
   font-weight: 800;
@@ -65,16 +65,16 @@
 }
 
 .hero p {
-  margin: 12px 0 0;
+  margin: var(--space-3) 0 0;
   max-width: 68ch;
 }
 
 .pills,
 .questMeta {
   display: flex;
-  gap: 8px;
+  gap: var(--space-2);
   flex-wrap: wrap;
-  margin-top: 14px;
+  margin-top: var(--space-4);
 }
 
 .pills span,
@@ -82,10 +82,10 @@
   border: 1px solid var(--color-border);
   background: var(--color-background-muted);
   border-radius: 999px;
-  padding: 8px 10px;
+  padding: var(--space-2) var(--space-3);
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-2);
   font-size: 0.76rem;
   font-weight: 800;
 }
@@ -111,11 +111,11 @@
 
 .joinBtn {
   width: fit-content;
-  margin-top: 14px;
-  padding: 0 16px;
+  margin-top: var(--space-4);
+  padding: 0 var(--space-4);
   background: var(--color-accent);
   color: var(--color-on-accent);
-  border-color: rgba(186, 255, 199, 0.28);
+  border-color: color-mix(in srgb, var(--color-accent) 28%, transparent);
 }
 
 .joinBtn:disabled {
@@ -125,18 +125,19 @@
 
 .questList {
   display: grid;
-  gap: 16px;
+  gap: var(--space-4);
 }
 
 .questCard {
   border-radius: var(--brand-radius);
-  padding: 18px;
+  --panel-inset: var(--space-5);
+  padding: var(--panel-inset);
 }
 
 .questTop {
   display: grid;
   grid-template-columns: 1fr auto;
-  gap: 16px;
+  gap: var(--space-4);
   align-items: start;
 }
 
@@ -145,13 +146,14 @@
 }
 
 .questTop p {
-  margin: 8px 0 0;
+  margin: var(--space-2) 0 0;
 }
 
 .prizeBox {
   min-width: 130px;
-  border-radius: 20px;
-  padding: 14px;
+  border-radius: var(--brand-radius);
+  --panel-inset: var(--space-4);
+  padding: var(--panel-inset);
   background: var(--color-accent-muted);
   text-align: center;
 }
@@ -166,14 +168,14 @@
 }
 
 .prizeBox span {
-  margin-top: 4px;
+  margin-top: var(--space-1);
   color: var(--color-text-secondary);
   font-size: 0.76rem;
   font-weight: 800;
 }
 
 .board {
-  margin-top: 16px;
+  margin-top: var(--space-4);
   border: 1px solid var(--color-border);
   border-radius: var(--brand-radius);
   overflow: hidden;
@@ -184,12 +186,12 @@
 .clanRow {
   display: grid;
   grid-template-columns: 52px 56px minmax(0, 1fr) 100px;
-  gap: 12px;
+  gap: var(--space-3);
   align-items: center;
 }
 
 .boardHead {
-  padding: 12px;
+  padding: var(--space-3);
   color: var(--color-text-secondary);
   font-size: 0.76rem;
   font-weight: 800;
@@ -201,7 +203,7 @@
 }
 
 .clanRow {
-  padding: 12px;
+  padding: var(--space-3);
   border-top: 1px solid var(--color-border);
 }
 
@@ -215,7 +217,7 @@
 .rank {
   width: 42px;
   height: 42px;
-  border-radius: 16px;
+  border-radius: var(--brand-control);
   color: var(--color-accent);
   background: var(--color-accent-muted);
 }
@@ -223,7 +225,7 @@
 .logo {
   width: 56px;
   height: 56px;
-  border-radius: 18px;
+  border-radius: var(--brand-control);
   overflow: hidden;
   background: var(--color-background-muted);
 }
@@ -247,8 +249,8 @@
 }
 
 .wins {
-  border-radius: 16px;
-  padding: 9px 10px;
+  border-radius: var(--brand-control);
+  padding: var(--space-2) var(--space-3);
   background: var(--color-background-muted);
   text-align: center;
 }
@@ -267,17 +269,19 @@
 
 .error,
 .empty {
-  border-radius: 20px;
-  padding: 14px;
+  border-radius: var(--brand-radius);
+  --panel-inset: var(--space-4);
+  padding: var(--panel-inset);
 }
 
 .skeletonQuest {
   min-height: 280px;
   border-radius: var(--brand-radius);
-  padding: 18px;
+  --panel-inset: var(--space-5);
+  padding: var(--panel-inset);
   display: grid;
   align-content: center;
-  gap: 14px;
+  gap: var(--space-3);
   position: relative;
   overflow: hidden;
 }
@@ -295,7 +299,7 @@
   width: 70%;
   height: 18px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.1);
+  background: var(--color-background-muted);
 }
 
 .skeletonQuest span:nth-child(2) {
@@ -305,7 +309,7 @@
 .skeletonQuest span:nth-child(3) {
   width: 88%;
   height: 92px;
-  border-radius: 20px;
+  border-radius: var(--brand-radius);
 }
 
 @keyframes shimmer {

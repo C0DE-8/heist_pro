@@ -8,9 +8,9 @@
 .main {
   width: min(1440px, calc(100% - clamp(28px, 4vw, 64px)));
   margin: 0 auto;
-  padding: 18px 0 48px;
+  padding: var(--space-5) 0 48px;
   display: grid;
-  gap: 18px;
+  gap: var(--space-4);
 }
 
 .hero,
@@ -20,20 +20,20 @@
 .errorBox {
   border: 1px solid var(--admin-line);
   background: var(--admin-panel);
-  box-shadow: var(--admin-shadow);
+  box-shadow: var(--brand-shadow);
 }
 
 .hero {
-  border-radius: 16px;
-  padding: 24px;
+  border-radius: var(--brand-radius);
+  padding: var(--space-6);
   display: grid;
   grid-template-columns: 1fr auto;
-  gap: 18px;
+  gap: var(--space-4);
   align-items: center;
 }
 
 .kicker {
-  margin: 0 0 8px;
+  margin: 0 0 var(--space-2);
   color: var(--admin-accent);
   font-size: 0.72rem;
   font-weight: 750;
@@ -53,7 +53,7 @@
 }
 
 .hero p {
-  margin: 12px 0 0;
+  margin: var(--space-3) 0 0;
   max-width: 62ch;
   color: var(--admin-muted);
   line-height: 1.55;
@@ -66,12 +66,12 @@
   min-height: 44px;
   border: 1px solid var(--admin-line);
   border-radius: 999px;
-  padding: 0 16px;
+  padding: 0 var(--space-4);
   color: var(--admin-text);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: var(--space-2);
   font: inherit;
   font-weight: 750;
   cursor: pointer;
@@ -82,7 +82,7 @@
 }
 
 .primaryBtn {
-  background: linear-gradient(90deg, #10b981, #22d3ee);
+  background: linear-gradient(90deg, #10b981, var(--color-accent));
   color: #04111f;
 }
 
@@ -102,14 +102,15 @@
 .statsGrid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
+  gap: var(--space-3);
 }
 
 .statBox {
-  border-radius: 16px;
-  padding: 16px;
+  border-radius: var(--brand-radius);
+  --panel-inset: var(--space-4);
+  padding: var(--panel-inset);
   display: grid;
-  gap: 8px;
+  gap: var(--space-2);
 }
 
 .statBox svg {
@@ -128,18 +129,18 @@
 }
 
 .filters {
-  border-radius: 16px;
-  padding: 14px;
+  border-radius: var(--brand-control);
+  padding: var(--space-4);
   display: grid;
   grid-template-columns: 1fr 180px auto;
-  gap: 12px;
+  gap: var(--space-3);
   align-items: end;
 }
 
 .filters label,
 .field {
   display: grid;
-  gap: 8px;
+  gap: var(--space-2);
 }
 
 .filters label > span,
@@ -153,7 +154,7 @@
   display: grid;
   grid-template-columns: auto 1fr;
   align-items: center;
-  gap: 10px;
+  gap: var(--space-2);
 }
 
 .searchBox svg {
@@ -167,8 +168,8 @@
   width: 100%;
   min-height: 46px;
   border: 1px solid var(--admin-line);
-  border-radius: 16px;
-  padding: 0 14px;
+  border-radius: var(--brand-control);
+  padding: 0 var(--space-4);
   background: var(--admin-soft);
   color: var(--admin-text);
   font: inherit;
@@ -190,28 +191,29 @@
 .field select:focus,
 .filters select:focus,
 .searchBox:focus-within {
-  border-color: rgba(34, 211, 238, 0.55);
-  box-shadow: 0 0 0 4px rgba(34, 211, 238, 0.08);
+  border-color: color-mix(in srgb, var(--color-accent) 55%, transparent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-accent) 8%, transparent);
 }
 
 .contentGrid {
   display: grid;
   grid-template-columns: minmax(320px, 0.85fr) minmax(0, 1.15fr);
-  gap: 16px;
+  gap: var(--space-4);
   align-items: start;
 }
 
 .panel {
-  border-radius: 16px;
-  padding: 18px;
+  border-radius: var(--brand-radius);
+  --panel-inset: var(--space-5);
+  padding: var(--panel-inset);
   display: grid;
-  gap: 16px;
+  gap: var(--space-4);
 }
 
 .panelHead {
   display: flex;
   justify-content: space-between;
-  gap: 14px;
+  gap: var(--space-3);
   align-items: flex-start;
 }
 
@@ -230,7 +232,7 @@
 .blockedPill {
   width: fit-content;
   border-radius: 999px;
-  padding: 5px 10px;
+  padding: var(--space-1) var(--space-3);
   font-size: 0.72rem;
   font-weight: 750;
 }
@@ -253,30 +255,30 @@
 
 .userList {
   display: grid;
-  gap: 10px;
+  gap: var(--space-2);
   max-height: 650px;
   overflow: auto;
-  padding-right: 4px;
+  padding-right: var(--space-1);
 }
 
 .userRow {
   width: 100%;
   min-height: 72px;
   border: 1px solid var(--admin-line);
-  border-radius: 18px;
-  padding: 10px;
+  border-radius: var(--brand-control);
+  padding: var(--space-3);
   background: var(--admin-soft);
   color: var(--admin-text);
   display: grid;
   grid-template-columns: 42px 1fr auto;
-  gap: 10px;
+  gap: var(--space-2);
   align-items: center;
   text-align: left;
   cursor: pointer;
 }
 
 .userRowActive {
-  border-color: rgba(34, 211, 238, 0.5);
+  border-color: color-mix(in srgb, var(--color-accent) 50%, transparent);
   background: var(--color-accent-muted);
 }
 
@@ -286,7 +288,7 @@
   border-radius: 50%;
   display: grid;
   place-items: center;
-  background: linear-gradient(135deg, #10b981, #22d3ee);
+  background: linear-gradient(135deg, #10b981, var(--color-accent));
   color: #03131f;
   font-weight: 750;
 }
@@ -294,7 +296,7 @@
 .userMeta {
   min-width: 0;
   display: grid;
-  gap: 4px;
+  gap: var(--space-1);
 }
 
 .userMeta strong,
@@ -311,7 +313,7 @@
 
 .userFlags {
   display: flex;
-  gap: 6px;
+  gap: var(--space-1);
   flex-wrap: wrap;
   justify-content: flex-end;
 }
@@ -319,8 +321,9 @@
 .emptyState {
   min-height: 120px;
   border: 1px dashed var(--admin-line);
-  border-radius: 18px;
-  padding: 18px;
+  border-radius: var(--brand-radius);
+  --panel-inset: var(--space-5);
+  padding: var(--panel-inset);
   color: var(--admin-muted);
   display: grid;
   place-items: center;
@@ -331,13 +334,13 @@
 .detailStats {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--space-2);
 }
 
 .detailStats span,
 .metaLine span {
   border-radius: 999px;
-  padding: 7px 10px;
+  padding: var(--space-2) var(--space-3);
   background: var(--admin-soft);
   color: var(--admin-muted);
   font-size: 0.76rem;
@@ -347,7 +350,7 @@
 .formGrid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
+  gap: var(--space-3);
 }
 
 .fullField {
@@ -357,18 +360,18 @@
 .checks {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: var(--space-2);
 }
 
 .checks label {
   min-height: 42px;
   border: 1px solid var(--admin-line);
   border-radius: 999px;
-  padding: 0 14px;
+  padding: 0 var(--space-4);
   background: var(--admin-soft);
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-2);
   font-weight: 750;
 }
 
@@ -379,24 +382,25 @@
 .metaLine {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--space-2);
 }
 
 .actions {
   display: flex;
-  gap: 10px;
+  gap: var(--space-2);
   flex-wrap: wrap;
 }
 
 .errorBox {
   border-color: rgba(248, 113, 113, 0.22);
-  border-radius: 16px;
-  padding: 16px;
+  border-radius: var(--brand-radius);
+  --panel-inset: var(--space-4);
+  padding: var(--panel-inset);
   color: var(--admin-danger);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: var(--space-3);
 }
 
 .errorBox button {
@@ -432,8 +436,8 @@
   .hero,
   .panel,
   .filters {
-    border-radius: 16px;
-    padding: 14px;
+    border-radius: var(--brand-control);
+    padding: var(--space-4);
   }
 
   .userRow {

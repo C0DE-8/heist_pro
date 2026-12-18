@@ -8,9 +8,9 @@
 .main {
   width: min(1440px, calc(100% - clamp(28px, 4vw, 64px)));
   margin: 0 auto;
-  padding: 18px 0 42px;
+  padding: var(--space-5) 0 44px;
   display: grid;
-  gap: 18px;
+  gap: var(--space-4);
   min-width: 0;
 }
 
@@ -22,20 +22,20 @@
 .errorBox {
   border: 1px solid var(--admin-line);
   background: var(--admin-panel);
-  box-shadow: var(--admin-shadow);
+  box-shadow: var(--brand-shadow);
 }
 
 .hero {
-  border-radius: 16px;
-  padding: 24px;
+  border-radius: var(--brand-radius);
+  padding: var(--space-6);
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  gap: 18px;
+  gap: var(--space-4);
   align-items: center;
 }
 
 .kicker {
-  margin: 0 0 8px;
+  margin: 0 0 var(--space-2);
   color: var(--admin-accent);
   font-size: 0.72rem;
   font-weight: 750;
@@ -56,7 +56,7 @@
 }
 
 .hero p {
-  margin: 12px 0 0;
+  margin: var(--space-3) 0 0;
   max-width: 66ch;
   color: var(--admin-muted);
   line-height: 1.55;
@@ -70,12 +70,12 @@
   border: 1px solid var(--admin-line);
   min-height: 44px;
   border-radius: 999px;
-  padding: 0 15px;
+  padding: 0 var(--space-4);
   color: var(--admin-text);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: var(--space-2);
   font: inherit;
   font-weight: 750;
   cursor: pointer;
@@ -91,7 +91,7 @@
   border: 0;
   background: var(--color-accent);
   color: var(--color-on-accent);
-  box-shadow: var(--admin-shadow);
+  box-shadow: var(--brand-shadow);
 }
 
 .finalizeBtn {
@@ -110,13 +110,14 @@
 
 .errorBox {
   border-color: rgba(248, 113, 113, 0.22);
-  border-radius: 16px;
-  padding: 16px;
+  border-radius: var(--brand-radius);
+  --panel-inset: var(--space-4);
+  padding: var(--panel-inset);
   color: var(--admin-danger);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: var(--space-3);
 }
 
 .errorBox button {
@@ -127,15 +128,15 @@
 
 .statsGrid, .subNav {
   display: grid;
-  gap: 10px;
+  gap: var(--space-2);
   grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
 .statsGrid > div {
-  padding: 14px 16px;
-  border-radius: 14px;
+  padding: var(--space-4);
+  border-radius: var(--brand-control);
   display: grid;
-  gap: 8px;
+  gap: var(--space-2);
 }
 
 .subNav {
@@ -144,15 +145,17 @@
 
 .subNavLink, .subNavActive {
   display: flex;
-  gap: 10px;
+  gap: var(--space-2);
   align-items: center;
-  border-radius: 12px;
-  padding: 12px;
+  border-radius: var(--brand-radius);
+  --panel-inset: var(--space-3);
+  padding: var(--panel-inset);
   border: 1px solid var(--admin-line);
   color: var(--admin-text);
   background: var(--admin-panel);
   text-decoration: none;
   font-size: 14px;
+  box-shadow: var(--brand-shadow);
 }
 
 .subNavActive {
@@ -163,7 +166,7 @@
 
 .subNavLink:hover { border-color: var(--admin-accent); }
 .subNavIcon { color: var(--admin-accent); }
-.subNav small { display: block; color: var(--admin-muted); margin-top: 4px; }
+.subNav small { display: block; color: var(--admin-muted); margin-top: var(--space-1); }
 
 .statsGrid span,
 .field span,
@@ -188,25 +191,26 @@
   position: sticky;
   top: var(--admin-header-height);
   background: var(--admin-panel);
-  padding-block: 6px;
+  padding-block: var(--space-2);
   z-index: 20;
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 10px;
+  gap: var(--space-2);
 }
 
 .flowItem,
 .flowActive {
   min-height: 60px;
   border: 1px solid var(--admin-line);
-  border-radius: 18px;
-  padding: 11px;
+  border-radius: var(--brand-radius);
+  --panel-inset: var(--space-3);
+  padding: var(--panel-inset);
   color: var(--admin-text);
   background: var(--admin-panel);
-  box-shadow: var(--admin-shadow);
+  box-shadow: var(--brand-shadow);
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--space-2);
   min-width: 0;
   font: inherit;
   text-align: left;
@@ -226,7 +230,7 @@
 .mobileFlow span {
   min-width: 0;
   display: grid;
-  gap: 3px;
+  gap: var(--space-1);
 }
 
 .mobileFlow strong {
@@ -247,10 +251,11 @@
 .sidePanel,
 .mainPanel,
 .detailPanel {
-  border-radius: 16px;
-  padding: 18px;
+  border-radius: var(--brand-radius);
+  --panel-inset: var(--space-5);
+  padding: var(--panel-inset);
   display: grid;
-  gap: 14px;
+  gap: var(--space-3);
   min-width: 0;
   align-self: start;
 }
@@ -267,7 +272,7 @@
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 12px;
+  gap: var(--space-3);
   min-width: 0;
   flex-wrap: wrap;
 }
@@ -299,24 +304,24 @@
 .taskForm,
 .promoForm {
   display: grid;
-  gap: 12px;
+  gap: var(--space-3);
 }
 
 .modalForm {
   max-height: min(68vh, 680px);
   overflow: auto;
-  padding-right: 4px;
+  padding-right: var(--space-1);
 }
 
 .twoCol {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
+  gap: var(--space-2);
 }
 
 .field {
   display: grid;
-  gap: 8px;
+  gap: var(--space-2);
 }
 
 .field input,
@@ -333,8 +338,8 @@
   width: 100%;
   min-height: 46px;
   border: 1px solid var(--admin-line);
-  border-radius: 16px;
-  padding: 0 13px;
+  border-radius: var(--brand-control);
+  padding: 0 var(--space-3);
   color: var(--admin-text);
   background: var(--admin-soft);
   outline: none;
@@ -345,19 +350,17 @@
 .scheduleGrid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
+  gap: var(--space-3);
 }
 
 .scheduleCard {
   border: 1px solid rgba(159, 255, 231, 0.13);
-  border-radius: 16px;
-  padding: 14px;
+  border-radius: var(--brand-control);
+  padding: var(--space-4);
   display: grid;
-  gap: 12px;
+  gap: var(--space-3);
   min-width: 0;
   background:
-    radial-gradient(circle at 12% 0%, rgba(159, 255, 231, 0.13), transparent 34%),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.035)),
     var(--admin-panel);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
 }
@@ -365,7 +368,7 @@
 .scheduleTitle {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--space-2);
   color: var(--admin-text);
   font-size: 0.9rem;
   font-weight: 750;
@@ -374,7 +377,7 @@
 .scheduleIcon {
   width: 34px;
   height: 34px;
-  border-radius: 12px;
+  border-radius: var(--brand-control);
   display: grid;
   place-items: center;
   color: var(--admin-accent);
@@ -384,13 +387,13 @@
 .scheduleFields {
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-  gap: 10px;
+  gap: var(--space-2);
   min-width: 0;
 }
 
 .scheduleFields label {
   display: grid;
-  gap: 7px;
+  gap: var(--space-2);
   min-width: 0;
 }
 
@@ -419,8 +422,8 @@
 
 .scheduleInputWrap input {
   min-height: 48px;
-  padding-left: 38px;
-  border-radius: 15px;
+  padding-left: 40px;
+  border-radius: var(--brand-control);
   background: var(--admin-panel);
 }
 
@@ -432,7 +435,7 @@
 .autoHeistForm {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
-  gap: 12px;
+  gap: var(--space-3);
   align-items: end;
   min-width: 0;
 }
@@ -440,7 +443,7 @@
 .demoUserForm {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
-  gap: 10px;
+  gap: var(--space-2);
   align-items: end;
   min-width: 0;
 }
@@ -448,9 +451,9 @@
 .demoBankForm {
   display: grid;
   grid-template-columns: minmax(180px, 1fr) auto;
-  gap: 10px;
+  gap: var(--space-2);
   align-items: end;
-  margin-top: 16px;
+  margin-top: var(--space-4);
 }
 
 .promoForm {
@@ -464,7 +467,7 @@
 }
 
 .softNote {
-  margin: 10px 0 0;
+  margin: var(--space-3) 0 0;
   color: var(--admin-muted);
   font-size: 0.88rem;
   font-weight: 650;
@@ -473,21 +476,21 @@
 .demoBankStrip {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 4px;
+  gap: var(--space-2);
+  margin-bottom: var(--space-1);
 }
 
 .demoChipGroup {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: var(--space-1);
 }
 
 .demoChip,
 .demoChipOff {
   border: 1px solid var(--admin-line);
   border-radius: 999px;
-  padding: 8px 12px;
+  padding: var(--space-2) var(--space-3);
   color: var(--admin-text);
   background: var(--admin-soft);
   font: inherit;
@@ -547,7 +550,7 @@
 .autoHeistActions {
   grid-column: 1 / -1;
   display: flex;
-  gap: 10px;
+  gap: var(--space-2);
   flex-wrap: wrap;
 }
 
@@ -555,11 +558,11 @@
   min-height: 44px;
   border: 1px solid var(--admin-line);
   border-radius: 999px;
-  padding: 0 14px;
+  padding: 0 var(--space-4);
   background: var(--admin-soft);
   display: inline-flex;
   align-items: center;
-  gap: 9px;
+  gap: var(--space-2);
   color: var(--admin-text);
   font-weight: 750;
 }
@@ -572,19 +575,19 @@
 
 .field textarea {
   min-height: 92px;
-  padding: 12px 13px;
+  padding: var(--space-3);
   resize: vertical;
 }
 
 .bulkQuestionBox {
   border: 1px solid rgba(159, 255, 231, 0.14);
-  border-radius: 16px;
-  padding: 14px;
+  border-radius: var(--brand-control);
+  padding: var(--space-4);
   background:
     radial-gradient(circle at 16% 12%, rgba(159, 255, 231, 0.12), transparent 34%),
     rgba(255, 255, 255, 0.055);
   display: grid;
-  gap: 12px;
+  gap: var(--space-3);
 }
 
 .bulkQuestionHead,
@@ -592,7 +595,7 @@
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  gap: 12px;
+  gap: var(--space-3);
 }
 
 .bulkQuestionHead h3,
@@ -606,7 +609,7 @@
 .bulkQuestionHead > span {
   flex: 0 0 auto;
   border-radius: 999px;
-  padding: 7px 10px;
+  padding: var(--space-2) var(--space-3);
   color: var(--admin-accent);
   background: var(--color-accent-muted);
   font-size: 0.75rem;
@@ -617,8 +620,8 @@
   width: 100%;
   min-height: 150px;
   border: 1px solid var(--admin-line);
-  border-radius: 18px;
-  padding: 13px;
+  border-radius: var(--brand-control);
+  padding: var(--space-3);
   color: var(--admin-text);
   background: var(--admin-panel);
   outline: none;
@@ -626,6 +629,7 @@
   font-weight: 760;
   line-height: 1.5;
   resize: vertical;
+  box-shadow: var(--brand-shadow);
 }
 
 .bulkQuestionBox textarea:focus {
@@ -637,7 +641,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: var(--space-2);
   flex-wrap: wrap;
 }
 
@@ -650,20 +654,20 @@
 .bulkPreview {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
-  gap: 8px;
+  gap: var(--space-2);
 }
 
 .bulkPreview span,
 .bulkPreview small {
   border: 1px solid var(--admin-line);
-  border-radius: 15px;
-  padding: 10px;
+  border-radius: var(--brand-control);
+  padding: var(--space-3);
   background: var(--admin-soft);
 }
 
 .bulkPreview span {
   display: grid;
-  gap: 7px;
+  gap: var(--space-2);
 }
 
 .bulkPreview strong {
@@ -675,7 +679,7 @@
 .bulkPreview em {
   width: fit-content;
   border-radius: 999px;
-  padding: 5px 8px;
+  padding: var(--space-1) var(--space-2);
   color: var(--admin-accent);
   background: var(--color-accent-muted);
   font-size: 0.7rem;
@@ -707,14 +711,14 @@
 .heistGrid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
-  gap: 14px;
+  gap: var(--space-3);
   align-content: start;
 }
 
 .heistControls {
   display: grid;
   grid-template-columns: minmax(260px, 0.95fr) minmax(0, 1.05fr);
-  gap: 12px;
+  gap: var(--space-3);
   align-items: center;
   min-width: 0;
 }
@@ -722,13 +726,13 @@
 .searchBox {
   min-height: 50px;
   border: 1px solid var(--admin-line);
-  border-radius: 18px;
-  padding: 0 14px;
+  border-radius: var(--brand-control);
+  padding: 0 var(--space-4);
   background: var(--admin-soft);
   color: var(--admin-muted);
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--space-2);
   min-width: 0;
 }
 
@@ -750,7 +754,7 @@
 .filterChips {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--space-2);
   justify-content: flex-end;
 }
 
@@ -759,7 +763,7 @@
   min-height: 42px;
   border: 1px solid var(--admin-line);
   border-radius: 999px;
-  padding: 0 13px;
+  padding: 0 var(--space-3);
   color: var(--admin-muted);
   background: var(--admin-soft);
   font: inherit;
@@ -777,11 +781,11 @@
 .heistCard {
   display: grid;
   align-content: start;
-  gap: 10px;
-  padding: 16px;
+  gap: var(--space-2);
+  padding: var(--space-4);
   min-width: 0;
   border: 1px solid var(--admin-line);
-  border-radius: 14px;
+  border-radius: var(--brand-control);
   background: var(--admin-panel);
   color: var(--admin-text);
   text-align: left;
@@ -804,7 +808,7 @@
     grid-column: 1 / -1;
     grid-template-columns: auto 1fr auto;
     align-items: center;
-    gap: 6px 16px;
+    gap: var(--space-1) var(--space-4);
   }
   .heistCard:only-child .status { grid-row: span 2; }
   .heistCard:only-child small { grid-column: 2; }
@@ -815,7 +819,7 @@
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 10px;
+  gap: var(--space-2);
   flex-wrap: wrap;
 }
 
@@ -846,7 +850,7 @@
 .status {
   width: fit-content;
   border-radius: 999px;
-  padding: 7px 10px;
+  padding: var(--space-2) var(--space-3);
   color: var(--admin-accent);
   background: var(--color-accent-muted);
   font-size: 0.72rem;
@@ -868,13 +872,13 @@
 .cardStats {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--space-2);
 }
 
 .cardStats em,
 .dataRow em {
   border-radius: 999px;
-  padding: 7px 9px;
+  padding: var(--space-2);
   color: var(--admin-muted);
   background: var(--admin-soft);
   font-size: 0.72rem;
@@ -885,28 +889,29 @@
 .detailGrid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 16px;
+  gap: var(--space-4);
   align-items: start;
 }
 
 .metaGrid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 10px;
+  gap: var(--space-2);
 }
 
 .metaGrid div,
 .dataRow,
 .emptyState {
   border: 1px solid var(--admin-line);
-  border-radius: 18px;
-  padding: 13px;
+  border-radius: var(--brand-radius);
+  --panel-inset: var(--space-3);
+  padding: var(--panel-inset);
   background: var(--admin-soft);
 }
 
 .metaGrid strong {
   display: block;
-  margin-top: 5px;
+  margin-top: var(--space-1);
   color: var(--admin-text);
   overflow-wrap: anywhere;
 }
@@ -914,7 +919,7 @@
 .statusBox {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 10px;
+  gap: var(--space-2);
   align-items: center;
   min-width: 0;
 }
@@ -922,7 +927,7 @@
 .questionRow {
   display: grid;
   grid-template-columns: 38px minmax(0, 1fr) 110px 82px 44px;
-  gap: 8px;
+  gap: var(--space-2);
   align-items: center;
 }
 
@@ -941,7 +946,7 @@
 .questionRow button,
 .rowActions button {
   border: 1px solid var(--admin-line);
-  border-radius: 14px;
+  border-radius: var(--brand-control);
   color: var(--admin-text);
   background: var(--admin-soft);
   cursor: pointer;
@@ -955,28 +960,28 @@
 .inlineActions {
   display: flex;
   justify-content: flex-end;
-  gap: 10px;
+  gap: var(--space-2);
   flex-wrap: wrap;
   min-width: 0;
 }
 
 .rows {
   display: grid;
-  gap: 10px;
+  gap: var(--space-2);
 
   align-content: start;
 }
 
 .rowsWide {
   display: grid;
-  gap: 10px;
+  gap: var(--space-2);
 }
 
 .dataRow {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: var(--space-3);
   min-width: 0;
   max-width: 100%;
 }
@@ -1009,12 +1014,12 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding: 10px 12px;
+  gap: var(--space-3);
+  padding: var(--space-3);
   border: 1px solid rgba(159, 255, 231, 0.28);
-  border-radius: 14px;
+  border-radius: var(--brand-radius);
   background: var(--admin-panel);
-  box-shadow: var(--admin-shadow);
+  box-shadow: var(--brand-shadow);
 }
 
 .selectionBar strong {
@@ -1025,13 +1030,13 @@
 .selectionBar button {
   min-height: 36px;
   border: 1px solid rgba(248, 113, 113, 0.28);
-  border-radius: 10px;
-  padding: 0 11px;
+  border-radius: var(--radius-small);
+  padding: 0 var(--space-3);
   color: var(--admin-danger);
   background: rgba(248, 113, 113, 0.12);
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: var(--space-2);
   font: inherit;
   font-size: 12px;
   font-weight: 750;
@@ -1041,7 +1046,7 @@
 .dataRow span {
   min-width: 0;
   display: grid;
-  gap: 4px;
+  gap: var(--space-1);
 }
 
 .dataRow strong {
@@ -1057,7 +1062,7 @@
   min-height: 46px;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-2);
 }
 
 .checkField input {
@@ -1068,7 +1073,7 @@
 
 .rowActions {
   display: flex;
-  gap: 8px;
+  gap: var(--space-2);
   flex: 0 1 auto;
   flex-wrap: wrap;
   justify-content: flex-end;
@@ -1077,7 +1082,7 @@
 
 .rowActions button {
   min-height: 36px;
-  padding: 0 10px;
+  padding: 0 var(--space-3);
 }
 
 .emptyState {
@@ -1099,13 +1104,13 @@
 
 .finalizeModal {
   display: grid;
-  gap: 16px;
+  gap: var(--space-4);
 }
 
 .finalizeBadge {
   width: 58px;
   height: 58px;
-  border-radius: 16px;
+  border-radius: var(--brand-control);
   display: grid;
   place-items: center;
   color: var(--admin-warning);
@@ -1124,7 +1129,7 @@
 }
 
 .finalizeModal p {
-  margin: 8px 0 0;
+  margin: var(--space-2) 0 0;
   color: var(--admin-muted);
   line-height: 1.55;
 }
@@ -1132,13 +1137,13 @@
 .finalizeGrid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
+  gap: var(--space-2);
 }
 
 .finalizeGrid div {
   border: 1px solid var(--admin-line);
-  border-radius: 16px;
-  padding: 13px;
+  border-radius: var(--brand-control);
+  padding: var(--space-3);
   background: var(--admin-soft);
 }
 
@@ -1150,7 +1155,7 @@
 
 .finalizeGrid strong {
   display: block;
-  margin-top: 5px;
+  margin-top: var(--space-1);
   color: var(--admin-text);
   overflow-wrap: anywhere;
 }
@@ -1166,8 +1171,8 @@
 
   .flowItem,
   .flowActive {
-    padding: 8px;
-    gap: 6px;
+    padding: var(--space-2);
+    gap: var(--space-1);
   }
 
   .detailGrid {
@@ -1193,13 +1198,13 @@
   }
 
   .hero {
-    border-radius: 16px;
+    border-radius: var(--brand-radius);
   }
 
 
 
   .subNav, .mobileFlow {
-    gap: 5px;
+    gap: var(--space-1);
   }
 
   .subNav a, .mobileFlow button {
@@ -1207,10 +1212,10 @@
     justify-content: center;
     align-items: center;
     text-align: center;
-    gap: 5px;
+    gap: var(--space-1);
     min-height: 58px;
-    padding: 7px 2px;
-    border-radius: 10px;
+    padding: var(--space-2) var(--space-1);
+    border-radius: var(--radius-small);
   }
 
   .subNav strong, .mobileFlow strong { font-size: clamp(10px, 2.9vw, 13px); }
@@ -1218,8 +1223,8 @@
   .mobileFlow { background: var(--admin-bg); }
   .subNavIcon { display: flex; }
 
-  .statsGrid { gap: 6px; }
-  .statsGrid > div { padding: 10px; }
+  .statsGrid { gap: var(--space-1); }
+  .statsGrid > div { padding: var(--space-3); }
   .statsGrid span { font-size: 11px; }
 
   .questionRow {
@@ -1247,15 +1252,15 @@
 @media (max-width: 560px) {
   .main {
     width: min(100%, calc(100% - 20px));
-    gap: 14px;
-    padding-bottom: 14px;
+    gap: var(--space-3);
+    padding-bottom: var(--space-4);
   }
 
   .statsGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .statsGrid > div { display: flex; align-items: center; justify-content: space-between; }
 
   .hero {
-    padding: 18px;
+    padding: var(--space-5);
   }
 
   .hero h1 {
@@ -1265,8 +1270,9 @@
 
   .mainPanel,
   .detailPanel {
-    border-radius: 16px;
-    padding: 14px;
+    border-radius: var(--brand-radius);
+    --panel-inset: var(--space-4);
+    padding: var(--panel-inset);
   }
 
   .detailPanel[id] {
@@ -1274,38 +1280,38 @@
   }
 
   .heistCard {
-    padding: 12px;
+    padding: var(--space-3);
   }
 
   .heistControls {
-    gap: 10px;
+    gap: var(--space-2);
   }
 
   .searchBox {
     min-height: 48px;
-    border-radius: 16px;
+    border-radius: var(--brand-control);
   }
 
-  .filterChips { gap: 4px; }
+  .filterChips { gap: var(--space-1); }
   .filterChip, .filterChipActive {
     flex: 1 0 auto;
-    padding: 0 6px;
+    padding: 0 var(--space-2);
     font-size: 11px;
   }
 
   .finalizeGrid {
     grid-template-columns: 1fr;
-    gap: 8px;
+    gap: var(--space-2);
   }
 
   .finalizeModal {
-    gap: 12px;
+    gap: var(--space-3);
   }
 
   .finalizeBadge {
     width: 50px;
     height: 50px;
-    border-radius: 17px;
+    border-radius: var(--brand-control);
   }
 
   .finalizeModal h3 {
@@ -1318,8 +1324,8 @@
   }
 
   .finalizeGrid div {
-    border-radius: 14px;
-    padding: 11px 12px;
+    border-radius: var(--brand-control);
+    padding: var(--space-3);
   }
 
   .twoCol,
@@ -1356,7 +1362,7 @@
 @media (max-width: 360px) {
   .subNav, .mobileFlow {
     grid-template-columns: repeat(2, minmax(0, 1fr)) 1.3fr repeat(2, minmax(0, 1fr));
-    gap: 3px;
+    gap: var(--space-1);
   }
 
   .filterChips { display: grid; grid-template-columns: repeat(6, 1fr); }

@@ -5,7 +5,9 @@ export default function AnimatedNumber({ value }) {
   const target = Number.isFinite(Number(value)) ? Number(value) : 0;
   const count = useMotionValue(0);
   const prefersReducedMotion = useReducedMotion();
-  const formattedCount = useTransform(count, (current) => Math.round(current).toLocaleString());
+  const formattedCount = useTransform(count, (current) =>
+    (current === target ? target : Math.trunc(current)).toLocaleString()
+  );
 
   useEffect(() => {
     if (prefersReducedMotion) {
@@ -16,6 +18,8 @@ export default function AnimatedNumber({ value }) {
     const controls = animate(count, target, { duration: 0.7, ease: "easeOut" });
     return () => controls.stop();
   }, [count, prefersReducedMotion, target]);
+
+  if (prefersReducedMotion) return <span>{target.toLocaleString()}</span>;
 
   return <Motion.span>{formattedCount}</Motion.span>;
 }

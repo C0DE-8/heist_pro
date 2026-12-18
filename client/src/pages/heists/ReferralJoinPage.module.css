@@ -7,9 +7,9 @@
 .main {
   width: min(100%, 960px);
   margin: 0 auto;
-  padding: 112px 14px 34px;
+  padding: 112px var(--space-4) 36px;
   display: grid;
-  gap: 16px;
+  gap: var(--space-4);
 }
 
 .backBtn,
@@ -18,13 +18,13 @@
   border: 1px solid var(--color-border);
   min-height: 44px;
   border-radius: 999px;
-  padding: 0 15px;
+  padding: 0 var(--space-4);
   color: var(--color-text-primary);
   background: var(--color-background-muted);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: var(--space-2);
   width: fit-content;
   font: inherit;
   font-weight: 800;
@@ -37,11 +37,11 @@
   position: relative;
   overflow: hidden;
   border: 1px solid var(--color-border);
-  border-radius: 32px;
+  border-radius: var(--brand-radius);
   min-height: 560px;
-  padding: 24px;
+  padding: var(--space-6);
   display: grid;
-  gap: 20px;
+  gap: var(--space-5);
   background: var(--color-background-surface);
   box-shadow: var(--brand-shadow);
 }
@@ -52,7 +52,7 @@
   inset: 0;
   pointer-events: none;
   background:
-    radial-gradient(circle at 16% 8%, rgba(186, 255, 199, 0.18), transparent 30%),
+    radial-gradient(circle at 16% 8%, color-mix(in srgb, var(--color-accent) 18%, transparent), transparent 30%),
     radial-gradient(circle at 84% 4%, rgba(118, 167, 255, 0.2), transparent 28%);
 }
 
@@ -66,7 +66,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: var(--space-3);
   flex-wrap: wrap;
 }
 
@@ -74,7 +74,7 @@
 .sharedBy {
   border-radius: 999px;
   min-height: 34px;
-  padding: 0 12px;
+  padding: 0 var(--space-3);
   display: inline-flex;
   align-items: center;
   font-size: 0.78rem;
@@ -93,7 +93,7 @@
 }
 
 .kicker {
-  margin: 0 0 8px;
+  margin: 0 0 var(--space-2);
   color: var(--color-accent);
   font-size: 0.72rem;
   font-weight: 800;
@@ -119,7 +119,7 @@
 
 .heroText p,
 .stateBox p {
-  margin: 14px 0 0;
+  margin: var(--space-4) 0 0;
   max-width: 64ch;
   color: var(--color-text-secondary);
   line-height: 1.55;
@@ -128,16 +128,17 @@
 .metricGrid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 10px;
+  gap: var(--space-2);
 }
 
 .metricGrid div {
   border: 1px solid var(--color-border);
-  border-radius: 20px;
-  padding: 14px;
+  border-radius: var(--brand-radius);
+  --panel-inset: var(--space-4);
+  padding: var(--panel-inset);
   background: var(--color-background-muted);
   display: grid;
-  gap: 8px;
+  gap: var(--space-2);
 }
 
 .metricGrid svg {
@@ -161,7 +162,7 @@
   border: 0;
   color: #10131b;
   background: #ffffff;
-  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.24);
+  box-shadow: var(--brand-shadow);
 }
 
 .primaryBtn:disabled,
@@ -172,8 +173,9 @@
 
 .notice,
 .errorBox {
-  border-radius: 18px;
-  padding: 13px;
+  border-radius: var(--brand-radius);
+  --panel-inset: var(--space-3);
+  padding: var(--panel-inset);
   font-weight: 800;
 }
 
@@ -194,7 +196,7 @@
   display: grid;
   place-items: center;
   align-content: center;
-  gap: 12px;
+  gap: var(--space-3);
   text-align: center;
 }
 
@@ -233,12 +235,13 @@
 
 @media (max-width: 560px) {
   .main {
-    padding: 104px 12px 28px;
+    padding: 104px var(--space-3) var(--space-7);
   }
 
   .card {
     min-height: auto;
-    padding: 18px;
+    --panel-inset: var(--space-5);
+    padding: var(--panel-inset);
     border-radius: var(--brand-radius);
   }
 

@@ -4,7 +4,7 @@
   right: 18px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--space-3);
   z-index: 99999;
   pointer-events: none;
 }
@@ -16,16 +16,16 @@
   overflow-wrap: anywhere;
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 14px 16px;
-  border-radius: 18px;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-radius: var(--brand-radius);
   backdrop-filter: blur(12px);
   border: 1px solid var(--color-border);
   background: var(--color-background-surface);
   color: var(--color-text-primary);
   font-weight: 600;
   font-size: 14px;
-  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
+  box-shadow: var(--shadow-floating);
   animation: slideIn 260ms ease;
   pointer-events: auto;
 }
@@ -92,7 +92,7 @@
 
 .action {
   border: 0;
-  padding: 4px 2px;
+  padding: var(--space-1);
   background: transparent;
   color: var(--color-accent);
   font: inherit;

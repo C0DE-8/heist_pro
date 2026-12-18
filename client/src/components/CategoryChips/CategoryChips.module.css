@@ -13,7 +13,7 @@
   display:flex;
   align-items:center;
   justify-content:space-between;
-  gap: 12px;
+  gap: var(--space-3);
   flex-wrap: wrap;
 }
 
@@ -21,7 +21,7 @@
 .topRightGroup{
   display:flex;
   align-items:center;
-  gap: 10px;
+  gap: var(--space-2);
   flex-wrap: wrap;
 }
 
@@ -32,9 +32,9 @@
   display:flex;
   align-items:center;
   justify-content:space-between;
-  gap: 10px;
-  padding: 12px 14px;
-  border-radius: 16px;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--brand-control);
   border: 1px solid rgba(255,255,255,0.06);
   background: rgba(0,0,0,0.28);
   color: var(--color-text-primary);
@@ -71,11 +71,11 @@
 .featurePill{
   display:inline-flex;
   align-items:center;
-  gap: 8px;
+  gap: var(--space-2);
   border-radius: 999px;
   border: 1px solid rgba(255,255,255,0.05);
   background: var(--color-background-muted);
-  padding: 10px 12px;
+  padding: var(--space-3);
   backdrop-filter: blur(12px);
   cursor: pointer;
   transition: background 120ms ease, border-color 120ms ease, transform 120ms ease;
@@ -122,11 +122,11 @@
 .livePill{
   display:inline-flex;
   align-items:center;
-  gap: 8px;
+  gap: var(--space-2);
   border-radius: 999px;
   border: 1px solid rgba(255,255,255,0.05);
   background: rgba(0,0,0,0.25);
-  padding: 10px 12px;
+  padding: var(--space-3);
   backdrop-filter: blur(12px);
 }
 
@@ -146,20 +146,20 @@
 
 /* dropdown menu */
 .menu{
-  margin-top: 10px;
-  border-radius: 16px;
+  margin-top: var(--space-3);
+  border-radius: var(--brand-control);
   border: 1px solid rgba(255,255,255,0.06);
   background: rgba(12,16,30,0.92);
   backdrop-filter: blur(16px);
-  box-shadow: 0 18px 60px rgba(0,0,0,0.55);
+  box-shadow: var(--shadow-floating);
   overflow: hidden;
 }
 
 .searchRow{
   display:flex;
   align-items:center;
-  gap: 10px;
-  padding: 12px 12px;
+  gap: var(--space-2);
+  padding: var(--space-3);
   border-bottom: 1px solid rgba(255,255,255,0.06);
 }
 
@@ -172,8 +172,8 @@
   width:100%;
   border: 1px solid rgba(255,255,255,0.06);
   background: rgba(0,0,0,0.25);
-  border-radius: 12px;
-  padding: 10px 12px;
+  border-radius: var(--brand-control);
+  padding: var(--space-3);
   outline:none;
   color:var(--color-text-primary);
   font-weight: 800;
@@ -189,14 +189,14 @@
 .list{
   max-height: 320px;
   overflow: auto;
-  padding: 10px;
+  padding: var(--space-3);
 }
 
 .option{
   width:100%;
   text-align:left;
-  padding: 10px 12px;
-  border-radius: 12px;
+  padding: var(--space-3);
+  border-radius: var(--brand-control);
   border: 1px solid rgba(255,255,255,0.00);
   background: transparent;
   color: rgba(255,255,255,0.90);
@@ -217,10 +217,10 @@
 
 /* ✅ toolbar controls row - overflow FIX */
 .controls{
-  margin-top: 12px;
+  margin-top: var(--space-3);
   display:flex;
   align-items:center;
-  gap: 10px;
+  gap: var(--space-2);
   flex-wrap: wrap;
   width: 100%;
   min-width: 0;
@@ -245,10 +245,10 @@
 
 .search2{
   width:100%;
-  border-radius: 16px;
+  border-radius: var(--brand-control);
   border: 1px solid rgba(255,255,255,0.06);
   background: rgba(0,0,0,0.28);
-  padding: 11px 46px 11px 36px;
+  padding: var(--space-3) 48px var(--space-3) 36px;
   outline:none;
   color:var(--color-text-primary);
   font-weight:800;
@@ -268,8 +268,8 @@
   top:50%;
   transform: translateY(-50%);
   font-size: 11px;
-  padding: 4px 8px;
-  border-radius: 10px;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-small);
   border: 1px solid var(--color-border);
   background: var(--color-background-muted);
   color: var(--color-text-secondary);
@@ -277,10 +277,10 @@
 }
 
 .select2{
-  border-radius: 16px;
+  border-radius: var(--brand-control);
   border: 1px solid rgba(255,255,255,0.06);
   background: rgba(0,0,0,0.28);
-  padding: 10px 12px;
+  padding: var(--space-3);
   outline:none;
   color:var(--color-text-primary);
   font-weight:800;
@@ -295,9 +295,9 @@
 }
 
 .btnPrimary{
-  border-radius: 16px;
+  border-radius: var(--brand-control);
   border: 0;
-  padding: 10px 14px;
+  padding: var(--space-3) var(--space-4);
   color:#0a0f1c;
   font-weight:800;
   cursor:pointer;
@@ -308,7 +308,7 @@
 .btnPrimary:hover{ filter: brightness(1.05); }
 
 .statusLine{
-  margin-top: 10px;
+  margin-top: var(--space-3);
   font-size: 12px;
   color: var(--color-text-secondary);
 }
@@ -317,12 +317,12 @@
 .chips{
   display:flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: var(--space-2);
 }
 
 .chip{
   border-radius: 999px;
-  padding: 10px 14px;
+  padding: var(--space-3) var(--space-4);
   font-weight: 800;
   font-size: 13px;
   border: 1px solid rgba(255,255,255,0.06);
@@ -345,5 +345,5 @@
 /* ✅ extra small: hide the kbd hint to prevent crowding */
 @media (max-width: 420px){
   .kbd{ display: none; }
-  .search2{ padding-right: 14px; }
+  .search2{ padding-right: var(--space-4); }
 }

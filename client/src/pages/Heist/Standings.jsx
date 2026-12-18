@@ -15,7 +15,7 @@ function formatDate(value) {
   return date.toLocaleString();
 }
 
-export default function Standings({ rows, loading }) {
+export default function Standings({ rows, loading = false }) {
   const [query, setQuery] = useState("");
   const search = query.trim().toLowerCase();
   const matches = rows.filter(row =>
@@ -41,10 +41,10 @@ export default function Standings({ rows, loading }) {
         </div>
       ))}
       {matches.map(row => (
-        <details key={row.rank} className={board.run}>
+        <details key={row.rank} className={board.run} data-player={row.is_user || undefined}>
           <summary className={board.columns}>
             <b data-rank={row.rank}>#{formatNum(row.rank)}</b>
-            <strong>{row.username || "Player"}{Number(row.is_demo) === 1 && <small>Demo</small>}</strong>
+            <strong>{row.username || "Player"}</strong>
             <span aria-label={`${row.correct_count} correct`}>{formatNum(row.correct_count)}</span>
             <span>{formatNum(row.score_percent)}%</span>
             <span><FiClock /> {formatNum(row.total_time_seconds)}s</span>
@@ -52,8 +52,8 @@ export default function Standings({ rows, loading }) {
           </summary>
           <div className={board.breakdown}>
             <span>Wrong <b>{formatNum(row.wrong_count)}</b></span>
-            <span>Unanswered <b>{formatNum(row.unanswered_count)}</b></span>
-            <span>Submitted <b>{formatDate(row.submitted_at)}</b></span>
+            {row.unanswered_count != null && <span>Unanswered <b>{formatNum(row.unanswered_count)}</b></span>}
+            {row.submitted_at && <span>Submitted <b>{formatDate(row.submitted_at)}</b></span>}
           </div>
         </details>
       ))}

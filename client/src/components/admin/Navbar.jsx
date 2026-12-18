@@ -42,6 +42,7 @@ export default function AdminNavbar({ admin: adminProp }) {
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const drawer = useRef(null);
+  const themeTransition = useRef(null);
   const [loaded, setLoaded] = useState(null);
   const [theme, setTheme] = useState(() => localStorage.getItem(themeKey) === "light" ? "light" : "dark");
   const admin = adminProp || loaded;
@@ -78,6 +79,7 @@ export default function AdminNavbar({ admin: adminProp }) {
     </NavLink>
   );
   function switchTheme(event) {
+    themeTransition.current?.skipTransition();
     const next = light ? "dark" : "light";
     if (!document.startViewTransition || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setTheme(next);
@@ -92,8 +94,10 @@ export default function AdminNavbar({ admin: adminProp }) {
     root.style.setProperty("--theme-origin", `${x}px ${y}px`);
     root.style.setProperty("--theme-radius", `${radius}px`);
     const transition = document.startViewTransition(() => flushSync(() => setTheme(next)));
+    themeTransition.current = transition;
     transition.finished.finally(() => {
-      if (root.style.getPropertyValue("--theme-origin") === `${x}px ${y}px`) {
+      if (themeTransition.current === transition) {
+        themeTransition.current = null;
         root.style.removeProperty("--theme-origin");
         root.style.removeProperty("--theme-radius");
       }

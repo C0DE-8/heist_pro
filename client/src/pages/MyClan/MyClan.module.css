@@ -25,9 +25,9 @@
 .main {
   width: min(var(--brand-width), calc(100% - 28px));
   margin: 0 auto;
-  padding: 112px 0 42px;
+  padding: 112px 0 44px;
   display: grid;
-  gap: 16px;
+  gap: var(--space-4);
   flex: 1 0 auto;
 }
 
@@ -40,14 +40,14 @@
 }
 
 .hero {
-  border-radius: 30px;
+  border-radius: var(--brand-radius);
   overflow: hidden;
 }
 
 .banner {
   height: 150px;
   background:
-    radial-gradient(circle at 18% 24%, rgba(186, 255, 199, 0.22), transparent 32%),
+    radial-gradient(circle at 18% 24%, color-mix(in srgb, var(--color-accent) 22%, transparent), transparent 32%),
     linear-gradient(135deg, rgba(20, 184, 166, 0.38), rgba(37, 99, 235, 0.25));
 }
 
@@ -58,10 +58,10 @@
 }
 
 .heroContent {
-  padding: 18px;
+  padding: var(--space-5);
   display: grid;
   grid-template-columns: 72px 1fr auto;
-  gap: 16px;
+  gap: var(--space-4);
   align-items: start;
 }
 
@@ -71,7 +71,7 @@
   place-items: center;
   overflow: hidden;
   background:
-    linear-gradient(135deg, rgba(186, 255, 199, 0.18), rgba(59, 130, 246, 0.14)),
+    linear-gradient(135deg, color-mix(in srgb, var(--color-accent) 18%, transparent), rgba(59, 130, 246, 0.14)),
     rgba(255, 255, 255, 0.08);
   font-weight: 800;
 }
@@ -89,7 +89,7 @@
 }
 
 .kicker {
-  margin: 0 0 8px;
+  margin: 0 0 var(--space-2);
   color: var(--color-accent);
   font-size: 0.74rem;
   font-weight: 800;
@@ -122,31 +122,31 @@
 .pills {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 12px;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
 }
 
 .pills span {
   border: 1px solid var(--color-border);
   border-radius: 999px;
-  padding: 8px 10px;
+  padding: var(--space-2) var(--space-3);
   background: var(--color-background-muted);
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-2);
   font-size: 0.76rem;
   font-weight: 800;
 }
 
 .chatOpenPill {
-  border: 1px solid rgba(186, 255, 199, 0.24);
+  border: 1px solid color-mix(in srgb, var(--color-accent) 24%, transparent);
   border-radius: 999px;
-  padding: 8px 12px;
+  padding: var(--space-2) var(--space-3);
   background: var(--color-accent-muted);
   color: var(--color-accent);
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-2);
   font: inherit;
   font-size: 0.76rem;
   font-weight: 800;
@@ -170,10 +170,10 @@
 
 .primaryBtn {
   width: fit-content;
-  padding: 0 16px;
+  padding: 0 var(--space-4);
   background: var(--color-accent);
   color: var(--color-on-accent);
-  border-color: rgba(186, 255, 199, 0.28);
+  border-color: color-mix(in srgb, var(--color-accent) 28%, transparent);
 }
 
 .iconBtn,
@@ -195,21 +195,22 @@
 .grid {
   display: grid;
   grid-template-columns: minmax(290px, 0.8fr) minmax(0, 1.2fr);
-  gap: 16px;
+  gap: var(--space-4);
   align-items: start;
 }
 
 .panel {
   border-radius: var(--brand-radius);
-  padding: 18px;
+  --panel-inset: var(--space-5);
+  padding: var(--panel-inset);
 }
 
 .panelHead {
   display: flex;
   justify-content: space-between;
-  gap: 12px;
+  gap: var(--space-3);
   align-items: center;
-  margin-bottom: 14px;
+  margin-bottom: var(--space-4);
 }
 
 .panelHead span {
@@ -219,23 +220,23 @@
 
 .memberList {
   display: grid;
-  gap: 10px;
+  gap: var(--space-2);
 }
 
 .memberRow {
   display: grid;
   grid-template-columns: 46px 1fr;
-  gap: 10px;
+  gap: var(--space-2);
   align-items: center;
-  padding: 10px;
-  border-radius: 18px;
+  padding: var(--space-3);
+  border-radius: var(--brand-control);
   background: var(--color-background-muted);
 }
 
 .memberAvatar {
   width: 46px;
   height: 46px;
-  border-radius: 16px;
+  border-radius: var(--brand-control);
 }
 
 .memberRow strong,
@@ -249,8 +250,9 @@
   overflow: auto;
   display: grid;
   align-content: start;
-  gap: 12px;
-  padding: 12px;
+  gap: var(--space-3);
+  --panel-inset: var(--space-3);
+  padding: var(--panel-inset);
   border-radius: var(--brand-radius);
   background:
     linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.025)),
@@ -267,7 +269,7 @@
 .chatMessage {
   display: flex;
   align-items: flex-end;
-  gap: 8px;
+  gap: var(--space-2);
   cursor: pointer;
   outline: none;
   transition: transform 160ms ease;
@@ -288,7 +290,7 @@
 }
 
 .chatMessage:focus-visible .chatBubble {
-  outline: 2px solid rgba(186, 255, 199, 0.35);
+  outline: 2px solid color-mix(in srgb, var(--color-accent) 35%, transparent);
   outline-offset: 2px;
 }
 
@@ -296,24 +298,21 @@
   width: 34px;
   height: 34px;
   border: 1px solid var(--color-border);
-  border-radius: 12px;
+  border-radius: var(--brand-control);
   background: var(--color-background-muted);
   object-fit: cover;
   flex: 0 0 auto;
-  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.22);
+  box-shadow: var(--brand-shadow);
 }
 
 .chatBubble {
   max-width: min(78%, 620px);
-  border-radius: 18px;
-  padding: 10px 12px;
+  border-radius: var(--brand-control);
+  padding: var(--space-3);
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.115), rgba(255, 255, 255, 0.055)),
-    rgba(255, 255, 255, 0.04);
+    var(--color-background-muted);
   border: 1px solid rgba(255, 255, 255, 0.105);
-  box-shadow:
-    0 10px 24px rgba(0, 0, 0, 0.2),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  box-shadow: var(--brand-shadow);
   backdrop-filter: blur(14px) saturate(125%);
   -webkit-backdrop-filter: blur(14px) saturate(125%);
   transition:
@@ -323,7 +322,7 @@
 }
 
 .chatMine .chatBubble {
-  border-color: rgba(186, 255, 199, 0.26);
+  border-color: color-mix(in srgb, var(--color-accent) 26%, transparent);
   background:
     linear-gradient(180deg, rgba(26, 143, 92, 0.34), rgba(15, 118, 110, 0.2)),
     rgba(255, 255, 255, 0.06);
@@ -346,8 +345,8 @@
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 6px;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
 }
 
 .chatName {
@@ -356,9 +355,9 @@
 }
 
 .roleBadge {
-  border: 1px solid rgba(186, 255, 199, 0.2);
+  border: 1px solid color-mix(in srgb, var(--color-accent) 20%, transparent);
   border-radius: 999px;
-  padding: 3px 8px;
+  padding: var(--space-1) var(--space-2);
   color: var(--color-accent);
   background: var(--color-accent-muted);
   font-size: 0.68rem;
@@ -396,7 +395,7 @@
 .chatModalTop {
   display: flex;
   justify-content: flex-end;
-  margin-bottom: 10px;
+  margin-bottom: var(--space-3);
 }
 
 .chatPreview {
@@ -408,8 +407,9 @@
   place-items: center;
   align-content: center;
   text-align: center;
-  gap: 10px;
-  padding: 18px;
+  gap: var(--space-2);
+  --panel-inset: var(--space-5);
+  padding: var(--panel-inset);
 }
 
 .chatPreview svg {
@@ -432,7 +432,7 @@
 .chatForm {
   display: grid;
   grid-template-columns: 1fr 44px;
-  gap: 10px;
+  gap: var(--space-2);
   width: 100%;
 }
 
@@ -440,11 +440,10 @@
   min-height: 44px;
   border: 1px solid var(--color-border);
   border-radius: 999px;
-  padding: 0 14px;
+  padding: 0 var(--space-4);
   color: var(--color-text-primary);
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.105), rgba(255, 255, 255, 0.06)),
-    rgba(255, 255, 255, 0.04);
+    var(--color-background-muted);
   font: inherit;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
 }
@@ -473,7 +472,7 @@
 
 .chatSkeletonWrap {
   display: grid;
-  gap: 12px;
+  gap: var(--space-3);
 }
 
 .chatSkeleton {
@@ -482,8 +481,8 @@
   border-radius: 18px 18px 18px 6px;
   background: var(--color-background-muted);
   display: grid;
-  gap: 10px;
-  padding: 12px;
+  gap: var(--space-2);
+  padding: var(--space-3);
   position: relative;
   overflow: hidden;
 }
@@ -505,7 +504,7 @@
 .chatSkeleton span {
   height: 12px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.1);
+  background: var(--color-background-muted);
 }
 
 .chatSkeleton span:first-child {
@@ -518,11 +517,11 @@
 
 .skeleton {
   min-height: 420px;
-  border-radius: 30px;
-  padding: 24px;
+  border-radius: var(--brand-radius);
+  padding: var(--space-6);
   display: grid;
   align-content: center;
-  gap: 14px;
+  gap: var(--space-3);
   position: relative;
   overflow: hidden;
 }
@@ -539,7 +538,7 @@
 .skeleton span {
   height: 18px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.1);
+  background: var(--color-background-muted);
 }
 
 .skeleton span:first-child {

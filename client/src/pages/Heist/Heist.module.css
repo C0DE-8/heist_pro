@@ -5,11 +5,11 @@
 }
 
 .main {
-  width: min(100% - 32px, var(--brand-width));
+  width: min(100% - 2 * var(--brand-gutter), var(--brand-width));
   margin: 0 auto;
-  padding: 126px 0 52px;
+  padding: 112px 0 48px;
   display: grid;
-  gap: 22px;
+  gap: var(--space-5);
 }
 
 .hero,
@@ -26,10 +26,10 @@
 
 .hero {
   border-radius: var(--brand-radius);
-  padding: 22px;
+  padding: var(--space-6);
   display: grid;
   grid-template-columns: 58px 1fr;
-  gap: 16px;
+  gap: var(--space-4);
   align-items: center;
 }
 
@@ -46,7 +46,7 @@
 }
 
 .kicker {
-  margin: 0 0 8px;
+  margin: 0 0 var(--space-2);
   color: var(--color-accent);
   font-size: 12px;
   font-weight: 800;
@@ -67,7 +67,7 @@
 .heistCard p,
 .questionText,
 .resultPanel p {
-  margin: 8px 0 0;
+  margin: var(--space-2) 0 0;
   color: var(--color-text-secondary);
   line-height: 1.55;
 }
@@ -76,8 +76,8 @@
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 24px;
-  padding: 8px 0 24px;
+  gap: var(--space-6);
+  padding: var(--space-2) 0 var(--space-6);
   border-bottom: 1px solid var(--color-border);
 }
 
@@ -88,7 +88,7 @@
 .introEyebrow {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-2);
   color: var(--color-accent);
   font-size: 12px;
   font-weight: 800;
@@ -101,7 +101,7 @@
 }
 
 .pageIntro h1 {
-  margin: 10px 0 0;
+  margin: var(--space-3) 0 0;
   color: #f4f7f4;
   font-size: 44px;
   font-weight: 800;
@@ -110,7 +110,7 @@
 
 .pageIntro p {
   max-width: 54ch;
-  margin: 10px 0 0;
+  margin: var(--space-3) 0 0;
   color: var(--color-text-secondary);
   font-size: 15px;
   line-height: 1.55;
@@ -120,7 +120,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: var(--space-3);
 }
 
 .sectionHead h2 {
@@ -130,7 +130,7 @@
 }
 
 .sectionHead p {
-  margin: 6px 0 0;
+  margin: var(--space-2) 0 0;
   color: var(--color-text-secondary);
   font-size: 13px;
   line-height: 1.45;
@@ -145,41 +145,41 @@
   color: var(--color-text-primary);
   border-radius: 999px;
   height: 42px;
-  padding: 0 14px;
+  padding: 0 var(--space-4);
   font-weight: 800;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: var(--space-2);
   cursor: pointer;
 }
 
 .refreshBtn {
   min-width: 106px;
-  padding: 0 16px;
+  padding: 0 var(--space-4);
 }
 
 .heistList {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
-  gap: 24px;
+  gap: var(--space-6);
   align-items: stretch;
 }
 
 .demoCardWrap {
   display: grid;
   justify-items: center;
-  gap: 14px;
+  gap: var(--space-3);
 }
 
 .demoNote {
   width: min(100%, 620px);
-  border: 1px solid rgba(186, 255, 199, 0.18);
-  border-radius: 18px;
-  padding: 14px;
+  border: 1px solid color-mix(in srgb, var(--color-accent) 18%, transparent);
+  border-radius: var(--brand-control);
+  padding: var(--space-4);
   background: var(--color-accent-muted);
   display: grid;
-  gap: 6px;
+  gap: var(--space-1);
 }
 
 .demoNote strong {
@@ -195,21 +195,17 @@
 
 .demoResultStack {
   display: grid;
-  gap: 14px;
+  gap: var(--space-3);
 }
 
 .demoActions {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: var(--space-2);
 }
 
 .demoActions a {
   text-decoration: none;
-}
-
-.userDemoRow {
-  background: var(--color-accent-muted);
 }
 
 .heistSkeleton {
@@ -218,12 +214,13 @@
   height: 480px;
   justify-self: center;
   overflow: hidden;
-  border-radius: 30px;
+  border-radius: var(--brand-radius);
   border: 1px solid var(--color-border);
   background: var(--color-background-surface);
   box-shadow: var(--brand-shadow);
   isolation: isolate;
-  padding: 18px;
+  --panel-inset: var(--space-5);
+  padding: var(--panel-inset);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -260,7 +257,7 @@
 .skeletonTop {
   display: flex;
   justify-content: space-between;
-  gap: 12px;
+  gap: var(--space-3);
 }
 
 .skeletonTop span,
@@ -284,15 +281,15 @@
 
 .skeletonMiddle {
   margin-top: auto;
-  padding: 18px 0;
+  padding: var(--space-5) 0;
   display: grid;
-  gap: 10px;
+  gap: var(--space-2);
 }
 
 .skeletonMiddle span:first-child {
   width: 72%;
   height: 34px;
-  border-radius: 16px;
+  border-radius: var(--brand-control);
 }
 
 .skeletonMiddle span:nth-child(2),
@@ -308,19 +305,20 @@
 .skeletonBottom {
   display: grid;
   grid-template-columns: 1fr 106px;
-  gap: 12px;
+  gap: var(--space-3);
   align-items: center;
-  padding: 12px;
+  --panel-inset: var(--space-3);
+  padding: var(--panel-inset);
   border-radius: var(--brand-radius);
   border: 1px solid var(--color-border);
-  background: rgba(255, 255, 255, 0.09);
+  background: var(--color-background-muted);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
 }
 
 .skeletonBottom span:first-child {
   height: 44px;
-  border-radius: 16px;
+  border-radius: var(--brand-control);
 }
 
 .skeletonBottom span:last-child {
@@ -338,9 +336,10 @@
 
 .heistCard {
   border-radius: var(--brand-radius);
-  padding: 16px;
+  --panel-inset: var(--space-4);
+  padding: var(--panel-inset);
   display: grid;
-  gap: 14px;
+  gap: var(--space-3);
 }
 
 .cardTop,
@@ -348,13 +347,13 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: var(--space-2);
 }
 
 .status,
 .prize {
   border-radius: 999px;
-  padding: 7px 10px;
+  padding: var(--space-2) var(--space-3);
   font-size: 12px;
   font-weight: 800;
 }
@@ -366,7 +365,7 @@
 }
 
 .prize {
-  border: 1px solid rgba(186, 255, 199, 0.24);
+  border: 1px solid color-mix(in srgb, var(--color-accent) 24%, transparent);
   background: var(--color-accent-muted);
   color: var(--color-accent);
 }
@@ -379,13 +378,13 @@
 
 .metaGrid {
   display: grid;
-  gap: 8px;
+  gap: var(--space-2);
 }
 
 .metaGrid div {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-2);
   color: var(--color-text-secondary);
   font-size: 13px;
   font-weight: 700;
@@ -396,16 +395,16 @@
 }
 
 .primaryBtn {
-  border: 1px solid rgba(186, 255, 199, 0.34);
+  border: 1px solid color-mix(in srgb, var(--color-accent) 34%, transparent);
   min-height: 42px;
-  padding: 0 16px;
+  padding: 0 var(--space-4);
   border-radius: 999px;
-  background: linear-gradient(180deg, #5b6e4a 0%, #445337 100%);
-  color: var(--color-text-primary);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: var(--space-2);
   font-weight: 800;
   cursor: pointer;
 }
@@ -418,19 +417,21 @@
 .completedList {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
+  gap: var(--space-2);
 }
 
 .completedCard {
   border: 1px solid var(--color-border);
-  border-radius: 18px;
-  padding: 14px;
+  border-radius: var(--brand-radius);
+  --panel-inset: var(--space-4);
+  padding: var(--panel-inset);
   background: var(--color-background-surface);
   color: var(--color-text-primary);
   display: grid;
-  gap: 8px;
+  gap: var(--space-2);
   text-align: left;
   cursor: pointer;
+  box-shadow: var(--brand-shadow);
 }
 
 .completedCard span,
@@ -444,8 +445,9 @@
 
 .emptyState,
 .errorBox {
-  border-radius: 20px;
-  padding: 18px;
+  border-radius: var(--brand-radius);
+  --panel-inset: var(--space-5);
+  padding: var(--panel-inset);
   color: var(--color-text-secondary);
   grid-column: 1 / -1;
 }
@@ -456,15 +458,15 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: var(--space-2);
 }
 
 .errorBox button {
   border: none;
   background: var(--color-error);
   color: var(--color-on-error);
-  padding: 10px 14px;
-  border-radius: 12px;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--brand-control);
   cursor: pointer;
   font-weight: 800;
 }
@@ -473,21 +475,22 @@
 .resultPanel,
 .promoPanel {
   border-radius: var(--brand-radius);
-  padding: 18px;
+  --panel-inset: var(--space-5);
+  padding: var(--panel-inset);
   display: grid;
-  gap: 14px;
+  gap: var(--space-3);
 }
 
 @media (max-width: 680px) {
   .main {
     width: min(100% - 24px, 520px);
     padding: 108px 0 36px;
-    gap: 18px;
+    gap: var(--space-4);
   }
 
   .pageIntro {
     align-items: flex-start;
-    padding-bottom: 18px;
+    padding-bottom: var(--space-5);
   }
 
   .pageIntro h1 {
@@ -551,7 +554,7 @@
 .promoIcon {
   width: 54px;
   height: 54px;
-  border-radius: 18px;
+  border-radius: var(--brand-control);
   background: var(--color-accent-muted);
   color: var(--color-accent);
   display: inline-flex;
@@ -573,13 +576,13 @@
 
 .promoCopy strong {
   display: block;
-  margin-top: 4px;
+  margin-top: var(--space-1);
   color: var(--color-text-primary);
   font-size: 18px;
 }
 
 .promoCopy p {
-  margin: 6px 0 0;
+  margin: var(--space-2) 0 0;
   color: var(--color-text-secondary);
   line-height: 1.45;
 }
@@ -587,7 +590,7 @@
 .promoForm {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  gap: 10px;
+  gap: var(--space-2);
 }
 
 .promoForm input {
@@ -595,7 +598,7 @@
   min-height: 42px;
   border: 1px solid var(--color-border);
   border-radius: 999px;
-  padding: 0 14px;
+  padding: 0 var(--space-4);
   color: var(--color-text-primary);
   background: var(--color-background-muted);
   outline: none;
@@ -605,19 +608,20 @@
 }
 
 .promoForm input:focus {
-  border-color: rgba(186, 255, 199, 0.36);
-  box-shadow: 0 0 0 4px rgba(186, 255, 199, 0.08);
+  border-color: color-mix(in srgb, var(--color-accent) 36%, transparent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-accent) 8%, transparent);
 }
 
 .questionList {
   display: grid;
-  gap: 12px;
+  gap: var(--space-3);
 }
 
 .questionCard {
   border: 1px solid var(--color-border);
-  border-radius: 18px;
-  padding: 14px;
+  border-radius: var(--brand-radius);
+  --panel-inset: var(--space-4);
+  padding: var(--panel-inset);
   background: var(--color-background-muted);
 }
 
@@ -629,14 +633,14 @@
 .answerRow {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 10px;
-  margin-top: 12px;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
 }
 
 .answerRow button {
   border: 1px solid var(--color-border);
   min-height: 42px;
-  border-radius: 14px;
+  border-radius: var(--brand-control);
   background: var(--color-background-muted);
   color: var(--color-text-primary);
   font-weight: 800;
@@ -644,18 +648,19 @@
 }
 
 .answerRow .answerActive {
-  border-color: rgba(186, 255, 199, 0.34);
-  background: linear-gradient(180deg, #5b6e4a 0%, #445337 100%);
-  color: var(--color-text-primary);
+  border-color: color-mix(in srgb, var(--color-accent) 34%, transparent);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
 }
 
 .winnerBox {
-  border: 1px solid rgba(186, 255, 199, 0.2);
-  border-radius: 18px;
-  padding: 14px;
+  border: 1px solid color-mix(in srgb, var(--color-accent) 20%, transparent);
+  border-radius: var(--brand-radius);
+  --panel-inset: var(--space-4);
+  padding: var(--panel-inset);
   background: var(--color-accent-muted);
   display: grid;
-  gap: 6px;
+  gap: var(--space-1);
 }
 
 .winnerBox span {
@@ -695,7 +700,7 @@
 
 .playMain {
   width: min(980px, 100%);
-  gap: 14px;
+  gap: var(--space-3);
 }
 
 .gameHud,
@@ -711,9 +716,9 @@
 .gameHud {
   display: grid;
   grid-template-columns: auto 1fr;
-  gap: 10px;
+  gap: var(--space-2);
   align-items: center;
-  padding: 10px;
+  padding: var(--space-3);
 }
 
 .avatarBtn {
@@ -723,9 +728,9 @@
   font: inherit;
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 10px 12px;
-  border-radius: 18px;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border-radius: var(--brand-control);
   background: var(--color-background-muted);
   color: var(--game-text);
   min-width: 0;
@@ -743,7 +748,7 @@
   height: 42px;
   display: grid;
   place-items: center;
-  border-radius: 14px;
+  border-radius: var(--brand-control);
   background: linear-gradient(180deg, rgba(180, 146, 255, 0.22), rgba(118, 231, 255, 0.12));
   font-size: 1.2rem;
   font-weight: 800;
@@ -769,22 +774,22 @@
   display: block;
   font-size: 0.74rem;
   color: var(--game-muted);
-  margin-top: 2px;
+  margin-top: var(--space-1);
   white-space: nowrap;
 }
 
 .hudStats {
   display: flex;
   justify-content: center;
-  gap: 8px;
+  gap: var(--space-2);
   flex-wrap: wrap;
 }
 
 .hudPill {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 10px 12px;
+  gap: var(--space-2);
+  padding: var(--space-3);
   border-radius: 999px;
   border: 1px solid var(--color-border);
   background: var(--color-background-muted);
@@ -942,7 +947,7 @@
 .enemyMiniFill {
   width: 0;
   height: 100%;
-  background: linear-gradient(90deg, #76e7ff, #61f6b5);
+  background: linear-gradient(90deg, var(--color-accent), var(--color-accent));
   transition: width 0.3s ease;
 }
 
@@ -950,7 +955,7 @@
   position: absolute;
   top: 12px;
   z-index: 11;
-  padding: 8px 12px;
+  padding: var(--space-2) var(--space-3);
   border-radius: 999px;
   border: 1px solid var(--color-border);
   background: rgba(8, 11, 25, 0.68);
@@ -1045,11 +1050,11 @@
   letter-spacing: 0.08em;
   pointer-events: none;
   z-index: 6;
-  padding: 9px 12px;
+  padding: var(--space-2) var(--space-3);
   border-radius: 999px;
   border: 1px solid var(--color-border);
   background: rgba(8, 11, 25, 0.7);
-  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.25);
+  box-shadow: var(--brand-shadow);
 }
 
 .playerEffect {
@@ -1069,14 +1074,14 @@
 }
 
 .gamePanel {
-  padding: 14px;
+  padding: var(--space-4);
 }
 
 .promptHead {
   display: flex;
   justify-content: center;
   align-items: center;
-  margin-bottom: 12px;
+  margin-bottom: var(--space-3);
   text-align: center;
 }
 
@@ -1097,7 +1102,7 @@
 }
 
 .promptCopy {
-  margin: 6px 0 0;
+  margin: var(--space-2) 0 0;
   color: var(--game-muted);
   font-size: 0.88rem;
   line-height: 1.4;
@@ -1107,7 +1112,7 @@
   position: relative;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
+  gap: var(--space-3);
   align-items: stretch;
 }
 
@@ -1136,7 +1141,7 @@
   transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
   isolation: isolate;
   display: block;
-  padding: 12px;
+  padding: var(--space-3);
 }
 
 .playCard::before {
@@ -1227,7 +1232,7 @@
   display: flex;
   flex-direction: column;
   justify-content: end;
-  gap: 8px;
+  gap: var(--space-2);
   padding-top: 36px;
 }
 
@@ -1235,7 +1240,7 @@
   display: inline-flex;
   align-items: center;
   width: fit-content;
-  padding: 6px 10px;
+  padding: var(--space-2) var(--space-3);
   border-radius: 999px;
   font-size: 0.68rem;
   letter-spacing: 0.05em;
@@ -1264,10 +1269,10 @@
   margin-top: auto;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--space-1);
   width: fit-content;
-  padding: 7px 10px;
-  border-radius: 12px;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--brand-control);
   background: rgba(255, 214, 103, 0.1);
   border: 1px solid rgba(255, 214, 103, 0.18);
   color: #ffde7e;
@@ -1325,7 +1330,7 @@
 @media (max-width: 760px) {
   .main {
     width: 100%;
-    padding: 104px 12px 28px;
+    padding: 104px var(--space-3) var(--space-7);
   }
 
   .hero,
@@ -1365,7 +1370,7 @@
 @media (max-width: 620px) {
   .gameHud {
     grid-template-columns: 1fr;
-    gap: 8px;
+    gap: var(--space-2);
   }
 
   .hudStats {

@@ -18,7 +18,7 @@ export function getPendingReferralJoin() {
     const data = JSON.parse(raw);
     if (!data?.heistId || !data?.referralCode || !data?.redirectTo) return null;
     return data;
-  } catch (_) {
+  } catch {
     return null;
   }
 }

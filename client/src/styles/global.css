@@ -1,13 +1,38 @@
 @import "./palette.css";
 
 :root {
-  --brand-page: radial-gradient(ellipse 75% 520px at 12% 0, color-mix(in srgb, var(--color-accent) 10%, transparent), transparent), var(--color-background-body);
-  --brand-shadow: 0 6px 20px rgb(0 0 0 / 12%);
-  --brand-radius: 18px;
-  --brand-control: 12px;
+  /* Four-point spacing, from compact labels to section gutters. */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 28px;
+  --space-8: 32px;
+
+  --brand-radius: 24px;
+  --radius-small: 8px;
+
+  /* 60% canvas, 30% panels and controls, 10% mint emphasis. */
+  --brand-page: radial-gradient(ellipse 75% 520px at 12% 0, color-mix(in srgb, var(--color-accent) 6%, transparent), transparent), var(--color-background-body);
+  --brand-spotlight: linear-gradient(120deg, var(--color-accent-muted), var(--color-background-surface) 75%);
+
+  /* The canvas is flat. Panels sit below transient menus and dialogs. */
+  --shadow-ink: 0 5 14;
+  --brand-shadow: 0 2px 4px rgb(var(--shadow-ink) / 10%), 0 8px 16px rgb(var(--shadow-ink) / 8%);
+  --shadow-floating: 0 4px 12px rgb(var(--shadow-ink) / 16%), 0 20px 48px rgb(var(--shadow-ink) / 24%);
   --brand-width: 1180px;
-  --brand-gutter: clamp(14px, 3vw, 32px);
+  --brand-gutter: clamp(16px, 3vw, 32px);
   --brand-heading: clamp(1.9rem, 4vw, 2.8rem);
+}
+
+html[data-admin-theme="light"] {
+  --shadow-ink: 51 76 107;
+}
+
+@supports (width: round(1px, 4px)) {
+  :root { --brand-gutter: round(clamp(16px, 3vw, 32px), 4px); }
 }
 
 :focus-visible {
@@ -23,6 +48,11 @@
   text-rendering: optimizeLegibility;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+}
+
+/* Resolve on the child so it sees the nearest panel’s actual inset. */
+:where(*) {
+  --brand-control: max(var(--radius-small), var(--brand-radius) - var(--panel-inset, var(--space-3)));
 }
 
 *,

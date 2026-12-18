@@ -1,3 +1,15 @@
+# CopUpBid client
+
+## Branding
+
+Edit the light and dark color pairs in `scripts/theme.mjs`, then run `npm run theme` from this directory. Astryx generates `src/styles/palette.css`. Commit the generated CSS with the palette changes. The shared page background, card radius, gutters, and headings live in `src/styles/global.css`.
+
+Player pages use the dark palette. Admin pages use the saved `copup-admin-theme` preference. The admin theme button reveals the new palette from the click position. Keyboard activation uses the button center. Reduced motion skips the animation.
+
+## Loading states
+
+Keep the real layout around delayed content. Use `Skeleton` for individual values, `SkeletonRows` for lists, and `SkeletonTable` inside table bodies. Use the same grid and card classes as the loaded content for custom placeholders. Show empty and error states once loading ends.
+
 # React + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.

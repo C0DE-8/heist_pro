@@ -17,7 +17,7 @@ import DailyCheckInPrompt from "../../components/DailyCheckInPrompt/DailyCheckIn
 import AnimatedNumber from "../../components/ui/AnimatedNumber";
 import { getStoredToken } from "../../lib/auth";
 import { getUserProfile } from "../../lib/users";
-import { isWalletHidden, setWalletHidden, WALLET_HIDE_KEY, WALLET_VISIBILITY_EVENT } from "../../lib/walletVisibility";
+import { isWalletHidden, setWalletHidden, useWalletHidden } from "../../lib/walletVisibility";
 import styles from "./Home.module.css";
 
 import m1Img from "../../assets/m1.png";
@@ -38,9 +38,7 @@ export default function Home() {
   const [profileData, setProfileData] = useState(null);
   const [loading, setLoading] = useState(Boolean(token));
   const [error, setError] = useState("");
-  const [hideWallet, setHideWallet] = useState(
-    () => isWalletHidden()
-  );
+  const hideWallet = useWalletHidden();
   const [copied, setCopied] = useState("");
 
   const user = profileData?.user || null;
@@ -70,17 +68,6 @@ export default function Home() {
   useEffect(() => {
     loadProfile();
   }, [loadProfile]);
-
-  useEffect(() => {
-    const syncVisibility = () => setHideWallet(isWalletHidden());
-    const onStorage = (event) => event.key === WALLET_HIDE_KEY && syncVisibility();
-    window.addEventListener("storage", onStorage);
-    window.addEventListener(WALLET_VISIBILITY_EVENT, syncVisibility);
-    return () => {
-      window.removeEventListener("storage", onStorage);
-      window.removeEventListener(WALLET_VISIBILITY_EVENT, syncVisibility);
-    };
-  }, []);
 
   const copyValue = async (label, value) => {
     if (!value) return;
@@ -235,10 +222,7 @@ export default function Home() {
               className={styles.card}
               onClick={card.action}
             >
-              <div className={styles.cardImageWrap}>
-                <img src={card.image} alt={card.title} className={styles.cardImage} />
-              </div>
-
+              <img src={card.image} alt="" className={styles.cardImage} />
               <div className={styles.cardText}>
                 <h3>{card.title}</h3>
                 <p>{card.sub}</p>
