@@ -187,7 +187,7 @@ export default function Header() {
           <img src={coinImg} alt="CopUpCoin" className={styles.logo} />
           <div className={styles.brandText}>
             <div className={styles.title}>CopUpBid</div>
-            <div className={styles.sub}>Shop • Buy with CopUpCoin</div>
+            <div className={styles.sub}>Heists, rewards and CopUpCoin</div>
           </div>
         </a>
 

@@ -1,10 +1,8 @@
-// src/components/Toast/ToastContext.jsx
+import { ToastContext } from "./ToastContext";
 
-import React, { createContext, useCallback, useContext, useMemo, useState } from "react";
+import React, { useCallback, useMemo, useState } from "react";
 import styles from "./Toast.module.css";
 import { FiCheckCircle, FiAlertCircle, FiInfo, FiX } from "react-icons/fi";
-
-const ToastContext = createContext(null);
 
 let idCounter = 0;
 
@@ -40,6 +38,7 @@ export function ToastProvider({ children }) {
   const api = useMemo(() => ({
     success: (msg, duration) => pushToast("success", msg, duration),
     error: (msg, duration) => pushToast("error", msg, duration),
+    warn: (msg, duration) => pushToast("warn", msg, duration),
     info: (msg, duration) => pushToast("info", msg, duration),
     action: (msg, label, onAction, duration) => pushActionToast(msg, label, onAction, duration),
   }), [pushActionToast, pushToast]);
@@ -51,12 +50,13 @@ export function ToastProvider({ children }) {
       {/* Toast UI */}
       <div className={styles.toastContainer}>
         {toasts.map((t) => (
-          <div key={t.id} className={`${styles.toast} ${styles[t.type]}`}>
+          <div key={t.id} role={t.type === "error" ? "alert" : "status"} className={`${styles.toast} ${styles[t.type]}`}>
             {t.type === "success" ? <span className={styles.particleBurst} aria-hidden="true">{Array.from({ length: 8 }, (_, index) => <i key={index} />)}</span> : null}
             <div className={styles.icon}>
               {t.type === "success" && <FiCheckCircle />}
               {t.type === "error" && <FiAlertCircle />}
               {t.type === "info" && <FiInfo />}
+              {t.type === "warn" && <FiAlertCircle />}
             </div>
 
             <div className={styles.message}>{t.message}</div>
@@ -87,12 +87,4 @@ export function ToastProvider({ children }) {
       </div>
     </ToastContext.Provider>
   );
-}
-
-export function useToast() {
-  const ctx = useContext(ToastContext);
-  if (!ctx) {
-    throw new Error("useToast must be used inside ToastProvider");
-  }
-  return ctx;
 }

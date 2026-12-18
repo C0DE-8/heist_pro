@@ -1,3 +1,4 @@
+import { Skeleton } from "../ui/Skeleton";
 // src/components/UserToolbar/UserToolbar.jsx
 
 import React, { useEffect, useState, useCallback, useMemo } from "react";
@@ -282,7 +283,7 @@ export default function UserToolbar() {
           </div>
 
           <div className={styles.profileText}>
-            <div className={styles.profileName}>{loading ? "Loading..." : displayName}</div>
+            <div className={styles.profileName}>{loading ? <Skeleton /> : displayName}</div>
 
             <button className={styles.profileLink} onClick={() => go("/profile")}>
               View profile

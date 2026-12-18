@@ -1,9 +1,24 @@
+import { Skeleton } from "../ui/Skeleton";
 import React from "react";
 import { ChevronRight, Gift } from "lucide-react";
 import { formatLevelName, formatNumber, getBadgeImage } from "../../lib/levelBadges";
 import styles from "./LevelProgressBar.module.css";
 
-export default function LevelProgressBar({ progress, compact = false, onRewards, onLevels }) {
+export default function LevelProgressBar({ loading, progress, compact = false, onRewards, onLevels }) {
+  if (loading && !progress) {
+    return (
+      <section className={styles.card} role="status" aria-label="Loading level progress">
+        <div className={styles.top}>
+          <Skeleton width={58} height={58} />
+          <div className={styles.meta}>
+            <Skeleton width={70} height={12} /><Skeleton width="60%" height={20} /><Skeleton width={92} height={13} />
+          </div>
+        </div>
+        <Skeleton width="100%" height={10} />
+        <Skeleton width="50%" height={14} />
+      </section>
+    );
+  }
   const currentLevel = progress?.current_level;
   const nextLevel = progress?.next_level;
   const percent = Math.max(0, Math.min(100, Number(progress?.progress_percent || 0)));

@@ -42,9 +42,9 @@ function isJoinTimeLocked(heist) {
   return Number.isFinite(endMs) && endMs - Date.now() <= JOIN_LOCK_BEFORE_END_MS;
 }
 
-function HeistCardSkeleton({ muted = false, children } = {}) {
+function HeistCardSkeleton() {
   return (
-    <article className={`${styles.heistSkeleton} ${muted ? styles.mutedSkeleton : ""}`} aria-hidden={!children}>
+    <article className={styles.heistSkeleton} aria-hidden="true">
       <div className={styles.skeletonGlow} />
       <div className={styles.skeletonTop}>
         <span />
@@ -59,19 +59,15 @@ function HeistCardSkeleton({ muted = false, children } = {}) {
         <span />
         <span />
       </div>
-      {children}
     </article>
   );
 }
 
 function EmptyHeistFallback() {
   return (
-    <HeistCardSkeleton muted>
-      <div className={styles.emptySkeletonMessage}>
-        <strong>No available heists yet.</strong>
-        <span>Check back soon or refresh to load new heists.</span>
-      </div>
-    </HeistCardSkeleton>
+    <div className={styles.emptyState}>
+      <strong>No available heists yet.</strong> Check back soon or refresh.
+    </div>
   );
 }
 
@@ -210,7 +206,7 @@ export default function Heist() {
           </div>
           <button type="button" onClick={loadHeists} className={styles.refreshBtn} disabled={loading} aria-label="Refresh heists" title="Refresh heists">
             <FiRefreshCw />
-            <span>{loading ? "Loading" : "Refresh"}</span>
+            <span>Refresh</span>
           </button>
         </section>
 
@@ -230,7 +226,7 @@ export default function Heist() {
           </div>
         </section>
 
-        <section className={styles.heistList}>
+        <section className={styles.heistList} aria-busy={loading}>
           {loading ? (
             <HeistCardSkeleton />
           ) : available.length ? (

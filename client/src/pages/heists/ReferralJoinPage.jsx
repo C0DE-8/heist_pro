@@ -1,3 +1,4 @@
+import { Skeleton } from "../../components/ui/Skeleton";
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { FiArrowLeft, FiAward, FiClock, FiLogIn, FiShield, FiUserPlus } from "react-icons/fi";
@@ -208,9 +209,9 @@ export default function ReferralJoinPage() {
         <section className={styles.card}>
           {loading ? (
             <div className={styles.stateBox}>
-              <div className={styles.spinner} />
-              <h1>Loading referral...</h1>
-              <p>Checking this heist link before you join.</p>
+              <Skeleton width="70%" height={32} />
+              <Skeleton width="95%" />
+              <Skeleton width="100%" height={46} />
             </div>
           ) : error && !heist ? (
             <div className={styles.stateBox}>

@@ -3,7 +3,7 @@ import { FiMapPin, FiTrash2 } from "react-icons/fi";
 import { useNavigate } from "react-router-dom";
 import Header from "../../components/Header/Header";
 import Footer from "../../components/Footer/Footer";
-import SkeletonGrid from "../../components/SkeletonGrid/SkeletonGrid";
+import CommerceSkeleton from "./CommerceSkeleton";
 import CustomSelect from "../../components/CustomSelect/CustomSelect";
 import { checkout, deleteAddress, getCart, getSavedAddresses } from "../../lib/commerce";
 import { getUserProfile } from "../../lib/users";
@@ -25,7 +25,7 @@ export default function Checkout() {
   const submit = async (event) => { event.preventDefault(); if (!items.length) return; setBusy(true); setError(""); try { const data = await checkout(selected ? { address_id: Number(selected) } : { address: form, save_address: save }); navigate(`/orders/${data.order.id}`, { replace: true }); } catch (err) { setError(err?.response?.data?.message || "Unable to place order."); } finally { setBusy(false); } };
   return <div className={styles.page}><Header /><main className={styles.main}><div className={styles.heading}><FiMapPin /><div><p>Delivery</p><h1>Checkout</h1></div></div>
     {error ? <div className={styles.error}>{error}</div> : null}
-    {loading ? <SkeletonGrid count={3} /> : <form className={styles.checkout} onSubmit={submit}>
+    {loading ? <CommerceSkeleton view="checkout" /> : <form className={styles.checkout} onSubmit={submit}>
       <section className={styles.panel}><h2>Recipient</h2><label><span>Full name</span><input value={name} readOnly /></label></section>
       {addresses.length ? <section className={styles.panel}><h2>Saved addresses</h2><div className={styles.addresses}>{addresses.map((address) => <div className={selected === String(address.id) ? styles.addressSelected : styles.address} key={address.id}><button type="button" onClick={() => setSelected(String(address.id))}><strong>{address.state}</strong><span>{address.detailed_address}</span><small>{address.phone_number}</small></button><button type="button" className={styles.deleteAddress} onClick={() => removeAddress(address.id)} aria-label="Delete saved address"><FiTrash2 /></button></div>)}</div><button type="button" className={styles.link} onClick={() => setSelected("")}>Use a new address</button></section> : null}
       {!selected ? <section className={styles.panel}><h2>Delivery information</h2><label><span>Phone number</span><input required value={form.phone_number} onChange={(e) => setForm({ ...form, phone_number: e.target.value })} inputMode="tel" /></label><label><span>Detailed delivery address</span><textarea required minLength="10" value={form.detailed_address} onChange={(e) => setForm({ ...form, detailed_address: e.target.value })} placeholder="House number, street, area, landmark" /></label><CustomSelect label="State" required value={form.state} options={NIGERIA_STATES} onChange={(state) => setForm({ ...form, state })} />

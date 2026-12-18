@@ -1,13 +1,13 @@
 .footer{
   flex-shrink:0;
-  border-top:1px solid rgba(255,255,255,.10);
+  border-top:1px solid var(--color-border);
   padding:28px 24px 18px;
-  background:rgba(7,9,13,.72);
+  background:var(--color-background-surface);
   backdrop-filter:blur(16px);
   -webkit-backdrop-filter:blur(16px);
 }
 .inner{
-  max-width:1120px; margin:0 auto;
+  max-width:var(--brand-width); margin:0 auto;
   display:grid;
   grid-template-columns:minmax(210px,1fr) auto minmax(210px,1fr);
   justify-content:space-between; align-items:center;
@@ -15,11 +15,11 @@
 }
 .brand{display:flex; align-items:center; gap:12px;}
 .logo{width:40px; height:40px; border-radius:999px;}
-.title{font-weight:900;}
-.sub{font-size:12px; color:rgba(255,255,255,.55); margin-top:2px;}
+.title{font-weight:800;}
+.sub{font-size:12px; color:var(--color-text-secondary); margin-top:2px;}
 .links{display:flex; gap:18px; justify-content:center; flex-wrap:wrap;}
-.links a{color:rgba(255,255,255,.55); text-decoration:none; font-weight:700; font-size:14px;}
-.links a:hover{color:rgba(16,185,129,1);}
+.links a{color:var(--color-text-secondary); text-decoration:none; font-weight:700; font-size:14px;}
+.links a:hover{color:var(--color-accent);}
 .socials{
   display:flex;
   align-items:center;
@@ -32,18 +32,18 @@
   display:inline-flex;
   align-items:center;
   gap:7px;
-  color:rgba(255,255,255,.62);
+  color:var(--color-text-secondary);
   text-decoration:none;
   font-weight:800;
   font-size:13px;
-  border:1px solid rgba(255,255,255,.10);
+  border:1px solid var(--color-border);
   border-radius:8px;
   padding:8px 10px;
-  background:rgba(255,255,255,.04);
+  background:var(--color-background-muted);
   transition:color .2s ease, border-color .2s ease, background .2s ease;
 }
 .socials a:hover{
-  color:rgba(16,185,129,1);
+  color:var(--color-accent);
   border-color:rgba(16,185,129,.35);
   background:rgba(16,185,129,.08);
 }
@@ -53,7 +53,7 @@
   flex:0 0 auto;
 }
 .copy{
-  max-width:1120px; margin:16px auto 0;
+  max-width:var(--brand-width); margin:16px auto 0;
   text-align:center; font-size:12px; color:rgba(255,255,255,.45);
 }
 

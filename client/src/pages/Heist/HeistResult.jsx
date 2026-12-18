@@ -1,6 +1,8 @@
+import { Skeleton } from "../../components/ui/Skeleton";
 import React, { useCallback, useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { FiArrowLeft, FiAward, FiClock, FiTarget } from "react-icons/fi";
+import board from "./Standings.module.css";
 import Header from "../../components/Header/Header";
 import Footer from "../../components/Footer/Footer";
 import LevelProgressBar from "../../components/LevelProgressBar/LevelProgressBar";
@@ -70,21 +72,18 @@ export default function HeistResult() {
       <Header />
 
       <main className={styles.main}>
-        <button type="button" className={styles.backBtn} onClick={() => navigate("/heist")}>
-          <FiArrowLeft />
-          <span>Heists</span>
-        </button>
-
-        <section className={styles.hero}>
-          <div className={styles.heroIcon}>
-            <FiAward />
-          </div>
-          <div>
-            <p className={styles.kicker}>Heist Result</p>
-            <h1>{winner ? "Winner selected" : "Your result"}</h1>
-            <p>Results use correct count, total time, then submitted time.</p>
-          </div>
-        </section>
+        <div className={board.tools}>
+          <button type="button" className={styles.backBtn} onClick={() => navigate("/heist")}>
+            <FiArrowLeft /> Heists
+          </button>
+          <button type="button" onClick={() => navigate(`/heist/${id}/leaderboard`)}>
+            <FiAward /> Leaderboard
+          </button>
+        </div>
+        <header className={board.heading}>
+          <span>Heist #{id}</span>
+          <h1>Your result</h1>
+        </header>
 
         {error ? (
           <div className={styles.errorBox}>
@@ -97,10 +96,17 @@ export default function HeistResult() {
 
         <section className={styles.resultPanel}>
           {loading ? (
-            <div className={styles.emptyState}>Loading result...</div>
+            <>
+              <div className={board.resultStats} role="status" aria-label="Loading result">
+                {[1, 2, 3].map(index => <div key={index}><Skeleton /><Skeleton width={48} height={30} /></div>)}
+              </div>
+              <div className={styles.metaGrid}>
+                {[1, 2, 3].map(index => <div key={index}><Skeleton width="60%" /></div>)}
+              </div>
+            </>
           ) : result ? (
             <>
-              <div className={styles.statsGrid}>
+              <div className={board.resultStats}>
                 <div>
                   <span>Correct</span>
                   <strong>{formatNum(result.correct_count)}</strong>
@@ -142,12 +148,13 @@ export default function HeistResult() {
                 </div>
               ) : null}
             </>
-          ) : (
+          ) : !error && (
             <div className={styles.emptyState}>No submitted result found.</div>
           )}
         </section>
 
         <LevelProgressBar
+          loading={loading}
           progress={progress}
           compact
           onLevels={() => navigate("/levels")}

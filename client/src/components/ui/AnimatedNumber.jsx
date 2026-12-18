@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { animate, motion, useMotionValue, useReducedMotion, useTransform } from "framer-motion";
+import { animate, motion as Motion, useMotionValue, useReducedMotion, useTransform } from "framer-motion";
 
 export default function AnimatedNumber({ value }) {
   const target = Number.isFinite(Number(value)) ? Number(value) : 0;
@@ -17,5 +17,5 @@ export default function AnimatedNumber({ value }) {
     return () => controls.stop();
   }, [count, prefersReducedMotion, target]);
 
-  return <motion.span>{formattedCount}</motion.span>;
+  return <Motion.span>{formattedCount}</Motion.span>;
 }

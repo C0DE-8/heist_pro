@@ -1,3 +1,4 @@
+import { Skeleton, SkeletonRows } from "../../components/ui/Skeleton";
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { FiArrowLeft, FiCopy, FiCreditCard, FiDownload, FiShield } from "react-icons/fi";
@@ -550,7 +551,7 @@ export default function Account() {
         <section className={styles.hero}>
           <div>
             <p className={styles.kicker}>CopUp Wallet</p>
-            <h1>{loading ? "..." : `${formatNum(copPoints)} CP`}</h1>
+            <h1>{loading ? <Skeleton /> : `${formatNum(copPoints)} CP`}</h1>
             <p className={styles.copy}>
               Submit pay-ins, request withdrawals, and track every CopUpCoin transaction.
             </p>
@@ -767,7 +768,7 @@ export default function Account() {
                 </div>
 
                 {beneficiariesLoading ? (
-                  <div className={styles.beneficiaryStatus}>Loading beneficiaries...</div>
+                  <SkeletonRows label="Loading beneficiaries" avatar />
                 ) : beneficiaries.length ? (
                   <div className={styles.beneficiarySection}>
                     <span className={styles.beneficiaryHeading}>Saved beneficiaries</span>
@@ -1064,7 +1065,7 @@ function TransactionHistory({ title, loading, rows, pagination, onPrev, onNext, 
 
       <div className={styles.historyRows}>
         {loading ? (
-          <div className={styles.emptyState}>Loading transactions...</div>
+          <SkeletonRows label="Loading transactions" />
         ) : rows.length ? (
           rows.map(renderRow)
         ) : (

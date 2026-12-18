@@ -1,3 +1,4 @@
+import { Skeleton } from "../../../components/ui/Skeleton";
 import React, { useCallback, useEffect, useState } from "react";
 import { FaEnvelope, FaIdBadge, FaKey, FaSave, FaUserShield } from "react-icons/fa";
 import AdminNavbar from "../../../components/admin/Navbar";
@@ -102,7 +103,7 @@ export default function AdminProfile() {
       <main className={styles.main}>
         <AdminPageHeader
           kicker="Admin Profile"
-          title={loading ? "Loading profile..." : admin?.full_name || admin?.username || "Admin"}
+          title={loading ? <Skeleton /> : admin?.full_name || admin?.username || "Admin"}
           description="Manage admin identity details and change the admin account password."
           onRefresh={loadProfile}
           refreshing={loading}

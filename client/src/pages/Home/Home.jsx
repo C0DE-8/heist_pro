@@ -1,5 +1,6 @@
+import { Skeleton } from "../../components/ui/Skeleton";
 import React, { useCallback, useEffect, useMemo, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion as Motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import {
   FiCopy,
@@ -131,7 +132,7 @@ export default function Home() {
 
           <div className={styles.balanceRow}>
             <h1 className={styles.balance}>
-              {loading ? "..." : hideWallet ? "••••••" : <><AnimatedNumber value={copPoints} /> CP</>}
+              {loading ? <Skeleton /> : hideWallet ? "••••••" : <><AnimatedNumber value={copPoints} /> CP</>}
             </h1>
 
             <button
@@ -141,7 +142,7 @@ export default function Home() {
               title={hideWallet ? "Show balance" : "Hide balance"}
             >
               <AnimatePresence mode="wait" initial={false}>
-                <motion.span
+                <Motion.span
                   key={hideWallet ? "show" : "hide"}
                   initial={{ opacity: 0, rotate: -35, scale: 0.72 }}
                   animate={{ opacity: 1, rotate: 0, scale: 1 }}
@@ -149,7 +150,7 @@ export default function Home() {
                   transition={{ duration: 0.16 }}
                 >
                   {hideWallet ? <FiEye /> : <FiEyeOff />}
-                </motion.span>
+                </Motion.span>
               </AnimatePresence>
             </button>
           </div>

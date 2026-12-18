@@ -1,14 +1,12 @@
 .page {
-  min-height: 100vh;
-  color: #f8fafc;
-  background:
-    radial-gradient(circle at 12% 10%, rgba(34, 197, 94, 0.12), transparent 28%),
-    radial-gradient(circle at 88% 16%, rgba(14, 165, 233, 0.14), transparent 31%),
-    linear-gradient(180deg, #070b14 0%, #101724 100%);
+  min-height: 100dvh;
+  padding-left: var(--admin-rail);
+  background: var(--admin-bg);
+  color: var(--admin-text);
 }
 
 .main {
-  width: min(1280px, calc(100% - 32px));
+  width: min(1440px, calc(100% - clamp(28px, 4vw, 64px)));
   margin: 0 auto;
   padding: 18px 0 46px;
 }
@@ -22,10 +20,10 @@
 
 .panel,
 .previewPanel {
-  border: 1px solid rgba(148, 163, 184, 0.18);
-  border-radius: 24px;
-  background: rgba(15, 23, 42, 0.76);
-  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--admin-line);
+  border-radius: 16px;
+  background: var(--admin-panel);
+  box-shadow: var(--admin-shadow);
   padding: 18px;
 }
 
@@ -51,15 +49,15 @@
 }
 
 .panelHead > svg {
-  color: #38bdf8;
+  color: var(--admin-accent);
   font-size: 1.28rem;
 }
 
 .kicker {
   margin: 0 0 7px;
-  color: #86efac;
+  color: var(--admin-accent);
   font-size: 0.72rem;
-  font-weight: 900;
+  font-weight: 750;
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
@@ -69,9 +67,9 @@
   display: inline-flex;
   gap: 4px;
   padding: 4px;
-  border: 1px solid rgba(148, 163, 184, 0.18);
+  border: 1px solid var(--admin-line);
   border-radius: 14px;
-  background: rgba(2, 6, 23, 0.48);
+  background: var(--admin-panel);
 }
 
 .templateSwitch button,
@@ -79,9 +77,9 @@
 .softBtn,
 .previewActions button {
   border: 0;
-  color: #f8fafc;
+  color: var(--admin-text);
   font: inherit;
-  font-weight: 850;
+  font-weight: 750;
   cursor: pointer;
   transition:
     transform 0.2s ease,
@@ -117,7 +115,7 @@
 }
 
 .formGrid span {
-  color: rgba(226, 232, 240, 0.74);
+  color: var(--admin-muted);
   font-size: 0.78rem;
   font-weight: 800;
 }
@@ -125,10 +123,10 @@
 .formGrid input {
   width: 100%;
   min-height: 46px;
-  border: 1px solid rgba(148, 163, 184, 0.2);
+  border: 1px solid var(--admin-line);
   border-radius: 14px;
-  background: rgba(255, 255, 255, 0.07);
-  color: #f8fafc;
+  background: var(--admin-soft);
+  color: var(--admin-text);
   font: inherit;
   outline: none;
   padding: 0 13px;
@@ -140,7 +138,7 @@
 }
 
 .formGrid input[readonly] {
-  color: #bbf7d0;
+  color: var(--admin-accent);
 }
 
 .fullField {
@@ -159,8 +157,8 @@
   height: 30px;
   border: 0;
   border-radius: 9px;
-  background: rgba(15, 23, 42, 0.72);
-  color: #cbd5e1;
+  background: var(--admin-panel);
+  color: var(--admin-muted);
   cursor: pointer;
 }
 
@@ -172,10 +170,10 @@
   top: calc(100% + 8px);
   max-height: 260px;
   overflow: auto;
-  border: 1px solid rgba(148, 163, 184, 0.2);
+  border: 1px solid var(--admin-line);
   border-radius: 16px;
-  background: #0f172a;
-  box-shadow: 0 18px 38px rgba(0, 0, 0, 0.42);
+  background: var(--admin-panel);
+  box-shadow: var(--admin-shadow);
   padding: 6px;
 }
 
@@ -189,7 +187,7 @@
   align-items: center;
   gap: 9px;
   background: transparent;
-  color: #e2e8f0;
+  color: var(--admin-text);
   font: inherit;
   text-align: left;
   padding: 0 10px;
@@ -203,7 +201,7 @@
 
 .noBankResult {
   padding: 13px;
-  color: rgba(226, 232, 240, 0.68);
+  color: var(--admin-muted);
   font-weight: 800;
 }
 
@@ -230,8 +228,8 @@
 
 .softBtn,
 .previewActions button {
-  border: 1px solid rgba(148, 163, 184, 0.22);
-  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--admin-line);
+  background: var(--admin-soft);
 }
 
 .primaryBtn:disabled {
@@ -254,18 +252,18 @@
 .verifiedBox {
   border: 1px solid rgba(34, 197, 94, 0.3);
   background: rgba(22, 163, 74, 0.14);
-  color: #bbf7d0;
+  color: var(--admin-accent);
 }
 
 .warningBox {
   border: 1px solid rgba(250, 204, 21, 0.28);
   background: rgba(250, 204, 21, 0.1);
-  color: #fde68a;
+  color: var(--admin-warning);
 }
 
 .previewPanel {
   position: sticky;
-  top: 12px;
+  top: calc(var(--admin-header-height) + 12px);
   display: grid;
   gap: 16px;
 }
@@ -561,8 +559,10 @@
 
 @media print {
   .page {
-    min-height: auto;
-    background: #ffffff;
+    min-height: 100dvh;
+    padding-left: var(--admin-rail);
+    background: var(--admin-bg);
+    color: var(--admin-text);
   }
 
   .page > div,

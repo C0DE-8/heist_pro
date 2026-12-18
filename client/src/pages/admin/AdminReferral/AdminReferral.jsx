@@ -1,3 +1,4 @@
+import { Skeleton, SkeletonRows } from "../../../components/ui/Skeleton";
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import {
   FaCalendarAlt,
@@ -298,7 +299,7 @@ export default function AdminReferral() {
             <div className={styles.statCard} key={stat.label}>
               {stat.icon}
               <span>{stat.label}</span>
-              <strong>{loading ? "..." : stat.value}</strong>
+              <strong>{loading ? <Skeleton /> : stat.value}</strong>
             </div>
           ))}
         </section>
@@ -306,15 +307,15 @@ export default function AdminReferral() {
         <section className={styles.tileOverview}>
           <div>
             <span>Active Tile plans</span>
-            <strong>{loading ? "..." : formatNum(activeTiles.length)}</strong>
+            <strong>{loading ? <Skeleton /> : formatNum(activeTiles.length)}</strong>
           </div>
           <div>
             <span>Assigned affiliates</span>
-            <strong>{loading ? "..." : formatNum(assignedAffiliates)}</strong>
+            <strong>{loading ? <Skeleton /> : formatNum(assignedAffiliates)}</strong>
           </div>
           <div>
             <span>Farming month estimate</span>
-            <strong>{loading ? "..." : `${formatNum(estimatedTileRewards)} CP`}</strong>
+            <strong>{loading ? <Skeleton /> : `${formatNum(estimatedTileRewards)} CP`}</strong>
           </div>
           <div>
             <span>Period</span>
@@ -354,14 +355,14 @@ export default function AdminReferral() {
               <div>
                 <FaGift />
                 <span>Pending payout farming now</span>
-                <strong>{loading ? "..." : `${formatNum(estimatedTileRewards)} CP`}</strong>
+                <strong>{loading ? <Skeleton /> : `${formatNum(estimatedTileRewards)} CP`}</strong>
               </div>
             </div>
           </div>
 
           <div className={styles.paydayAction}>
             <span>Affiliates farming</span>
-            <strong>{loading ? "..." : formatNum(assignedAffiliates)}</strong>
+            <strong>{loading ? <Skeleton /> : formatNum(assignedAffiliates)}</strong>
             <small>
               Previous month auto-paid: {formatNum(payoutPreview?.paid_count)} affiliate(s),{" "}
               {formatNum(payoutPreview?.paid_cop_points)} CP
@@ -495,7 +496,7 @@ export default function AdminReferral() {
 
             <div className={styles.tileGrid}>
               {loading ? (
-                <div className={styles.emptyState}>Loading tiles...</div>
+                <SkeletonRows label="Loading tiles" avatar />
               ) : tiles.length ? (
                 <React.Fragment>
                   {tiles.map((tile) => (
@@ -584,13 +585,13 @@ export default function AdminReferral() {
               />
             </label>
             <div>
-              Showing {loading ? "..." : `${formatNum(pagedTilePerformance.length)} of ${formatNum(filteredTilePerformance.length)}`}
+              Showing {loading ? <Skeleton /> : `${formatNum(pagedTilePerformance.length)} of ${formatNum(filteredTilePerformance.length)}`}
             </div>
           </div>
 
           <div className={styles.performanceGrid}>
             {loading ? (
-              <div className={styles.emptyState}>Loading affiliate performance...</div>
+              <SkeletonRows label="Loading affiliate performance" />
             ) : filteredTilePerformance.length ? (
               pagedTilePerformance.map((item) => (
                 <article className={styles.performanceCard} key={`affiliate-${item.user_id}`}>
@@ -706,11 +707,11 @@ export default function AdminReferral() {
               <div className={styles.metaGrid}>
                 <div>
                   <span>Current cycle</span>
-                  <strong>{loading ? "..." : formatNum(settings?.reset_version)}</strong>
+                  <strong>{loading ? <Skeleton /> : formatNum(settings?.reset_version)}</strong>
                 </div>
                 <div>
                   <span>Last reset</span>
-                  <strong>{loading ? "..." : formatDate(settings?.last_reset_at)}</strong>
+                  <strong>{loading ? <Skeleton /> : formatDate(settings?.last_reset_at)}</strong>
                 </div>
               </div>
 
@@ -773,12 +774,12 @@ export default function AdminReferral() {
                 <p className={styles.kicker}>Cycle Progress</p>
                 <h2>Tracked referred users</h2>
               </div>
-              <span className={styles.badge}>{loading ? "..." : `${progress.length} users`}</span>
+              <span className={styles.badge}>{loading ? <Skeleton /> : `${progress.length} users`}</span>
             </div>
 
             <div className={styles.rows}>
               {loading ? (
-                <div className={styles.emptyState}>Loading referral progress...</div>
+                <SkeletonRows label="Loading referral progress" />
               ) : progress.length ? (
                 progress.map((item) => (
                   <div className={styles.rowCard} key={item.id}>

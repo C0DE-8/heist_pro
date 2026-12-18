@@ -1,6 +1,10 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import { FiArrowLeft, FiAward, FiClock, FiRefreshCw, FiTarget } from "react-icons/fi";
+import { FiArrowLeft, FiRefreshCw } from "react-icons/fi";
+import { Trophy } from "lucide-react";
+import Standings from "./Standings";
+import { Skeleton } from "../../components/ui/Skeleton";
+import board from "./Standings.module.css";
 import Header from "../../components/Header/Header";
 import Footer from "../../components/Footer/Footer";
 import { getHeistLeaderboard } from "../../lib/heists";
@@ -9,13 +13,6 @@ import styles from "./Heist.module.css";
 function formatNum(value) {
   const n = Number(value);
   return Number.isFinite(n) ? n.toLocaleString() : "0";
-}
-
-function formatDate(value) {
-  if (!value) return "Pending";
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return "Pending";
-  return date.toLocaleString();
 }
 
 export default function HeistLeaderboard() {
@@ -45,27 +42,33 @@ export default function HeistLeaderboard() {
   }, [loadLeaderboard]);
 
   const topRow = rows[0];
+  const goBack = () => {
+    if (Number(window.history.state?.idx) > 0) {
+      navigate(-1);
+      return;
+    }
+    navigate(`/heist/${id}`, { replace: true });
+  };
 
   return (
     <div className={styles.page}>
       <Header />
 
       <main className={styles.main}>
-        <button type="button" className={styles.backBtn} onClick={() => navigate(`/heist/${id}`)}>
-          <FiArrowLeft />
-          <span>Heist</span>
-        </button>
+        <div className={board.tools}>
+          <button type="button" className={styles.backBtn} onClick={goBack}>
+            <FiArrowLeft /> Back
+          </button>
+          <button type="button" onClick={loadLeaderboard} disabled={loading}>
+            <FiRefreshCw /> {loading ? "Updating…" : "Refresh"}
+          </button>
+        </div>
 
-        <section className={styles.hero}>
-          <div className={styles.heroIcon}>
-            <FiAward />
-          </div>
-          <div>
-            <p className={styles.kicker}>Heist Leaderboard</p>
-            <h1>Top runs</h1>
-            <p>Ranked by correct answers, fastest total time, then earliest submission.</p>
-          </div>
-        </section>
+        <header className={board.heading}>
+          <span>Heist #{id}</span>
+          <h1>Leaderboard</h1>
+          <p>The most correct answers take first place. Ties go to the fastest run, then the earliest submission.</p>
+        </header>
 
         {error ? (
           <div className={styles.errorBox}>
@@ -76,80 +79,35 @@ export default function HeistLeaderboard() {
           </div>
         ) : null}
 
-        <section className={styles.resultPanel}>
-          <div className={styles.sectionHead}>
-            <div>
-              <h2>Leaderboard</h2>
-              <p>{loading ? "Loading ranks..." : `${formatNum(rows.length)} submitted runs`}</p>
-            </div>
-            <button
-              type="button"
-              className={styles.refreshBtn}
-              onClick={loadLeaderboard}
-              disabled={loading}
-              aria-label="Refresh leaderboard"
-            >
-              <FiRefreshCw />
-            </button>
+        {loading && !topRow && (
+          <div className={board.leader} role="status" aria-label="Loading leader">
+            <Trophy aria-hidden="true" />
+            <div><Skeleton width="60%" height={28} /><p><Skeleton width="40%" /></p></div>
+            <Skeleton round width={76} height={76} />
           </div>
-
-          {topRow ? (
-            <div className={styles.winnerBox}>
-              <span>Current leader</span>
-              <strong>
-                #{formatNum(topRow.rank)} {topRow.username || "Player"} with{" "}
-                {formatNum(topRow.correct_count)} correct in {formatNum(topRow.total_time_seconds)}s
-              </strong>
+        )}
+        {topRow && (
+          <section className={board.leader} aria-label="Current leader">
+            <Trophy aria-hidden="true" />
+            <div>
+              <span>Current leader{Number(topRow.is_demo) === 1 ? " · Demo" : ""}</span>
+              <h2>{topRow.username || "Player"}</h2>
+              <p>{formatNum(topRow.correct_count)} correct · {formatNum(topRow.total_time_seconds)}s</p>
             </div>
-          ) : null}
+            <strong className={board.ring} style={{ "--score": Math.min(100, Math.max(0, Number(topRow.score_percent) || 0)) + "%" }}>
+              {formatNum(topRow.score_percent)}%
+            </strong>
+          </section>
+        )}
 
-          {loading ? (
-            <div className={styles.emptyState}>Loading leaderboard...</div>
-          ) : rows.length ? (
-            <div className={styles.leaderboardTableWrap}>
-              <table className={styles.leaderboardTable}>
-                <thead>
-                  <tr>
-                    <th>Rank</th>
-                    <th>Player</th>
-                    <th>Correct</th>
-                    <th>Wrong</th>
-                    <th>Unanswered</th>
-                    <th>Score</th>
-                    <th>Time</th>
-                    <th>Submitted</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {rows.map((row) => (
-                    <tr key={`${row.rank}-${row.username}-${row.submitted_at}`}>
-                      <td>
-                        <strong>#{formatNum(row.rank)}</strong>
-                      </td>
-                      <td>{row.username || "Player"}</td>
-                      <td>
-                        <FiTarget />
-                        {formatNum(row.correct_count)}
-                      </td>
-                      <td>{formatNum(row.wrong_count)}</td>
-                      <td>{formatNum(row.unanswered_count)}</td>
-                      <td>{formatNum(row.score_percent)}%</td>
-                      <td>
-                        <FiClock />
-                        {formatNum(row.total_time_seconds)}s
-                      </td>
-                      <td>{formatDate(row.submitted_at)}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          ) : (
-            <div className={styles.emptyState}>No submitted runs yet.</div>
-          )}
-        </section>
+        {loading || rows.length ? (
+          <Standings key={id} rows={rows} loading={loading} />
+        ) : !error && (
+          <div className={styles.emptyState} role="status">
+            No runs submitted yet.
+          </div>
+        )}
       </main>
-
       <Footer />
     </div>
   );

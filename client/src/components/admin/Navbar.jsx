@@ -1,229 +1,157 @@
-import React, { useEffect, useMemo, useState } from "react";
-import { NavLink, useNavigate } from "react-router-dom";
-import styles from "./Navbar.module.css";
+import { flushSync } from "react-dom";
+import { createElement, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { NavLink, useLocation, useNavigate } from "react-router-dom";
+import {
+  Activity, BarChart3, Bell, Box, ChevronRight, CircleDollarSign, Coins,
+  FlaskConical, Gift, LayoutDashboard, LogOut, Medal, Menu, Moon, Receipt,
+  Shield, Sun, UserRound, Users, Wallet, X,
+} from "lucide-react";
 import { getAdminProfile } from "../../lib/admin";
 import { clearAuthSession } from "../../lib/auth";
-import ThemeToggle from "../ui/ThemeToggle";
+import "./admin.css";
+import styles from "./Navbar.module.css";
 
-// react-icons
-import {
-  FaBars,
-  FaTimes,
-  FaTachometerAlt,
-  FaUsers,
-  FaFlask,
-  FaWallet,
-  FaCoins,
-  FaChartLine,
-  FaUserCog,
-  FaSignOutAlt,
-  FaGift,
-  FaBell,
-  FaEye,
-  FaShieldAlt,
-  FaMedal,
-  FaReceipt,
-  FaBox,
-} from "react-icons/fa";
+const groups = [
+  ["Overview", [
+    ["Dashboard", "/admin-dashboard", LayoutDashboard],
+    ["Analytics", "/admin/analytics", BarChart3],
+    ["God Eyes", "/admin/god-eyes", Activity],
+  ]],
+  ["Community", [
+    ["Users", "/admin/users", Users],
+    ["Clans", "/admin/clans", Shield],
+    ["Levels", "/admin/levels", Medal],
+    ["Affiliate", "/admin/referral", Gift],
+    ["Alerts", "/admin/notifications", Bell],
+  ]],
+  ["Heists", [
+    ["Heists", "/admin/heists", FlaskConical],
+    ["Product bank", "/admin/heists/product-bank", Box],
+  ]],
+  ["Finance", [
+    ["Transactions", "/admin/transactions", Wallet],
+    ["Receipts", "/admin/receipts", Receipt],
+    ["Coins", "/admin/coins", Coins],
+    ["Payouts", "/admin/payouts", CircleDollarSign],
+  ]],
+];
+
+const themeKey = "copup-admin-theme";
 
 export default function AdminNavbar({ admin: adminProp }) {
   const navigate = useNavigate();
+  const { pathname } = useLocation();
+  const drawer = useRef(null);
+  const [loaded, setLoaded] = useState(null);
+  const [theme, setTheme] = useState(() => localStorage.getItem(themeKey) === "light" ? "light" : "dark");
+  const admin = adminProp || loaded;
+  const name = admin?.full_name || admin?.username || admin?.email || "Profile";
+  const light = theme === "light";
 
-  const [loadedAdmin, setLoadedAdmin] = useState(null);
-  const [menuOpen, setMenuOpen] = useState(false);
-  const admin = adminProp || loadedAdmin;
-
-  const navItems = useMemo(
-    () => [
-      { to: "/admin-dashboard", label: "Dashboard", icon: <FaTachometerAlt /> },
-      { to: "/admin/users", label: "Users", icon: <FaUsers /> },
-      { to: "/admin/analytics", label: "Analytics", icon: <FaChartLine /> },
-      { to: "/admin/referral", label: "Affiliate", icon: <FaGift /> },
-      { to: "/admin/notifications", label: "Alerts", icon: <FaBell /> },
-      { to: "/admin/god-eyes", label: "God Eyes", icon: <FaEye /> },
-      { to: "/admin/clans", label: "Clans", icon: <FaShieldAlt /> },
-      { to: "/admin/levels", label: "Levels", icon: <FaMedal /> },
-      { to: "/admin/heists", label: "Heists", icon: <FaFlask /> },
-      { to: "/admin/heists/product-bank", label: "Product Bank", icon: <FaBox /> },
-      { to: "/admin/transactions", label: "Transactions", icon: <FaWallet /> },
-      { to: "/admin/receipts", label: "Receipts", icon: <FaReceipt /> },
-      { to: "/admin/coins", label: "Coins", icon: <FaCoins /> },
-      { to: "/admin/profile", label: "Profile", icon: <FaUserCog /> },
-    ],
-    []
-  );
+  useLayoutEffect(() => {
+    const root = document.documentElement;
+    root.dataset.adminTheme = theme;
+    localStorage.setItem(themeKey, theme);
+    return () => { delete root.dataset.adminTheme; };
+  }, [theme]);
 
   useEffect(() => {
-    if (adminProp) return undefined;
-
+    if (adminProp) return;
     let mounted = true;
-    getAdminProfile()
-      .then((data) => {
-        if (mounted) setLoadedAdmin(data?.admin || null);
-      })
-      .catch(() => {});
-    return () => {
-      mounted = false;
-    };
+    getAdminProfile().then(data => {
+      if (mounted) setLoaded(data?.admin);
+    }).catch(() => {});
+    return () => { mounted = false; };
   }, [adminProp]);
 
   useEffect(() => {
-    if (!menuOpen) return undefined;
+    const desktop = window.matchMedia("(min-width: 1280px)");
+    const closeMenu = () => drawer.current?.close();
+    desktop.addEventListener("change", closeMenu);
+    return () => desktop.removeEventListener("change", closeMenu);
+  }, []);
 
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+  const close = () => drawer.current?.close();
+  const brand = (
+    <NavLink to="/admin-dashboard" className={styles.brand} onClick={close}>
+      <span>CopUpBid</span><small>Admin</small>
+    </NavLink>
+  );
+  function switchTheme(event) {
+    const next = light ? "dark" : "light";
+    if (!document.startViewTransition || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setTheme(next);
+      return;
+    }
 
-    return () => {
-      document.body.style.overflow = previousOverflow;
-    };
-  }, [menuOpen]);
+    const button = event.currentTarget.getBoundingClientRect();
+    const x = event.detail ? event.clientX : button.left + button.width / 2;
+    const y = event.detail ? event.clientY : button.top + button.height / 2;
+    const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    const root = document.documentElement;
+    root.style.setProperty("--theme-origin", `${x}px ${y}px`);
+    root.style.setProperty("--theme-radius", `${radius}px`);
+    const transition = document.startViewTransition(() => flushSync(() => setTheme(next)));
+    transition.finished.finally(() => {
+      if (root.style.getPropertyValue("--theme-origin") === `${x}px ${y}px`) {
+        root.style.removeProperty("--theme-origin");
+        root.style.removeProperty("--theme-radius");
+      }
+    });
+  }
 
-  const logout = () => {
-    clearAuthSession();
-    navigate("/login");
-  };
-
-  const adminName = admin?.full_name || admin?.username || admin?.email || "Admin";
+  const toggle = (
+    <button type="button" className={styles.icon} onClick={switchTheme}
+      title={light ? "Switch to dark mode" : "Switch to light mode"}
+      aria-label={light ? "Switch to dark mode" : "Switch to light mode"}>
+      {light ? <Moon /> : <Sun />}
+    </button>
+  );
+  const navigation = (
+    <nav className={styles.navigation} aria-label="Admin">
+      {groups.map(([group, items]) => (
+        <section key={group}>
+          <h2>{group}</h2>
+          {items.map(([label, path, Icon]) => (
+            <NavLink key={path} to={path} onClick={close}
+              end={path === "/admin/heists" && pathname.startsWith("/admin/heists/product-bank")}>
+              {createElement(Icon)}{label}<ChevronRight />
+            </NavLink>
+          ))}
+        </section>
+      ))}
+    </nav>
+  );
+  const account = (
+    <div className={styles.account}>
+      <NavLink to="/admin/profile" onClick={close} aria-label="Admin profile" title={name}>
+        <UserRound /><span>{name}</span>
+      </NavLink>
+      <button type="button" className={styles.icon} title="Log out" aria-label="Log out"
+        onClick={() => { clearAuthSession(); navigate("/login"); }}><LogOut /></button>
+    </div>
+  );
 
   return (
-    <div className={styles.wrap}>
-      <div className={styles.bar}>
-        <div className={styles.left}>
-          <button
-            className={styles.brandBtn}
-            onClick={() => navigate("/admin-dashboard")}
-            title="Admin Dashboard"
-            type="button"
-          >
-            <span className={styles.brandDot} />
-            <span className={styles.brandText}>CopupBid Admin</span>
-          </button>
-
-          {/* Desktop nav */}
-          <nav className={styles.nav}>
-            {navItems.map((i) => (
-              <NavLink
-                key={i.to}
-                to={i.to}
-                end={i.to === "/admin-dashboard"}
-                className={({ isActive }) => (isActive ? styles.active : styles.link)}
-              >
-                {i.label}
-              </NavLink>
-            ))}
-          </nav>
-        </div>
-
-        <div className={styles.right}>
-          <ThemeToggle />
-          {admin ? (
-            <div className={styles.adminBadge}>
-              <div className={styles.avatar}>
-                {String(adminName || "A")
-                  .trim()
-                  .slice(0, 1)
-                  .toUpperCase()}
-              </div>
-              <div className={styles.adminMeta}>
-                <div className={styles.adminName}>{adminName}</div>
-                <div className={styles.adminRole}>{admin.role}</div>
-              </div>
-            </div>
-          ) : null}
-
-          {/* Desktop buttons */}
-          <div className={styles.desktopActions}>
-            <button className={styles.logoutBtn} onClick={logout} type="button">
-              Logout
-            </button>
+    <>
+      <header className={styles.mobile}>
+        {brand}{toggle}
+        <button type="button" className={styles.icon} aria-label="Open menu" aria-haspopup="dialog"
+          onClick={() => drawer.current.showModal()}><Menu /></button>
+      </header>
+      <aside className={styles.rail}>
+        <div className={styles.top}>{brand}{toggle}</div>
+        {navigation}{account}
+      </aside>
+      <dialog ref={drawer} className={styles.drawer} aria-label="Admin menu"
+        onClick={event => { if (event.target === event.currentTarget) close(); }}>
+        <div className={styles.inner}>
+          <div className={styles.top}>{brand}
+            <button type="button" className={styles.icon} aria-label="Close menu" onClick={close}><X /></button>
           </div>
-
-          {/* Mobile menu toggle */}
-          <button
-            className={styles.mobileMenuBtn}
-            onClick={() => setMenuOpen((v) => !v)}
-            aria-label={menuOpen ? "Close menu" : "Open menu"}
-            type="button"
-          >
-            {menuOpen ? <FaTimes /> : <FaBars />}
-          </button>
+          {navigation}{account}
         </div>
-      </div>
-
-      <div className={`${styles.mobileOverlay} ${menuOpen ? styles.mobileOverlayOpen : ""}`}>
-        <button
-          type="button"
-          className={styles.mobileBackdrop}
-          aria-label="Close menu"
-          onClick={() => setMenuOpen(false)}
-        />
-
-        <aside className={`${styles.mobilePanel} ${menuOpen ? styles.mobilePanelOpen : ""}`}>
-          <div className={styles.mobilePanelInner}>
-            <div className={styles.mobilePanelHead}>
-              <button
-                className={styles.brandBtn}
-                onClick={() => {
-                  setMenuOpen(false);
-                  navigate("/admin-dashboard");
-                }}
-                title="Admin Dashboard"
-                type="button"
-              >
-                <span className={styles.brandDot} />
-                <span className={styles.brandText}>CopupBid Admin</span>
-              </button>
-
-              <button
-                className={styles.mobileCloseBtn}
-                onClick={() => setMenuOpen(false)}
-                aria-label="Close menu"
-                type="button"
-              >
-                <FaTimes />
-              </button>
-            </div>
-
-            {admin ? (
-              <div className={styles.mobileAdminBadge}>
-                <div className={styles.avatar}>
-                  {String(adminName || "A")
-                    .trim()
-                    .slice(0, 1)
-                    .toUpperCase()}
-                </div>
-                <div className={styles.adminMeta}>
-                  <div className={styles.adminName}>{adminName}</div>
-                  <div className={styles.adminRole}>{admin.role}</div>
-                </div>
-              </div>
-            ) : null}
-
-            <div className={styles.mobileLinks}>
-              {navItems.map((i) => (
-                <NavLink
-                  key={i.to}
-                  to={i.to}
-                  end={i.to === "/admin-dashboard"}
-                  onClick={() => setMenuOpen(false)}
-                  className={({ isActive }) =>
-                    isActive ? styles.mobileLinkActive : styles.mobileLink
-                  }
-                >
-                  <span className={styles.mobileIcon}>{i.icon}</span>
-                  <span className={styles.mobileLabel}>{i.label}</span>
-                </NavLink>
-              ))}
-            </div>
-
-            <div className={styles.mobileActions}>
-              <button className={styles.mobileLogoutBtn} onClick={logout} type="button">
-                <FaSignOutAlt /> <span>Logout</span>
-              </button>
-            </div>
-          </div>
-        </aside>
-      </div>
-    </div>
+      </dialog>
+    </>
   );
 }

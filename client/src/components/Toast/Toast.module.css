@@ -12,16 +12,17 @@
 .toast {
   position: relative;
   min-width: 280px;
-  max-width: 360px;
+  max-width: min(360px, calc(100vw - 36px));
+  overflow-wrap: anywhere;
   display: flex;
   align-items: center;
   gap: 12px;
   padding: 14px 16px;
   border-radius: 18px;
   backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(20, 25, 40, 0.9);
-  color: #fff;
+  border: 1px solid var(--color-border);
+  background: var(--color-background-surface);
+  color: var(--color-text-primary);
   font-weight: 600;
   font-size: 14px;
   box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
@@ -43,7 +44,7 @@
   width: 4px;
   height: 4px;
   border-radius: 50%;
-  background: #baffc7;
+  background: var(--color-accent);
   animation: particleBurst 560ms ease-out both;
 }
 
@@ -93,7 +94,7 @@
   border: 0;
   padding: 4px 2px;
   background: transparent;
-  color: #baffc7;
+  color: var(--color-accent);
   font: inherit;
   font-size: 13px;
   font-weight: 800;
@@ -104,7 +105,7 @@
 .close {
   border: none;
   background: transparent;
-  color: rgba(255, 255, 255, 0.7);
+  color: var(--color-text-secondary);
   cursor: pointer;
   font-size: 16px;
   transition: opacity 120ms ease;
@@ -113,30 +114,10 @@
   opacity: 1;
 }
 
-/* Types */
-.success {
-  border-color: rgba(16, 185, 129, 0.4);
-  background: linear-gradient(
-      rgba(16, 185, 129, 0.1),
-      rgba(16, 185, 129, 0.05)
-    ),
-    rgba(20, 25, 40, 0.95);
-}
-
-.error {
-  border-color: rgba(239, 68, 68, 0.4);
-  background: linear-gradient(
-      rgba(239, 68, 68, 0.1),
-      rgba(239, 68, 68, 0.05)
-    ),
-    rgba(20, 25, 40, 0.95);
-}
-
-.info {
-  border-color: rgba(59, 130, 246, 0.4);
-  background: linear-gradient(
-      rgba(59, 130, 246, 0.1),
-      rgba(59, 130, 246, 0.05)
-    ),
-    rgba(20, 25, 40, 0.95);
-}
+.success { border-color: var(--color-accent); }
+.success .icon { color: var(--color-accent); }
+.error { border-color: var(--color-text-error); }
+.error .icon { color: var(--color-text-error); }
+.warn { border-color: var(--color-text-warning); }
+.warn .icon { color: var(--color-text-warning); }
+.info .icon { color: var(--color-accent); }

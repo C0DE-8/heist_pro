@@ -1,10 +1,7 @@
 .page {
   min-height: 100vh;
-  color: #ffffff;
-  background:
-    radial-gradient(circle at 16% 10%, rgba(57, 217, 138, 0.16), transparent 28%),
-    radial-gradient(circle at 86% 16%, rgba(104, 118, 255, 0.18), transparent 30%),
-    linear-gradient(180deg, #07090d 0%, #0d1117 48%, #11161f 100%);
+  color: var(--color-text-primary);
+  background: var(--brand-page);
 }
 
 .main {
@@ -18,19 +15,19 @@
 .backBtn,
 .primaryBtn,
 .secondaryBtn {
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid var(--color-border);
   min-height: 44px;
   border-radius: 999px;
   padding: 0 15px;
-  color: #ffffff;
-  background: rgba(255, 255, 255, 0.08);
+  color: var(--color-text-primary);
+  background: var(--color-background-muted);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
   width: fit-content;
   font: inherit;
-  font-weight: 900;
+  font-weight: 800;
   cursor: pointer;
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
@@ -39,20 +36,14 @@
 .card {
   position: relative;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid var(--color-border);
   border-radius: 32px;
   min-height: 560px;
   padding: 24px;
   display: grid;
   gap: 20px;
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.045)),
-    rgba(24, 27, 34, 0.72);
-  box-shadow:
-    0 24px 70px rgba(0, 0, 0, 0.34),
-    inset 0 1px 0 rgba(255, 255, 255, 0.09);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  background: var(--color-background-surface);
+  box-shadow: var(--brand-shadow);
 }
 
 .card::before {
@@ -87,25 +78,25 @@
   display: inline-flex;
   align-items: center;
   font-size: 0.78rem;
-  font-weight: 900;
+  font-weight: 800;
 }
 
 .status {
   color: #cffafe;
-  background: rgba(34, 211, 238, 0.1);
+  background: var(--color-accent-muted);
   text-transform: capitalize;
 }
 
 .sharedBy {
-  color: #dfffe5;
-  background: rgba(186, 255, 199, 0.1);
+  color: var(--color-accent);
+  background: var(--color-accent-muted);
 }
 
 .kicker {
   margin: 0 0 8px;
-  color: #baffc7;
+  color: var(--color-accent);
   font-size: 0.72rem;
-  font-weight: 950;
+  font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.08em;
 }
@@ -122,7 +113,7 @@
 
 .heroText h1 {
   max-width: 12ch;
-  font-size: clamp(3rem, 8vw, 6rem);
+  font-size: var(--brand-heading);
   line-height: 0.9;
 }
 
@@ -130,7 +121,7 @@
 .stateBox p {
   margin: 14px 0 0;
   max-width: 64ch;
-  color: rgba(255, 255, 255, 0.68);
+  color: var(--color-text-secondary);
   line-height: 1.55;
 }
 
@@ -141,26 +132,26 @@
 }
 
 .metricGrid div {
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--color-border);
   border-radius: 20px;
   padding: 14px;
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--color-background-muted);
   display: grid;
   gap: 8px;
 }
 
 .metricGrid svg {
-  color: #baffc7;
+  color: var(--color-accent);
 }
 
 .metricGrid span {
-  color: rgba(255, 255, 255, 0.58);
+  color: var(--color-text-secondary);
   font-size: 0.74rem;
-  font-weight: 850;
+  font-weight: 800;
 }
 
 .metricGrid strong {
-  color: #ffffff;
+  color: var(--color-text-primary);
   font-size: 1rem;
   line-height: 1.25;
   overflow-wrap: anywhere;
@@ -183,7 +174,7 @@
 .errorBox {
   border-radius: 18px;
   padding: 13px;
-  font-weight: 850;
+  font-weight: 800;
 }
 
 .notice {
@@ -193,7 +184,7 @@
 }
 
 .errorBox {
-  color: #ffb8b8;
+  color: var(--color-text-error);
   background: rgba(255, 84, 84, 0.08);
   border: 1px solid rgba(255, 84, 84, 0.18);
 }
@@ -211,7 +202,7 @@
   width: 54px;
   height: 54px;
   border-radius: 50%;
-  border: 4px solid rgba(255, 255, 255, 0.14);
+  border: 4px solid var(--color-border);
   border-top-color: #baffc7;
   animation: spin 0.8s linear infinite;
 }
@@ -222,10 +213,10 @@
   border-radius: 50%;
   display: grid;
   place-items: center;
-  color: #ffb8b8;
+  color: var(--color-text-error);
   background: rgba(255, 84, 84, 0.12);
   font-size: 1.6rem;
-  font-weight: 950;
+  font-weight: 800;
 }
 
 @keyframes spin {
@@ -248,7 +239,7 @@
   .card {
     min-height: auto;
     padding: 18px;
-    border-radius: 26px;
+    border-radius: var(--brand-radius);
   }
 
   .topRow,

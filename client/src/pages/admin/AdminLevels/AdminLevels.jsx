@@ -1,3 +1,4 @@
+import { Skeleton, SkeletonRows } from "../../../components/ui/Skeleton";
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import {
   FaAward,
@@ -191,16 +192,17 @@ export default function AdminLevels() {
           ))}
         </nav>
 
+        {loading && activeTab !== "overview" ? <SkeletonRows avatar={activeTab === "badges"} /> : null}
         {activeTab === "overview" ? (
           <section className={styles.grid}>
-            <Metric icon={<FaUsers />} label="Users with XP" value={levelStats.users_with_xp} />
-            <Metric icon={<FaSlidersH />} label="Total XP" value={levelStats.total_xp} />
-            <Metric icon={<FaGift />} label="Rewards earned" value={levelStats.rewards_earned} />
-            <Metric icon={<FaAward />} label="Redeemed" value={levelStats.rewards_redeemed} />
+            <Metric loading={loading} icon={<FaUsers />} label="Users with XP" value={levelStats.users_with_xp} />
+            <Metric loading={loading} icon={<FaSlidersH />} label="Total XP" value={levelStats.total_xp} />
+            <Metric loading={loading} icon={<FaGift />} label="Rewards earned" value={levelStats.rewards_earned} />
+            <Metric loading={loading} icon={<FaAward />} label="Redeemed" value={levelStats.rewards_redeemed} />
           </section>
         ) : null}
 
-        {activeTab === "badges" ? (
+        {!loading && activeTab === "badges" ? (
           <section className={styles.panel}>
             <PanelTitle title="Badge manager" note={`${badges.length} badges`} />
             <div className={styles.badgeGrid}>
@@ -228,7 +230,7 @@ export default function AdminLevels() {
           </section>
         ) : null}
 
-        {activeTab === "levels" ? (
+        {!loading && activeTab === "levels" ? (
           <section className={styles.panel}>
             <PanelTitle title="Level rules" note={`${levels.length} total levels`} />
             <div className={styles.table}>
@@ -253,7 +255,7 @@ export default function AdminLevels() {
           </section>
         ) : null}
 
-        {activeTab === "xp rules" ? (
+        {!loading && activeTab === "xp rules" ? (
           <section className={styles.panel}>
             <PanelTitle title="XP source rules" note="Login, heist, referral, deposit, withdrawal" />
             <div className={styles.table}>
@@ -281,7 +283,7 @@ export default function AdminLevels() {
           </section>
         ) : null}
 
-        {activeTab === "rewards" ? (
+        {!loading && activeTab === "rewards" ? (
           <section className={styles.panel}>
             <PanelTitle title="Reward audit" note={`${rewards.length} rewards`} />
             <select value={rewardStatus} onChange={(e) => setRewardStatus(e.target.value)}>
@@ -314,7 +316,7 @@ export default function AdminLevels() {
           </section>
         ) : null}
 
-        {activeTab === "users" ? (
+        {!loading && activeTab === "users" ? (
           <section className={styles.panel}>
             <PanelTitle title="User progress lookup" note="Search by user id" />
             <form className={styles.searchForm} onSubmit={findUser}>
@@ -355,12 +357,12 @@ export default function AdminLevels() {
   );
 }
 
-function Metric({ icon, label, value }) {
+function Metric({ loading, icon, label, value }) {
   return (
     <article className={styles.metric}>
       <span>{icon}</span>
       <small>{label}</small>
-      <strong>{formatNumber(value)}</strong>
+      <strong>{loading ? <Skeleton width="2em" /> : formatNumber(value)}</strong>
     </article>
   );
 }

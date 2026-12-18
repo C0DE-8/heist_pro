@@ -1,3 +1,4 @@
+import { Skeleton, SkeletonRows } from "../../../components/ui/Skeleton";
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
@@ -170,17 +171,17 @@ export default function AdminDashboard() {
   const heroMetrics = [
     {
       label: "Active heists",
-      value: loading ? "..." : formatNum(heistStats.started_heists),
+      value: loading ? <Skeleton /> : formatNum(heistStats.started_heists),
       note: `${formatNum(heistStats.pending_heists)} pending`,
     },
     {
       label: "User balance",
-      value: loading ? "..." : `${formatNum(userStats.total_cop_points)} CP`,
+      value: loading ? <Skeleton /> : `${formatNum(userStats.total_cop_points)} CP`,
       note: `${formatNum(userStats.excluded_user_coin_balance)} CP excluded`,
     },
     {
       label: "Affiliate joins",
-      value: loading ? "..." : formatNum(activityStats.affiliate_referrals),
+      value: loading ? <Skeleton /> : formatNum(activityStats.affiliate_referrals),
       note: `${formatNum(rewardStats.affiliate_rewards_awarded)} CP rewarded`,
     },
   ];
@@ -188,27 +189,27 @@ export default function AdminDashboard() {
   const statCards = [
     {
       label: "Total users",
-      value: loading ? "..." : formatNum(userStats.total_users),
+      value: loading ? <Skeleton /> : formatNum(userStats.total_users),
       note: `${formatNum(userStats.included_users)} shown / ${formatNum(userStats.excluded_users)} excluded`,
     },
     {
       label: "Started heists",
-      value: loading ? "..." : formatNum(heistStats.started_heists),
+      value: loading ? <Skeleton /> : formatNum(heistStats.started_heists),
       note: `${formatNum(heistStats.pending_heists)} pending`,
     },
     {
       label: "Submitted results",
-      value: loading ? "..." : formatNum(activityStats.submitted_results),
+      value: loading ? <Skeleton /> : formatNum(activityStats.submitted_results),
       note: `${formatNum(activityStats.total_submissions)} submissions`,
     },
     {
       label: "Total user coins",
-      value: loading ? "..." : `${formatNum(userStats.total_cop_points)} CP`,
+      value: loading ? <Skeleton /> : `${formatNum(userStats.total_cop_points)} CP`,
       note: `${formatNum(userStats.excluded_user_coin_balance)} CP excluded`,
     },
     {
       label: "Affiliate rewards",
-      value: loading ? "..." : `${formatNum(rewardStats.affiliate_rewards_awarded)} CP`,
+      value: loading ? <Skeleton /> : `${formatNum(rewardStats.affiliate_rewards_awarded)} CP`,
       note: `${formatNum(activityStats.completed_affiliate_tasks)} completed tasks`,
     },
   ];
@@ -221,10 +222,9 @@ export default function AdminDashboard() {
         <section className={styles.hero}>
           <div className={styles.heroCopy}>
             <p className={styles.kicker}>Admin Dashboard</p>
-            <h1>{loading ? "Loading control room..." : `Welcome, ${adminName(admin)}`}</h1>
+            <h1>{loading ? <Skeleton /> : `Welcome, ${adminName(admin)}`}</h1>
             <p>
-              Monitor CopUpCoin balances, live heists, affiliate rewards, and user risk from a
-              cleaner command workspace.
+              Track CopUpCoin balances, live heists, affiliate rewards and account activity.
             </p>
 
             <div className={styles.heroActions}>
@@ -329,7 +329,7 @@ export default function AdminDashboard() {
 
             <div className={styles.rows}>
               {loading ? (
-                <div className={styles.emptyState}>Loading heists...</div>
+                <SkeletonRows label="Loading heists" />
               ) : recentHeists.length ? (
                 recentHeists.slice(0, 6).map((heist) => (
                   <button
@@ -365,7 +365,7 @@ export default function AdminDashboard() {
 
             <div className={styles.rows}>
               {loading ? (
-                <div className={styles.emptyState}>Loading users...</div>
+                <SkeletonRows label="Loading users" avatar />
               ) : recentUsers.length ? (
                 recentUsers.slice(0, 6).map((user) => (
                   <button

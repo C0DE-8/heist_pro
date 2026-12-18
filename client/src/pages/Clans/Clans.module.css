@@ -1,16 +1,13 @@
 .page {
   min-height: 100vh;
-  color: #ffffff;
-  background:
-    radial-gradient(circle at 18% 10%, rgba(57, 217, 138, 0.16), transparent 28%),
-    radial-gradient(circle at 86% 18%, rgba(59, 130, 246, 0.12), transparent 30%),
-    linear-gradient(180deg, #07090d 0%, #0d1117 45%, #11161f 100%);
+  color: var(--color-text-primary);
+  background: var(--brand-page);
   display: flex;
   flex-direction: column;
 }
 
 .main {
-  width: min(1180px, calc(100% - 28px));
+  width: min(var(--brand-width), calc(100% - 28px));
   margin: 0 auto;
   padding: 112px 0 42px;
   display: grid;
@@ -26,15 +23,9 @@
 .error,
 .notice,
 .skeletonCard {
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.105), rgba(255, 255, 255, 0.04)),
-    rgba(22, 25, 34, 0.72);
-  box-shadow:
-    0 18px 44px rgba(0, 0, 0, 0.32),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--color-border);
+  background: var(--color-background-surface);
+  box-shadow: var(--brand-shadow);
 }
 
 .top {
@@ -48,9 +39,9 @@
 
 .eyebrow {
   margin: 0 0 8px;
-  color: #baffc7;
+  color: var(--color-accent);
   font-size: 0.74rem;
-  font-weight: 950;
+  font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -68,7 +59,7 @@
 .desc,
 .empty,
 .quest p {
-  color: rgba(255, 255, 255, 0.66);
+  color: var(--color-text-secondary);
   line-height: 1.55;
 }
 
@@ -82,7 +73,7 @@
 .dangerBtn,
 .ghostBtn,
 .iconBtn {
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid var(--color-border);
   border-radius: 999px;
   min-height: 42px;
   padding: 0 14px;
@@ -91,30 +82,31 @@
   justify-content: center;
   gap: 8px;
   font: inherit;
-  font-weight: 900;
+  font-weight: 800;
   cursor: pointer;
-  color: #ffffff;
+  color: var(--color-text-primary);
 }
 
 .primaryBtn {
-  background: linear-gradient(135deg, #1a8f5c, #0f766e);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
   border-color: rgba(186, 255, 199, 0.28);
 }
 
 .secondaryBtn {
-  background: rgba(186, 255, 199, 0.12);
-  color: #d8ffe1;
+  background: var(--color-accent-muted);
+  color: var(--color-accent);
 }
 
 .dangerBtn {
   background: rgba(239, 68, 68, 0.13);
-  color: #fecaca;
+  color: var(--color-text-error);
   border-color: rgba(248, 113, 113, 0.25);
 }
 
 .ghostBtn,
 .iconBtn {
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--color-background-muted);
 }
 
 .iconBtn {
@@ -139,7 +131,7 @@
 
 .panel,
 .detailPanel {
-  border-radius: 24px;
+  border-radius: var(--brand-radius);
   padding: 18px;
 }
 
@@ -156,11 +148,11 @@
 .table select {
   width: 100%;
   min-height: 42px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid var(--color-border);
   border-radius: 14px;
   padding: 0 12px;
-  color: #ffffff;
-  background: rgba(255, 255, 255, 0.08);
+  color: var(--color-text-primary);
+  background: var(--color-background-muted);
   font: inherit;
 }
 
@@ -187,7 +179,7 @@
 }
 
 .card {
-  border-radius: 26px;
+  border-radius: var(--brand-radius);
   overflow: hidden;
 }
 
@@ -198,7 +190,7 @@
   padding: 14px;
   text-align: left;
   cursor: pointer;
-  color: #ffffff;
+  color: var(--color-text-primary);
 }
 
 .banner {
@@ -229,10 +221,10 @@
   background:
     linear-gradient(135deg, rgba(186, 255, 199, 0.18), rgba(59, 130, 246, 0.14)),
     #111827;
-  color: #ffffff;
+  color: var(--color-text-primary);
   display: grid;
   place-items: center;
-  font-weight: 950;
+  font-weight: 800;
   overflow: hidden;
   box-shadow: 0 14px 30px rgba(0, 0, 0, 0.25);
 }
@@ -262,11 +254,11 @@
 
 .chip {
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.08);
-  color: rgba(255, 255, 255, 0.78);
+  background: var(--color-background-muted);
+  color: var(--color-text-secondary);
   padding: 7px 10px;
   font-size: 0.76rem;
-  font-weight: 900;
+  font-weight: 800;
 }
 
 .form {
@@ -278,9 +270,9 @@
 .imagePicker {
   display: grid;
   gap: 7px;
-  color: rgba(255, 255, 255, 0.76);
+  color: var(--color-text-secondary);
   font-size: 0.84rem;
-  font-weight: 900;
+  font-weight: 800;
 }
 
 .imagePicker {
@@ -315,10 +307,10 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: rgba(186, 255, 199, 0.1);
-  color: #d8ffe1;
+  background: var(--color-accent-muted);
+  color: var(--color-accent);
   font-size: 0.76rem;
-  font-weight: 950;
+  font-weight: 800;
   white-space: nowrap;
 }
 
@@ -334,7 +326,7 @@
   width: 100%;
   height: 160px;
   aspect-ratio: 1 / 1;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid var(--color-border);
   border-radius: 20px;
   display: grid;
   place-items: center;
@@ -356,7 +348,7 @@
 }
 
 .previewBox strong {
-  color: rgba(255, 255, 255, 0.58);
+  color: var(--color-text-secondary);
 }
 
 .imagePicker small {
@@ -392,7 +384,7 @@
 
 .table th,
 .table td {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid var(--color-border);
   padding: 10px 8px;
   text-align: left;
   vertical-align: middle;
@@ -401,7 +393,7 @@
 .table th {
   font-size: 0.74rem;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.5);
+  color: var(--color-text-secondary);
 }
 
 .stack {
@@ -422,15 +414,15 @@
 .error {
   border-radius: 18px;
   padding: 14px;
-  font-weight: 850;
+  font-weight: 800;
 }
 
 .notice {
-  color: #d8ffe1;
+  color: var(--color-accent);
 }
 
 .error {
-  color: #fecaca;
+  color: var(--color-text-error);
   border-color: rgba(248, 113, 113, 0.22);
 }
 
@@ -444,7 +436,7 @@
 .skeletonCard {
   position: relative;
   min-height: 228px;
-  border-radius: 26px;
+  border-radius: var(--brand-radius);
   overflow: hidden;
   padding: 14px;
   display: grid;
@@ -508,7 +500,7 @@
 
 @media (max-width: 860px) {
   .main {
-    width: min(100% - 24px, 1180px);
+    width: min(100% - 24px, var(--brand-width));
     padding-top: 96px;
   }
 

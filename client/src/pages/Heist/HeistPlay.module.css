@@ -1,12 +1,12 @@
 .page {
-  --game-bg-1: #0b1021;
-  --game-bg-2: #151b37;
-  --game-line: rgba(255, 255, 255, 0.08);
-  --game-text: #eef2ff;
-  --game-muted: #aab3d9;
-  --game-good: #61f6b5;
-  --game-bad: #ff7a91;
-  --game-gold: #ffd667;
+  --game-bg-1: var(--color-background-body);
+  --game-bg-2: var(--color-background-surface);
+  --game-line: var(--color-border);
+  --game-text: var(--color-text-primary);
+  --game-muted: var(--color-text-secondary);
+  --game-good: var(--color-accent);
+  --game-bad: var(--color-text-error);
+  --game-gold: var(--color-text-warning);
   --game-cyan: #76e7ff;
   --game-shadow: 0 18px 42px rgba(0, 0, 0, 0.34);
   --game-radius: 24px;
@@ -15,11 +15,7 @@
   --enemy-x: 78%;
   min-height: 100vh;
   color: var(--game-text);
-  background:
-    radial-gradient(circle at top, #233067 0%, rgba(35, 48, 103, 0) 34%),
-    radial-gradient(circle at 18% 18%, rgba(100, 74, 201, 0.24) 0%, rgba(100, 74, 201, 0) 24%),
-    radial-gradient(circle at 82% 10%, rgba(76, 195, 255, 0.14) 0%, rgba(76, 195, 255, 0) 20%),
-    linear-gradient(180deg, var(--game-bg-2), var(--game-bg-1));
+  background: var(--brand-page);
 }
 
 .main {
@@ -751,7 +747,7 @@
 .errorBox {
   border-color: rgba(255, 84, 84, 0.18);
   padding: 18px;
-  color: #ffb8b8;
+  color: var(--color-text-error);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -760,7 +756,8 @@
 
 .errorBox button {
   border: none;
-  background: #ff6b6b;
+  background: var(--color-error);
+  color: var(--color-on-error);
   color: #ffffff;
   padding: 10px 14px;
   border-radius: 12px;
@@ -963,4 +960,16 @@
   .enemyFighter {
     animation: none;
   }
+}
+
+.playPlaceholder {
+  aspect-ratio: .67;
+  border: 1px solid var(--color-border);
+  border-radius: var(--brand-radius);
+  background: var(--color-background-surface);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
 }

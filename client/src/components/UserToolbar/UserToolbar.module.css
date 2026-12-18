@@ -10,20 +10,14 @@
 .soundBtn {
   width: 40px;
   height: 40px;
-  border: 1px solid rgba(255, 255, 255, 0.13);
+  border: 1px solid var(--color-border);
   border-radius: 16px;
   display: grid;
   place-items: center;
-  color: #dfffe5;
+  color: var(--color-accent);
   cursor: pointer;
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.045)),
-    rgba(23, 25, 31, 0.68);
-  box-shadow:
-    0 12px 28px rgba(0, 0, 0, 0.18),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: var(--color-background-surface);
+  box-shadow: var(--brand-shadow);
   transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
 }
 
@@ -33,7 +27,7 @@
 }
 
 .soundBtnOn {
-  color: #ffffff;
+  color: var(--color-text-primary);
   border-color: rgba(186, 255, 199, 0.34);
   background:
     linear-gradient(180deg, rgba(186, 255, 199, 0.18), rgba(88, 126, 74, 0.24)),
@@ -45,25 +39,17 @@
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.13);
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.045)),
-    rgba(23, 25, 31, 0.68);
-  color: #fff;
+  border: 1px solid var(--color-border);
+  background: var(--color-background-surface);
+  color: var(--color-text-primary);
   border-radius: 18px;
   padding: 6px 10px;
   transition: all 0.2s ease;
-  box-shadow:
-    0 12px 28px rgba(0, 0, 0, 0.18),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  box-shadow: var(--brand-shadow);
 }
 
 .trigger:hover {
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.06)),
-    rgba(26, 29, 34, 0.76);
+  background: var(--color-background-surface);
 }
 
 .avatar {
@@ -75,9 +61,9 @@
   border-radius: 999px;
   display: grid;
   place-items: center;
-  background: rgba(186, 255, 199, 0.12);
+  background: var(--color-accent-muted);
   border: 1px solid rgba(186, 255, 199, 0.32);
-  color: #baffc7;
+  color: var(--color-accent);
   overflow: hidden;
 }
 
@@ -110,7 +96,7 @@
   justify-content: center;
   gap: 6px;
   font-size: 12px;
-  font-weight: 900;
+  font-weight: 800;
   padding: 6px 10px;
   border-radius: 999px;
   min-width: 58px;
@@ -119,15 +105,15 @@
 }
 
 .coinBadge {
-  background: rgba(186, 255, 199, 0.11);
+  background: var(--color-accent-muted);
   border: 1px solid rgba(186, 255, 199, 0.24);
-  color: #dfffe5;
+  color: var(--color-accent);
 }
 
 .taskBadge {
-  background: rgba(255, 255, 255, 0.075);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  color: #baffc7;
+  background: var(--color-background-muted);
+  border: 1px solid var(--color-border);
+  color: var(--color-accent);
 }
 
 .coinBadge:hover,
@@ -162,15 +148,9 @@
   width: min(360px, 92vw);
   height: 100vh;
   height: 100dvh;
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.105), rgba(255, 255, 255, 0.045)),
-    rgba(12, 15, 21, 0.88);
-  border-left: 1px solid rgba(255, 255, 255, 0.12);
-  backdrop-filter: blur(22px);
-  -webkit-backdrop-filter: blur(22px);
-  box-shadow:
-    -24px 0 56px rgba(0, 0, 0, 0.34),
-    inset 1px 0 0 rgba(255, 255, 255, 0.06);
+  background: var(--color-background-surface);
+  border-left: 1px solid var(--color-border);
+  box-shadow: var(--brand-shadow);
   transform: translateX(110%);
   transition: transform 0.25s ease;
   z-index: 1000;
@@ -191,19 +171,19 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid var(--color-border);
 }
 
 .drawerTitle {
-  font-weight: 900;
+  font-weight: 800;
   font-size: 18px;
-  color: #eef6ee;
+  color: var(--color-text-primary);
 }
 
 .iconBtn {
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  background: rgba(255, 255, 255, 0.08);
-  color: #fff;
+  border: 1px solid var(--color-border);
+  background: var(--color-background-muted);
+  color: var(--color-text-primary);
   border-radius: 50%;
   width: 36px;
   height: 36px;
@@ -221,8 +201,8 @@
   align-items: center;
   gap: 12px;
   border-radius: 20px;
-  background: rgba(255, 255, 255, 0.07);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: var(--color-background-muted);
+  border: 1px solid var(--color-border);
 }
 
 .profileAvatar {
@@ -231,9 +211,9 @@
   border-radius: 999px;
   display: grid;
   place-items: center;
-  background: rgba(186, 255, 199, 0.12);
+  background: var(--color-accent-muted);
   border: 1px solid rgba(186, 255, 199, 0.28);
-  color: #baffc7;
+  color: var(--color-accent);
   overflow: hidden;
 }
 
@@ -252,21 +232,21 @@
 }
 
 .profileName {
-  font-weight: 900;
+  font-weight: 800;
   font-size: 14px;
 }
 
 .profileLink {
   background: none;
   border: none;
-  color: rgba(255, 255, 255, 0.65);
+  color: var(--color-text-secondary);
   font-weight: 800;
   cursor: pointer;
   padding: 0;
 }
 
 .profileLink:hover {
-  color: #baffc7;
+  color: var(--color-accent);
 }
 
 /* Items */
@@ -281,7 +261,7 @@
   width: 100%;
   border: 1px solid transparent;
   background: transparent;
-  color: #fff;
+  color: var(--color-text-primary);
   display: flex;
   align-items: center;
   gap: 12px;
@@ -292,8 +272,8 @@
 }
 
 .item:hover {
-  background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(255, 255, 255, 0.1);
+  background: var(--color-background-muted);
+  border-color: var(--color-border);
 }
 
 .item:disabled {
@@ -308,7 +288,7 @@
 
 .alertHint {
   margin: -2px 12px 6px;
-  color: rgba(255, 255, 255, 0.64);
+  color: var(--color-text-secondary);
   font-size: 12px;
   line-height: 1.35;
 }
@@ -329,7 +309,7 @@
   background:
     linear-gradient(180deg, transparent 0%, rgba(12, 15, 21, 0.78) 24%),
     rgba(12, 15, 21, 0.72);
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 1px solid var(--color-border);
 }
 
 .logoutBtn {
@@ -338,8 +318,8 @@
   border: 1px solid rgba(248, 113, 113, 0.28);
   border-radius: 18px;
   padding: 0 14px;
-  font-weight: 900;
-  color: #fecaca;
+  font-weight: 800;
+  color: var(--color-text-error);
   background:
     linear-gradient(180deg, rgba(248, 113, 113, 0.16), rgba(127, 29, 29, 0.18)),
     rgba(255, 255, 255, 0.04);
@@ -356,7 +336,7 @@
 
 .logoutBtn:hover {
   border-color: rgba(248, 113, 113, 0.42);
-  color: #ffffff;
+  color: var(--color-text-primary);
   background:
     linear-gradient(180deg, rgba(248, 113, 113, 0.22), rgba(127, 29, 29, 0.24)),
     rgba(255, 255, 255, 0.06);

@@ -1,3 +1,4 @@
+import { Skeleton, SkeletonTable } from "../../../components/ui/Skeleton";
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import {
   FaBalanceScale,
@@ -200,22 +201,22 @@ export default function AdminAnalytics() {
           <div className={styles.statBox}>
             <FaCoins />
             <span>Total user coins</span>
-            <strong>{formatCoins(coinSummary.total_user_coin_balance)}</strong>
+            <strong>{loading ? <Skeleton width="2em" /> : formatCoins(coinSummary.total_user_coin_balance)}</strong>
           </div>
           <div className={styles.statBox}>
             <FaUsers />
             <span>Filtered user coins</span>
-            <strong>{formatCoins(coinSummary.filtered_user_coin_balance)}</strong>
+            <strong>{loading ? <Skeleton width="2em" /> : formatCoins(coinSummary.filtered_user_coin_balance)}</strong>
           </div>
           <div className={styles.statBox}>
             <FaWallet />
             <span>Platform heist balance</span>
-            <strong>{formatSignedCoins(platform.estimated_platform_coin_balance)}</strong>
+            <strong>{loading ? <Skeleton width="2em" /> : formatSignedCoins(platform.estimated_platform_coin_balance)}</strong>
           </div>
           <div className={styles.statBox}>
             <FaBalanceScale />
             <span>Overall balance</span>
-            <strong>{formatSignedCoins(platform.overall_system_balance)}</strong>
+            <strong>{loading ? <Skeleton width="2em" /> : formatSignedCoins(platform.overall_system_balance)}</strong>
           </div>
         </section>
 
@@ -264,9 +265,7 @@ export default function AdminAnalytics() {
                 </thead>
                 <tbody>
                   {loading ? (
-                    <tr>
-                      <td colSpan="4">Loading users...</td>
-                    </tr>
+                    <SkeletonTable columns={4} />
                   ) : filteredUsers.length ? (
                     filteredUsers.map((user) => {
                       const included = !excludedUserIds.includes(Number(user.id));
@@ -512,9 +511,7 @@ export default function AdminAnalytics() {
               </thead>
               <tbody>
                 {loading ? (
-                  <tr>
-                    <td colSpan="8">Loading heists...</td>
-                  </tr>
+                  <SkeletonTable columns={8} />
                 ) : heists.length ? (
                   heists.map((heist) => (
                     <tr key={heist.id}>

@@ -1,9 +1,9 @@
 .card {
   min-height: 118px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--color-border);
   border-radius: 18px;
   padding: 12px;
-  background: rgba(255, 255, 255, 0.065);
+  background: var(--color-background-muted);
   display: grid;
   grid-template-columns: 68px 1fr;
   align-items: center;
@@ -28,7 +28,7 @@
   border-radius: 16px;
   object-fit: contain;
   background: rgba(0, 0, 0, 0.16);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--color-border);
 }
 
 .body {
@@ -45,19 +45,19 @@
 }
 
 .titleRow strong {
-  color: #ffffff;
+  color: var(--color-text-primary);
   font-size: 15px;
   line-height: 1.18;
 }
 
 .titleRow span {
-  color: #d9f99d;
+  color: var(--color-accent);
   display: inline-flex;
 }
 
 .body small,
 .body em {
-  color: rgba(255, 255, 255, 0.64);
+  color: var(--color-text-secondary);
   font-size: 12px;
   font-style: normal;
 }

@@ -1,11 +1,10 @@
 // src/pages/Trade/Trade.jsx
 import React, { useCallback, useEffect, useMemo, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion as Motion } from "framer-motion";
 import styles from "./Trade.module.css";
 import Header from "../../components/Header/Header";
 import Footer from "../../components/Footer/Footer";
 import LoginRequiredModal from "../../components/LoginRequiredModal/LoginRequiredModal";
-import SkeletonGrid from "../../components/SkeletonGrid/SkeletonGrid";
 import { getUserProfile } from "../../lib/users";
 import {
   getTradePinStatus,
@@ -62,6 +61,74 @@ const tabPanelVariants = {
   center: { opacity: 1, x: 0 },
   exit: (direction) => ({ opacity: 0, x: direction > 0 ? -22 : 22 }),
 };
+
+function TradeSendSkeleton() {
+  return (
+    <Motion.div className={styles.gridTwo} role="status" aria-label="Loading Send trade view" initial={{ opacity: 0.6 }} animate={{ opacity: 1 }} transition={{ duration: 0.2 }}>
+      <section className={`${styles.card} ${styles.skeletonPanel}`} aria-hidden="true">
+        <div className={styles.cardHeader}>
+          <span className={`${styles.skeletonShape} ${styles.skeletonTitle}`} />
+          <span className={`${styles.skeletonShape} ${styles.skeletonSubtitle}`} />
+        </div>
+        <div className={styles.skeletonFields}>
+          {Array.from({ length: 4 }, (_, index) => (
+            <div className={styles.skeletonField} key={index}>
+              <span className={`${styles.skeletonShape} ${styles.skeletonLabel}`} />
+              <span className={`${styles.skeletonShape} ${styles.skeletonInput}`} />
+            </div>
+          ))}
+          <div className={styles.skeletonActions}>
+            <span className={`${styles.skeletonShape} ${styles.skeletonButton}`} />
+            <span className={`${styles.skeletonShape} ${styles.skeletonButtonShort}`} />
+          </div>
+          <span className={`${styles.skeletonShape} ${styles.skeletonNote}`} />
+        </div>
+      </section>
+
+      <section className={`${styles.sideCard} ${styles.skeletonPanel}`} aria-hidden="true">
+        <span className={`${styles.skeletonShape} ${styles.skeletonTitle}`} />
+        <span className={`${styles.skeletonShape} ${styles.skeletonSubtitle}`} />
+        <div className={styles.skeletonFields}>
+          {[0, 1].map((index) => (
+            <div className={styles.skeletonField} key={index}>
+              <span className={`${styles.skeletonShape} ${styles.skeletonLabel}`} />
+              <span className={`${styles.skeletonShape} ${styles.skeletonInput}`} />
+            </div>
+          ))}
+          <span className={`${styles.skeletonShape} ${styles.skeletonButton}`} />
+          <span className={`${styles.skeletonShape} ${styles.skeletonTitle}`} />
+          {[0, 1, 2].map((index) => (
+            <span className={`${styles.skeletonShape} ${styles.skeletonSafetyLine}`} key={index} />
+          ))}
+          <span className={`${styles.skeletonShape} ${styles.skeletonNote}`} />
+        </div>
+      </section>
+    </Motion.div>
+  );
+}
+
+function TradeHistorySkeleton() {
+  return (
+    <Motion.div className={`${styles.card} ${styles.skeletonHistory}`} role="status" aria-label="Loading transaction history" initial={{ opacity: 0.6 }} animate={{ opacity: 1 }} transition={{ duration: 0.2 }}>
+      <div className={styles.cardHeader} aria-hidden="true">
+        <span className={`${styles.skeletonShape} ${styles.skeletonTitle}`} />
+        <span className={`${styles.skeletonShape} ${styles.skeletonSubtitle}`} />
+      </div>
+      <div className={styles.skeletonTransactions} aria-hidden="true">
+        {Array.from({ length: 5 }, (_, index) => (
+          <div className={styles.skeletonTransaction} key={index}>
+            <span className={`${styles.skeletonShape} ${styles.skeletonTransactionIcon}`} />
+            <span className={styles.skeletonTransactionCopy}>
+              <span className={styles.skeletonShape} />
+              <span className={styles.skeletonShape} />
+            </span>
+            <span className={`${styles.skeletonShape} ${styles.skeletonTransactionBadge}`} />
+          </div>
+        ))}
+      </div>
+    </Motion.div>
+  );
+}
 
 export default function Trade() {
   const isProd =
@@ -417,7 +484,7 @@ export default function Trade() {
 
             {/* tabs */}
             <div className={styles.tabs} role="tablist" aria-label="Trade views">
-              <motion.span className={styles.tabIndicator} animate={{ left: tab === "send" ? 5 : "calc(50% + 1.5px)" }} transition={{ type: "spring", stiffness: 420, damping: 34 }} aria-hidden="true" />
+              <Motion.span className={styles.tabIndicator} animate={{ left: tab === "send" ? 5 : "calc(50% + 1.5px)" }} transition={{ type: "spring", stiffness: 420, damping: 34 }} aria-hidden="true" />
               <button
                 type="button"
                 className={tab === "send" ? styles.tabActive : styles.tab}
@@ -425,7 +492,7 @@ export default function Trade() {
                 aria-selected={tab === "send"}
                 onClick={() => changeTab("send")}
               >
-                <motion.span animate={{ rotate: tab === "send" ? 0 : -12, scale: tab === "send" ? 1 : 0.94 }} transition={{ type: "spring", stiffness: 420, damping: 24 }}><FiSend style={{ marginRight: 8 }} /></motion.span> Send
+                <Motion.span animate={{ rotate: tab === "send" ? 0 : -12, scale: tab === "send" ? 1 : 0.94 }} transition={{ type: "spring", stiffness: 420, damping: 24 }}><FiSend style={{ marginRight: 8 }} /></Motion.span> Send
               </button>
               <button
                 type="button"
@@ -434,7 +501,7 @@ export default function Trade() {
                 aria-selected={tab === "history"}
                 onClick={() => changeTab("history")}
               >
-                <motion.span animate={{ rotate: tab === "history" ? 0 : 12, scale: tab === "history" ? 1 : 0.94 }} transition={{ type: "spring", stiffness: 420, damping: 24 }}><FiClock style={{ marginRight: 8 }} /></motion.span> History
+                <Motion.span animate={{ rotate: tab === "history" ? 0 : 12, scale: tab === "history" ? 1 : 0.94 }} transition={{ type: "spring", stiffness: 420, damping: 24 }}><FiClock style={{ marginRight: 8 }} /></Motion.span> History
               </button>
             </div>
           </div>
@@ -463,10 +530,10 @@ export default function Trade() {
               </div>
             </div>
           ) : loading ? (
-            <SkeletonGrid count={6} />
+            <TradeSendSkeleton />
           ) : (
             <AnimatePresence initial={false} mode="sync" custom={tabDirection}>
-              <motion.div
+              <Motion.div
                 key={tab}
                 custom={tabDirection}
                 variants={tabPanelVariants}
@@ -643,7 +710,7 @@ export default function Trade() {
               {txError ? (
                 <div className={styles.alertErr}>{txError}</div>
               ) : txLoading ? (
-                <SkeletonGrid count={6} />
+                <TradeHistorySkeleton />
               ) : transactions.length === 0 ? (
                 <div className={styles.emptyMini}>No transactions yet.</div>
               ) : (
@@ -681,7 +748,7 @@ export default function Trade() {
               )}
             </div>
           )}
-              </motion.div>
+              </Motion.div>
             </AnimatePresence>
           )}
         </div>

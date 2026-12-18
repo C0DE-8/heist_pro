@@ -1,3 +1,4 @@
+import { Skeleton } from "../ui/Skeleton";
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
@@ -211,7 +212,7 @@ export default function AffiliateToolbar() {
           </div>
 
           <div className={styles.profileText}>
-            <div className={styles.profileName}>{loading ? "Loading..." : displayName}</div>
+            <div className={styles.profileName}>{loading ? <Skeleton /> : displayName}</div>
             <button className={styles.profileLink} onClick={() => go("/profile")}>
               View profile
             </button>

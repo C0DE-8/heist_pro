@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion as Motion } from "framer-motion";
 import { Contrast, Moon } from "lucide-react";
 import styles from "./ThemeToggle.module.css";
 
@@ -51,7 +51,7 @@ export default function ThemeToggle() {
       title={`Switch to ${isContrast ? "standard" : "high contrast"} theme`}
     >
       <AnimatePresence mode="wait" initial={false}>
-        <motion.span
+        <Motion.span
           key={theme}
           initial={{ opacity: 0, rotate: -35, scale: 0.75 }}
           animate={{ opacity: 1, rotate: 0, scale: 1 }}
@@ -60,7 +60,7 @@ export default function ThemeToggle() {
           aria-hidden="true"
         >
           {isContrast ? <Contrast size={17} /> : <Moon size={17} />}
-        </motion.span>
+        </Motion.span>
       </AnimatePresence>
     </button>
   );

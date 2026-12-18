@@ -1,7 +1,9 @@
+import { Skeleton } from "../../components/ui/Skeleton";
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { RefreshCw } from "lucide-react";
 import Header from "../../components/Header/Header";
 import Footer from "../../components/Footer/Footer";
+import badgeStyles from "../../components/BadgeLevelCard/BadgeLevelCard.module.css";
 import BadgeLevelCard from "../../components/BadgeLevelCard/BadgeLevelCard";
 import LevelProgressBar from "../../components/LevelProgressBar/LevelProgressBar";
 import { getUserLevels } from "../../lib/levels";
@@ -51,7 +53,7 @@ export default function Levels() {
           <div>
             <p className={styles.kicker}>Levels</p>
             <h1>Badge ladder</h1>
-            <p>{loading ? "Loading levels..." : `${levels.length} levels across 8 badges`}</p>
+            <p>{loading ? <Skeleton /> : `${levels.length} levels across 8 badges`}</p>
           </div>
           <button type="button" className={styles.refreshBtn} onClick={loadLevels} disabled={loading}>
             <RefreshCw size={16} />
@@ -61,12 +63,28 @@ export default function Levels() {
         {error ? <div className={styles.errorBox}>{error}</div> : null}
 
         <LevelProgressBar
+          loading={loading}
           progress={progress}
           onLevels={() => window.location.assign("/levels")}
           onRewards={() => window.location.assign("/rewards")}
         />
 
         <div className={gridStyles.groups}>
+          {loading && !levels.length && (
+            <section className={styles.panel} role="status" aria-label="Loading levels">
+              <Skeleton width={140} height={24} />
+              <div className={gridStyles.grid}>
+                {[1, 2, 3, 4, 5].map(index => (
+                  <div className={badgeStyles.card} key={index}>
+                    <Skeleton width={68} height={68} />
+                    <div className={badgeStyles.body}>
+                      <Skeleton width="80%" /><Skeleton width="60%" height={12} /><Skeleton width="45%" height={12} />
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
           {Object.entries(groupedLevels).map(([badgeName, badgeLevels]) => (
             <section className={styles.panel} key={badgeName}>
               <div className={styles.panelHead}>

@@ -1,3 +1,4 @@
+import { Skeleton, SkeletonRows } from "../../components/ui/Skeleton";
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
@@ -203,7 +204,7 @@ export default function Profile() {
       content: (
         <div className={styles.rows}>
           {loading ? (
-            <div className={styles.emptyState}>Loading heists...</div>
+            <SkeletonRows label="Loading heists" />
           ) : recentHeists.length ? (
             recentHeists.map((heist) => (
               <button
@@ -236,7 +237,7 @@ export default function Profile() {
             content: (
               <div className={styles.rows}>
                 {loading ? (
-                  <div className={styles.emptyState}>Loading tasks...</div>
+                  <SkeletonRows label="Loading tasks" />
                 ) : affiliateProgress.length ? (
                   affiliateProgress.map((task) => {
                     const required = Number(task.required_joins || 0);
@@ -340,7 +341,7 @@ export default function Profile() {
       setCopied(label);
       toast.success(`${label} copied`);
       window.setTimeout(() => setCopied(""), 1400);
-    } catch (err) {
+    } catch {
       toast.error("Unable to copy");
     }
   };
@@ -452,7 +453,7 @@ export default function Profile() {
         <section className={styles.heroGrid}>
           <article className={styles.profileCard}>
             <div className={styles.avatarWrap}>
-              <div className={styles.avatar}>{loading ? "..." : initials}</div>
+              <div className={styles.avatar}>{loading ? <Skeleton /> : initials}</div>
               <span className={user?.is_verified ? styles.verified : styles.unverified}>
                 {user?.is_verified ? <FiCheckCircle /> : <FiShield />}
                 {user?.is_verified ? "Verified" : "Not verified"}
@@ -461,7 +462,7 @@ export default function Profile() {
 
             <div className={styles.profileMain}>
               <p className={styles.kicker}>Player Profile</p>
-              <h1>{loading ? "Loading..." : user?.full_name || user?.username || "Player"}</h1>
+              <h1>{loading ? <Skeleton /> : user?.full_name || user?.username || "Player"}</h1>
               <p>{user?.email || "Email not available"}</p>
             </div>
 
@@ -507,7 +508,6 @@ export default function Profile() {
               <form
                 className={`${styles.swapCard} ${styles.settingsCard}`}
                 data-active={activeSettingsSlide === 0 ? "true" : "false"}
-                style={{ "--offset": 0 - activeSettingsSlide, "--abs-offset": Math.abs(0 - activeSettingsSlide) }}
                 aria-hidden={activeSettingsSlide !== 0}
                 onSubmit={handleSubmit}
               >
@@ -561,7 +561,6 @@ export default function Profile() {
               <form
                 className={`${styles.swapCard} ${styles.settingsCard}`}
                 data-active={activeSettingsSlide === 1 ? "true" : "false"}
-                style={{ "--offset": 1 - activeSettingsSlide, "--abs-offset": Math.abs(1 - activeSettingsSlide) }}
                 aria-hidden={activeSettingsSlide !== 1}
                 onSubmit={handlePasswordSubmit}
               >
@@ -621,7 +620,6 @@ export default function Profile() {
               <article
                 className={`${styles.swapCard} ${styles.settingsCard}`}
                 data-active={activeSettingsSlide === 2 ? "true" : "false"}
-                style={{ "--offset": 2 - activeSettingsSlide, "--abs-offset": Math.abs(2 - activeSettingsSlide) }}
                 aria-hidden={activeSettingsSlide !== 2}
               >
                 <div className={styles.cardHead}>
@@ -668,6 +666,7 @@ export default function Profile() {
         </section>
 
         <LevelProgressBar
+          loading={loading}
           progress={profileData?.progress}
           onLevels={() => navigate("/levels")}
           onRewards={() => navigate("/rewards")}
@@ -677,29 +676,29 @@ export default function Profile() {
           <div className={styles.statCard}>
             <FiTarget />
             <span>Joined heists</span>
-            <strong>{formatNum(heistStats.joined_heists)}</strong>
+            <strong>{loading ? <Skeleton width="2em" /> : formatNum(heistStats.joined_heists)}</strong>
           </div>
           <div className={styles.statCard}>
             <FiCheckCircle />
             <span>Submitted</span>
-            <strong>{formatNum(heistStats.submitted_heists)}</strong>
+            <strong>{loading ? <Skeleton width="2em" /> : formatNum(heistStats.submitted_heists)}</strong>
           </div>
           <div className={styles.statCard}>
             <FiAward />
             <span>Won heists</span>
-            <strong>{formatNum(heistStats.won_heists)}</strong>
+            <strong>{loading ? <Skeleton width="2em" /> : formatNum(heistStats.won_heists)}</strong>
           </div>
           {isAffiliate ? (
             <div className={styles.statCard}>
               <FiUsers />
               <span>Referred joins</span>
-              <strong>{formatNum(affiliateStats.referred_joins)}</strong>
+              <strong>{loading ? <Skeleton width="2em" /> : formatNum(affiliateStats.referred_joins)}</strong>
             </div>
           ) : (
             <div className={styles.statCard}>
               <FiTarget />
               <span>Live heists</span>
-              <strong>{formatNum(heistStats.active_heists)}</strong>
+              <strong>{loading ? <Skeleton width="2em" /> : formatNum(heistStats.active_heists)}</strong>
             </div>
           )}
         </section>
@@ -741,7 +740,6 @@ export default function Profile() {
                   className={styles.swapCard}
                   key={slide.key}
                   data-active={isActive ? "true" : "false"}
-                  style={{ "--offset": offset, "--abs-offset": Math.abs(offset) }}
                   aria-hidden={!isActive}
                 >
                   <div className={styles.cardHead}>

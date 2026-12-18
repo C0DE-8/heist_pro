@@ -1,3 +1,5 @@
+import { Skeleton, SkeletonRows } from "../../../components/ui/Skeleton";
+import { useLocation } from "react-router-dom";
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import {
   FaCheck,
@@ -11,7 +13,7 @@ import {
 import AdminNavbar from "../../../components/admin/Navbar";
 import AdminPageHeader from "../../../components/admin/AdminPageHeader";
 import Modal from "../../../components/ui/Modal";
-import { ToastProvider, useToast } from "../../../components/ui/Toaster";
+import { useToast } from "../../../components/Toast/ToastContext";
 import {
   getAdminPayins,
   getAdminPayouts,
@@ -70,7 +72,13 @@ function statusClass(status) {
   return styles.pending;
 }
 
-function AdminTransactionsPage() {
+export default function AdminTransactions() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    const target = { "/admin/coins": "coin-rate", "/admin/payouts": "payouts" }[pathname];
+    if (target) document.getElementById(target)?.scrollIntoView({ block: "start" });
+  }, [pathname]);
+
   const toast = useToast();
   const [paymentForm, setPaymentForm] = useState(EMPTY_PAYMENT);
   const [rateForm, setRateForm] = useState(EMPTY_RATE);
@@ -291,12 +299,12 @@ function AdminTransactionsPage() {
           </div>
           <div className={styles.statCard}>
             <span>Pending pay-ins</span>
-            <strong>{loading ? "..." : formatNum(stats.pendingPayins)}</strong>
+            <strong>{loading ? <Skeleton /> : formatNum(stats.pendingPayins)}</strong>
             <small>{formatNum(stats.payinCoins)} CP approved in this view</small>
           </div>
           <div className={styles.statCard}>
             <span>Pending payouts</span>
-            <strong>{loading ? "..." : formatNum(stats.pendingPayouts)}</strong>
+            <strong>{loading ? <Skeleton /> : formatNum(stats.pendingPayouts)}</strong>
             <small>{formatNum(stats.payoutCoins)} CP paid in this view</small>
           </div>
         </section>
@@ -370,7 +378,7 @@ function AdminTransactionsPage() {
             </button>
           </form>
 
-          <form className={styles.panel} onSubmit={saveCoinRate}>
+          <form id="coin-rate" className={styles.panel} onSubmit={saveCoinRate}>
             <div className={styles.panelHead}>
               <div>
                 <p className={styles.kicker}>Coin Rate</p>
@@ -486,6 +494,7 @@ function AdminTransactionsPage() {
           </TransactionPanel>
 
           <TransactionPanel
+            id="payouts"
             title="Payout Requests"
             kicker="Outgoing"
             icon={<FaWallet />}
@@ -569,6 +578,7 @@ function AdminTransactionsPage() {
 }
 
 function TransactionPanel({
+  id,
   title,
   kicker,
   icon,
@@ -581,7 +591,7 @@ function TransactionPanel({
   const hasRows = React.Children.count(children) > 0;
 
   return (
-    <section className={styles.panel}>
+    <section id={id} className={styles.panel}>
       <div className={styles.panelHead}>
         <div>
           <p className={styles.kicker}>{kicker}</p>
@@ -604,7 +614,7 @@ function TransactionPanel({
       </div>
 
       <div className={styles.requestList}>
-        {loading ? <div className={styles.emptyState}>Loading requests...</div> : null}
+        {loading ? <SkeletonRows label="Loading requests" /> : null}
         {!loading && hasRows ? children : null}
         {!loading && !hasRows ? <div className={styles.emptyState}>{emptyText}</div> : null}
       </div>
@@ -641,13 +651,5 @@ function ReviewedNote({ item }) {
       {item.rejection_reason ? <strong>{item.rejection_reason}</strong> : null}
       {item.admin_note ? <em>{item.admin_note}</em> : null}
     </div>
-  );
-}
-
-export default function AdminTransactions() {
-  return (
-    <ToastProvider>
-      <AdminTransactionsPage />
-    </ToastProvider>
   );
 }

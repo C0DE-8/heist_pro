@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
+import { Snowflake } from "lucide-react";
 import {
   FiArrowRight,
   FiCheckCircle,
@@ -17,8 +18,6 @@ import Header from "../../components/Header/Header";
 import Footer from "../../components/Footer/Footer";
 import appApk from "../../assets/app/copupbid-2.0.apk";
 import copupGif from "../../assets/copup.gif";
-import flowerImg from "../../assets/flower.png";
-import flowerFlowingImg from "../../assets/flower-flowing.png";
 import styles from "./Landing.module.css";
 
 function useScrollReveal() {
@@ -58,8 +57,8 @@ const stats = [
 const steps = [
   {
     icon: <FiCreditCard />,
-    title: "Load up for September",
-    text: "Buy CopUpCoin from your account page and keep your balance ready for fresh heists and faster runs.",
+    title: "Load up for December",
+    text: "Buy CopUpCoin from your account page and keep your balance ready for winter heists and quick runs.",
   },
   {
     icon: <FiTarget />,
@@ -96,13 +95,14 @@ export default function Landing() {
             <span className={`${styles.shape} ${styles.shapeFour}`} />
             <span className={`${styles.shape} ${styles.shapeFive}`} />
             <span className={`${styles.shape} ${styles.shapeSix}`} />
-            <img src={flowerFlowingImg} alt="" className={styles.flowingFlower} />
-            <img src={flowerImg} alt="" className={styles.cornerFlower} />
+            {Array.from({ length: 14 }, (_, index) => (
+              <Snowflake key={index} className={styles.snowflake} />
+            ))}
           </div>
 
           <div className={styles.heroInner}>
             <div className={styles.heroCopy} data-reveal>
-              <p className={styles.kicker}>September Heist Drop</p>
+              <p className={styles.kicker}>December Heist Drop</p>
               <div className={styles.wordmark} aria-label="CopUpBid">
                 <span>CopUpB</span>
                 <span className={styles.wordmarkI}>
@@ -111,16 +111,16 @@ export default function Landing() {
                 </span>
                 <span>d</span>
               </div>
-              <h1>September Wins Start Here.</h1>
+              <h1>December Wins Start Here.</h1>
               <p>
-                This September, think fast, answer smart, and win CopUpCoin in bright True/False heists
-                where speed can still break the tightest race.
+                This December, think fast, answer smart, and chase CopUpCoin in festive True/False
+                heists where a quick mind can break the tightest race.
               </p>
 
-              <div className={styles.heroPills} aria-label="September campaign highlights">
-                <span>Fresh Month. Fresh Heists. Fresh Wins.</span>
+              <div className={styles.heroPills} aria-label="December campaign highlights">
+                <span>Frosty Heists. Fresh Wins.</span>
                 <span>Let The Fastest Mind Win.</span>
-                <span>September Rewards Are Waiting.</span>
+                <span>Make Your December Run Count.</span>
               </div>
 
               <div className={styles.heroActions}>
@@ -135,11 +135,10 @@ export default function Landing() {
             </div>
 
             <div className={styles.jokerPanel} data-reveal>
-              <img src={flowerImg} alt="" className={styles.panelFlower} />
               <div className={styles.marqueeLane} aria-hidden="true">
                 <span>TRUE</span>
                 <span>FALSE</span>
-                <span>SEPTEMBER DROP</span>
+                <span>DECEMBER DROP</span>
                 <span>HEIST</span>
                 <span>HEIST</span>
               </div>
@@ -150,7 +149,7 @@ export default function Landing() {
               >
                 <span>FAST</span>
                 <span>SMART</span>
-                <span>SEPTEMBER MODE</span>
+                <span>WINTER MODE</span>
                 <span>READY</span>
                 <span>WIN</span>
               </div>
@@ -161,8 +160,8 @@ export default function Landing() {
                 <div className={styles.jokerFace}>
                   <FiSmile />
                 </div>
-                <strong>September Mode</strong>
-                <p>September momentum starts here. Fresh energy, real leaderboard pressure.</p>
+                <strong>Winter Mode</strong>
+                <p>December momentum starts here. Crisp runs, festive energy, real leaderboard pressure.</p>
               </div>
 
               <div className={styles.floatingChips} aria-hidden="true">
@@ -191,7 +190,7 @@ export default function Landing() {
 
         <section className={styles.section}>
           <div className={styles.sectionHead} data-reveal>
-            <p className={styles.kicker}>September Momentum Starts Here</p>
+            <p className={styles.kicker}>December Momentum Starts Here</p>
             <h2>Move fast. Answer smart. Win CopUpCoin.</h2>
           </div>
 
@@ -251,11 +250,11 @@ export default function Landing() {
         <section className={styles.downloadSection} data-reveal>
           <div className={styles.downloadCard}>
             <div>
-              <p className={styles.kicker}>September Rewards Are Waiting</p>
+              <p className={styles.kicker}>December Runs Are Waiting</p>
               <h2>Download CopupBid for Android.</h2>
               <p>
                 Install the latest Android build and keep heists, CopUpCoin rewards, and wallet
-                actions within reach all month long.
+                actions within reach through the holiday season.
               </p>
 
               <div className={styles.downloadMeta}>
@@ -279,7 +278,7 @@ export default function Landing() {
 
         <section className={styles.cta} data-reveal>
           <div>
-            <p className={styles.kicker}>Your September Winning Streak Starts Now</p>
+            <p className={styles.kicker}>Your December Winning Streak Starts Now</p>
             <h2>Step into victory.</h2>
             <p>Create an account, fund your wallet, and start chasing the next CopUpCoin prize.</p>
           </div>

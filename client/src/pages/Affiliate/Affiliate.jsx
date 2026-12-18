@@ -1,3 +1,4 @@
+import { Skeleton, SkeletonRows } from "../../components/ui/Skeleton";
 import React, { useCallback, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
@@ -145,25 +146,25 @@ export default function Affiliate() {
           <div>
             <FiUsers />
             <span>Direct affiliates</span>
-            <strong>{loading ? "..." : formatNum(stats.direct_affiliates)}</strong>
+            <strong>{loading ? <Skeleton /> : formatNum(stats.direct_affiliates)}</strong>
           </div>
           <div>
             <FiTarget />
             <span>Network tickets</span>
-            <strong>{loading ? "..." : formatNum(stats.network_tickets)}</strong>
+            <strong>{loading ? <Skeleton /> : formatNum(stats.network_tickets)}</strong>
           </div>
           <div>
             <FiTrendingUp />
             <span>Ticket value</span>
-            <strong>{loading ? "..." : `${formatNum(stats.network_ticket_value)} CP`}</strong>
+            <strong>{loading ? <Skeleton /> : `${formatNum(stats.network_ticket_value)} CP`}</strong>
           </div>
           <div>
             <FiCheckCircle />
             <span>Estimated earning</span>
-            <strong>{loading ? "..." : `${formatNum(estimatedEarning)} CP`}</strong>
+            <strong>{loading ? <Skeleton /> : `${formatNum(estimatedEarning)} CP`}</strong>
             <small>
               {loading
-                ? "..."
+                ? <Skeleton />
                 : estimatedEarningValue !== null
                   ? formatMoney(estimatedEarningValue, rateCurrency)
                   : "Rate not set"}
@@ -184,7 +185,7 @@ export default function Affiliate() {
 
         <section className={styles.progressPanel}>
           {loading ? (
-            <div className={styles.emptyState}>Loading Tile performance...</div>
+            <SkeletonRows label="Loading Tile performance" />
           ) : tiles.length ? (
             <React.Fragment>
               {assignedTile ? (

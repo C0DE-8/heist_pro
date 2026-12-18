@@ -1,3 +1,4 @@
+import { Skeleton, SkeletonRows } from "../../../components/ui/Skeleton";
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import {
   FaBan,
@@ -211,22 +212,22 @@ export default function AdminUsers() {
           <div className={styles.statBox}>
             <FaUser />
             <span>Total users</span>
-            <strong>{pagination?.total ?? users.length}</strong>
+            <strong>{loading ? <Skeleton width="2em" /> : pagination?.total ?? users.length}</strong>
           </div>
           <div className={styles.statBox}>
             <FaUserShield />
             <span>Admins shown</span>
-            <strong>{totals.admins}</strong>
+            <strong>{loading ? <Skeleton width="2em" /> : totals.admins}</strong>
           </div>
           <div className={styles.statBox}>
             <FaCheckCircle />
             <span>Verified shown</span>
-            <strong>{totals.verified}</strong>
+            <strong>{loading ? <Skeleton width="2em" /> : totals.verified}</strong>
           </div>
           <div className={styles.statBox}>
             <FaWallet />
             <span>COP shown</span>
-            <strong>{totals.points.toLocaleString()}</strong>
+            <strong>{loading ? <Skeleton width="2em" /> : totals.points.toLocaleString()}</strong>
           </div>
         </section>
 
@@ -266,12 +267,12 @@ export default function AdminUsers() {
                 <p className={styles.kicker}>Directory</p>
                 <h2>All Users</h2>
               </div>
-              {loading ? <span className={styles.badge}>Loading</span> : <span className={styles.badge}>{users.length} shown</span>}
+              {loading ? <Skeleton /> : <span className={styles.badge}>{users.length} shown</span>}
             </div>
 
             <div className={styles.userList}>
               {loading ? (
-                <div className={styles.emptyState}>Loading users...</div>
+                <SkeletonRows label="Loading users" avatar />
               ) : users.length ? (
                 users.map((user) => (
                   <button
@@ -315,7 +316,7 @@ export default function AdminUsers() {
             {!selectedUser ? (
               <div className={styles.emptyState}>Open a user from the list to edit account details.</div>
             ) : detailLoading ? (
-              <div className={styles.emptyState}>Loading user details...</div>
+              <SkeletonRows label="Loading user details" />
             ) : (
               <>
                 <div className={styles.detailStats}>

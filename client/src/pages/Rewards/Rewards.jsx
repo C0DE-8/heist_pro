@@ -1,3 +1,4 @@
+import { Skeleton, SkeletonRows } from "../../components/ui/Skeleton";
 import React, { useCallback, useEffect, useState } from "react";
 import { Gift, RefreshCw, TicketCheck } from "lucide-react";
 import Header from "../../components/Header/Header";
@@ -95,6 +96,7 @@ export default function Rewards() {
         {error ? <div className={styles.errorBox}>{error}</div> : null}
 
         <LevelProgressBar
+          loading={loading}
           progress={progress}
           onLevels={() => window.location.assign("/levels")}
           onRewards={() => window.location.assign("/rewards")}
@@ -126,15 +128,15 @@ export default function Rewards() {
             <Gift size={18} />
             <div>
               <h2>Earned coupons</h2>
-              <p>{loading ? "Loading..." : `${rewards.length} rewards found`}</p>
+              <p>{loading ? <Skeleton /> : `${rewards.length} rewards found`}</p>
             </div>
           </div>
-          <LevelRewardList
+          {loading ? <SkeletonRows /> : <LevelRewardList
             rewards={rewards}
             busyId={busyId}
             onClaim={claimReward}
             onCopy={copyCode}
-          />
+          />}
         </section>
       </main>
       <Footer />

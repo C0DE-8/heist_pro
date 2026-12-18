@@ -1,3 +1,4 @@
+import { Skeleton, SkeletonRows } from "../../components/ui/Skeleton";
 import React, { useCallback, useEffect, useState } from "react";
 import { RefreshCw, ScrollText } from "lucide-react";
 import Header from "../../components/Header/Header";
@@ -36,7 +37,7 @@ export default function LevelActivity() {
           <div>
             <p className={styles.kicker}>XP Activity</p>
             <h1>Progress ledger</h1>
-            <p>{loading ? "Loading XP..." : "Daily login, heists, referrals, deposits, and withdrawals."}</p>
+            <p>{loading ? <Skeleton /> : "Daily login, heists, referrals, deposits, and withdrawals."}</p>
           </div>
           <button type="button" className={styles.refreshBtn} onClick={loadActivity} disabled={loading}>
             <RefreshCw size={16} />
@@ -46,6 +47,7 @@ export default function LevelActivity() {
         {error ? <div className={styles.errorBox}>{error}</div> : null}
 
         <LevelProgressBar
+          loading={loading}
           progress={progress}
           onLevels={() => window.location.assign("/levels")}
           onRewards={() => window.location.assign("/rewards")}
@@ -56,10 +58,10 @@ export default function LevelActivity() {
             <ScrollText size={18} />
             <div>
               <h2>Recent XP</h2>
-              <p>{loading ? "Loading..." : `${progress?.recent_events?.length || 0} latest events`}</p>
+              <p>{loading ? <Skeleton /> : `${progress?.recent_events?.length || 0} latest events`}</p>
             </div>
           </div>
-          <XpEventList events={progress?.recent_events || []} />
+          {loading ? <SkeletonRows /> : <XpEventList events={progress?.recent_events || []} />}
         </section>
       </main>
       <Footer />

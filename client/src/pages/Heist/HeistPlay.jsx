@@ -1,3 +1,4 @@
+import { Skeleton } from "../../components/ui/Skeleton";
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { FiArrowLeft } from "react-icons/fi";
@@ -597,7 +598,7 @@ export default function HeistPlay() {
   const canStartAttempt = hasJoined && questionPoolCount > 0;
   const shouldShowQuestion = Boolean(submissionId && !isComplete && !hasSubmittedAttempt && !error);
   const promptTitle = loading
-    ? "Loading..."
+    ? <Skeleton />
     : error
       ? "Heist unavailable"
       : shouldShowQuestion
@@ -1059,12 +1060,22 @@ export default function HeistPlay() {
                 {promptTitle}
               </h2>
               <p className={styles.promptCopy}>
-                {promptCopy}
+                {loading ? <Skeleton width="16em" /> : promptCopy}
               </p>
             </div>
           </div>
 
-          {!submissionId ? (
+          {loading ? (
+            <div className={`${styles.cardGrid} ${styles.twoCard}`} role="status" aria-label="Loading mission">
+              {[1, 2].map(i => (
+                <div className={styles.playPlaceholder} key={i}>
+                  <Skeleton round width="35%" height="24%" />
+                  <Skeleton width="70%" /><Skeleton width="90%" height={12} />
+                  <Skeleton width="55%" height={26} />
+                </div>
+              ))}
+            </div>
+          ) : !submissionId ? (
             <div className={`${styles.cardGrid} ${styles.twoCard}`}>
               {hasSubmittedAttempt ? (
                 <button

@@ -1,14 +1,14 @@
 // src/components/SkeletonGrid/SkeletonGrid.jsx
 import React from "react";
-import { motion } from "framer-motion";
+import { motion as Motion } from "framer-motion";
 import styles from "./SkeletonGrid.module.css";
 
 export default function SkeletonGrid({ count = 9 }) {
   const items = Array.from({ length: count });
   return (
-    <motion.section className={styles.grid} initial={{ opacity: 0.6 }} animate={{ opacity: 1 }} transition={{ duration: 0.22 }}>
+    <Motion.section className={styles.grid} initial={{ opacity: 0.6 }} animate={{ opacity: 1 }} transition={{ duration: 0.22 }}>
       {items.map((_, idx) => (
-        <motion.article key={idx} className={styles.card} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.2, delay: Math.min(idx * 0.025, 0.15) }}>
+        <Motion.article key={idx} className={styles.card} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.2, delay: Math.min(idx * 0.025, 0.15) }}>
           <div className={styles.top}>
             <div className={styles.shimmer} />
           </div>
@@ -25,8 +25,8 @@ export default function SkeletonGrid({ count = 9 }) {
               <div className={styles.btn} />
             </div>
           </div>
-        </motion.article>
+        </Motion.article>
       ))}
-    </motion.section>
+    </Motion.section>
   );
 }

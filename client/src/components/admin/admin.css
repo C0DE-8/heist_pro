@@ -1,0 +1,67 @@
+html[data-admin-theme] {
+  color-scheme: dark;
+  --admin-warning: var(--color-text-warning);
+  --admin-danger: var(--color-text-error);
+  --admin-tint: var(--color-accent-muted);
+  --admin-accent: var(--color-accent);
+  --admin-line: var(--color-border);
+  --admin-muted: var(--color-text-secondary);
+  --admin-text: var(--color-text-primary);
+  --admin-soft: var(--color-background-muted);
+  --admin-panel: var(--color-background-surface);
+  --admin-bg: var(--color-background-body);
+  --admin-shadow: 0 2px 5px #0002;
+  --admin-header-height: 0px;
+  --admin-rail: 218px;
+  scroll-padding-top: calc(var(--admin-header-height) + 12px);
+}
+
+html[data-admin-theme="light"] {
+  color-scheme: light;
+  --admin-shadow: 0 2px 5px #132f5108;
+}
+
+html[data-admin-theme] body {
+  background: var(--admin-bg);
+  color: var(--admin-text);
+  font-variant-numeric: tabular-nums;
+}
+
+html[data-admin-theme] main {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  padding-top: clamp(18px, 2vw, 32px);
+}
+
+html[data-admin-theme] main > * { min-width: 0; }
+html[data-admin-theme] :is(input, textarea, select) { max-width: 100%; min-width: 0; }
+html[data-admin-theme] option { background: var(--admin-panel); color: var(--admin-text); }
+html[data-admin-theme] ::placeholder { color: var(--admin-muted); opacity: 1; }
+html[data-admin-theme] :focus-visible { outline: 2px solid var(--admin-accent); outline-offset: 2px; }
+html[data-admin-theme] button:disabled { cursor: not-allowed; }
+html[data-admin-theme] main h1 { font-size: clamp(1.65rem, 2.5vw, 2.2rem); line-height: 1.14; letter-spacing: -.035em; }
+html[data-admin-theme] main h2 { font-size: 1.15rem; line-height: 1.25; letter-spacing: -.02em; }
+
+@media (width < 1280px) {
+  html[data-admin-theme] {
+    --admin-header-height: calc(62px + env(safe-area-inset-top, 0px));
+    --admin-rail: 0px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-admin-theme]::view-transition-old(root),
+  html[data-admin-theme]::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+
+  html[data-admin-theme]::view-transition-new(root) {
+    animation: reveal-admin-theme 420ms ease-out both;
+  }
+}
+
+@keyframes reveal-admin-theme {
+  from { clip-path: circle(0 at var(--theme-origin)); }
+  to { clip-path: circle(var(--theme-radius) at var(--theme-origin)); }
+}

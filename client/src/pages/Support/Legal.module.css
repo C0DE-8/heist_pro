@@ -1,11 +1,7 @@
 .page {
   min-height: 100vh;
-  color: #ffffff;
-  background:
-    radial-gradient(circle at 16% 10%, rgba(62, 224, 135, 0.16), transparent 28%),
-    radial-gradient(circle at 88% 12%, rgba(81, 148, 255, 0.14), transparent 30%),
-    radial-gradient(circle at 52% 88%, rgba(186, 255, 199, 0.08), transparent 32%),
-    linear-gradient(180deg, #07090d 0%, #0d1117 52%, #11161f 100%);
+  color: var(--color-text-primary);
+  background: var(--brand-page);
 }
 
 .main {
@@ -19,15 +15,9 @@
 .hero,
 .panel,
 .contactCard {
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.045)),
-    rgba(27, 29, 34, 0.7);
-  box-shadow:
-    0 18px 44px rgba(0, 0, 0, 0.28),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--color-border);
+  background: var(--color-background-surface);
+  box-shadow: var(--brand-shadow);
 }
 
 .hero {
@@ -37,9 +27,9 @@
 
 .kicker {
   margin: 0 0 8px;
-  color: #baffc7;
+  color: var(--color-accent);
   font-size: 12px;
-  font-weight: 950;
+  font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.08em;
 }
@@ -47,16 +37,16 @@
 .hero h1 {
   max-width: 12ch;
   margin: 0;
-  font-size: clamp(2.6rem, 6vw, 5rem);
+  font-size: var(--brand-heading);
   line-height: 0.94;
-  font-weight: 950;
+  font-weight: 800;
   letter-spacing: 0;
 }
 
 .hero p {
   max-width: 72ch;
   margin: 14px 0 0;
-  color: rgba(255, 255, 255, 0.68);
+  color: var(--color-text-secondary);
   line-height: 1.6;
 }
 
@@ -74,10 +64,10 @@
   padding: 0 12px;
   border-radius: 999px;
   border: 1px solid rgba(186, 255, 199, 0.22);
-  background: rgba(186, 255, 199, 0.09);
-  color: #dfffe5;
+  background: var(--color-accent-muted);
+  color: var(--color-accent);
   font-size: 12px;
-  font-weight: 900;
+  font-weight: 800;
 }
 
 .grid {
@@ -88,7 +78,7 @@
 
 .panel,
 .contactCard {
-  border-radius: 26px;
+  border-radius: var(--brand-radius);
   padding: 20px;
 }
 
@@ -102,7 +92,7 @@
 .panel p,
 .panel li,
 .contactCard p {
-  color: rgba(255, 255, 255, 0.66);
+  color: var(--color-text-secondary);
   line-height: 1.58;
 }
 
@@ -134,10 +124,10 @@
   min-height: 46px;
   padding: 0 16px;
   border-radius: 999px;
-  background: #ffffff;
-  color: #10131b;
+  background: var(--color-accent);
+  color: var(--color-on-accent);
   text-decoration: none;
-  font-weight: 950;
+  font-weight: 800;
   box-shadow: 0 14px 28px rgba(0, 0, 0, 0.24);
 }
 
@@ -156,7 +146,7 @@
   .hero,
   .panel,
   .contactCard {
-    border-radius: 24px;
+    border-radius: var(--brand-radius);
     padding: 16px;
   }
 

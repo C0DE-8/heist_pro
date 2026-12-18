@@ -5,9 +5,9 @@
 
 .row,
 .empty {
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--color-border);
   border-radius: 16px;
-  background: rgba(255, 255, 255, 0.065);
+  background: var(--color-background-muted);
 }
 
 .row {
@@ -25,7 +25,7 @@
   border-radius: 14px;
   display: grid;
   place-items: center;
-  color: #d9f99d;
+  color: var(--color-accent);
   background: rgba(217, 249, 157, 0.1);
 }
 
@@ -36,26 +36,26 @@
 }
 
 .row strong {
-  color: #ffffff;
+  color: var(--color-text-primary);
   font-size: 14px;
 }
 
 .row small {
-  color: rgba(255, 255, 255, 0.6);
+  color: var(--color-text-secondary);
   font-size: 12px;
 }
 
 .row em {
-  color: #d9f99d;
+  color: var(--color-accent);
   font-style: normal;
   font-size: 13px;
-  font-weight: 900;
+  font-weight: 800;
   white-space: nowrap;
 }
 
 .empty {
   padding: 18px;
-  color: rgba(255, 255, 255, 0.64);
+  color: var(--color-text-secondary);
   text-align: center;
   font-weight: 800;
 }

@@ -1,3 +1,4 @@
+import { Skeleton } from "../ui/Skeleton";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import styles from "./CategoryChips.module.css";
 import { FiChevronDown, FiSearch } from "react-icons/fi";
@@ -31,41 +32,6 @@ export default function CategoryChips({
 }) {
   const selectedId = toNumberOrNull(selectedCategoryId);
 
-  // ===== Chips mode (simple row) =====
-  if (mode !== "select") {
-    return (
-      <section className={styles.wrap}>
-        <div className={styles.chips}>
-          <button
-            type="button"
-            className={`${styles.chip} ${selectedId === null ? styles.active : ""}`}
-            onClick={() => onSelect?.(null)}
-          >
-            All
-          </button>
-
-          {(Array.isArray(categories) ? categories : []).map((c) => {
-            const cid = getCategoryId(c);
-            return (
-              <button
-                key={cid ?? c?.name ?? Math.random()}
-                type="button"
-                className={`${styles.chip} ${
-                  selectedId !== null && cid !== null && selectedId === cid
-                    ? styles.active
-                    : ""
-                }`}
-                onClick={() => onSelect?.(cid)}
-              >
-                {c?.name || "Category"}
-              </button>
-            );
-          })}
-        </div>
-      </section>
-    );
-  }
-
   // ===== Select dropdown mode =====
   const wrapRef = useRef(null);
   const [open, setOpen] = useState(false);
@@ -96,6 +62,41 @@ export default function CategoryChips({
     return () => document.removeEventListener("mousedown", onDoc);
   }, []);
 
+  // ===== Chips mode (simple row) =====
+  if (mode !== "select") {
+    return (
+      <section className={styles.wrap}>
+        <div className={styles.chips}>
+          <button
+            type="button"
+            className={`${styles.chip} ${selectedId === null ? styles.active : ""}`}
+            onClick={() => onSelect?.(null)}
+          >
+            All
+          </button>
+
+          {(Array.isArray(categories) ? categories : []).map((c, index) => {
+            const cid = getCategoryId(c);
+            return (
+              <button
+                key={cid ?? c?.name ?? index}
+                type="button"
+                className={`${styles.chip} ${
+                  selectedId !== null && cid !== null && selectedId === cid
+                    ? styles.active
+                    : ""
+                }`}
+                onClick={() => onSelect?.(cid)}
+              >
+                {c?.name || "Category"}
+              </button>
+            );
+          })}
+        </div>
+      </section>
+    );
+  }
+
   return (
     <div className={styles.wrap} ref={wrapRef}>
       {/* TOP ROW */}
@@ -115,7 +116,7 @@ export default function CategoryChips({
           <div className={styles.livePill} title={status}>
             <span className={styles.dot} />
             <span className={styles.liveText}>
-              {loading ? "Loading…" : "Live"}
+              {loading ? <Skeleton width="3em" /> : "Live"}
             </span>
           </div>
         </div>
@@ -149,14 +150,14 @@ export default function CategoryChips({
               All Categories
             </button>
 
-            {filtered.map((c) => {
+            {filtered.map((c, index) => {
               const cid = getCategoryId(c);
               const active =
                 selectedId !== null && cid !== null && selectedId === cid;
 
               return (
                 <button
-                  key={cid ?? c?.name ?? Math.random()}
+                  key={cid ?? c?.name ?? index}
                   type="button"
                   className={`${styles.option} ${
                     active ? styles.optionActive : ""

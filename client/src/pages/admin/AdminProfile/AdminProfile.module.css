@@ -1,14 +1,12 @@
 .page {
-  min-height: 100vh;
-  color: #ffffff;
-  background:
-    radial-gradient(circle at 10% 8%, rgba(34, 211, 238, 0.16), transparent 28%),
-    radial-gradient(circle at 90% 14%, rgba(74, 222, 128, 0.12), transparent 30%),
-    linear-gradient(180deg, #070b14 0%, #0d111c 52%, #101722 100%);
+  min-height: 100dvh;
+  padding-left: var(--admin-rail);
+  background: var(--admin-bg);
+  color: var(--admin-text);
 }
 
 .main {
-  width: min(1120px, calc(100% - 32px));
+  width: min(1440px, calc(100% - clamp(28px, 4vw, 64px)));
   margin: 0 auto;
   padding: 18px 0 48px;
   display: grid;
@@ -18,19 +16,13 @@
 .hero,
 .panel,
 .errorBox {
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.035)),
-    rgba(18, 24, 36, 0.74);
-  box-shadow:
-    0 22px 58px rgba(0, 0, 0, 0.32),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--admin-line);
+  background: var(--admin-panel);
+  box-shadow: var(--admin-shadow);
 }
 
 .hero {
-  border-radius: 30px;
+  border-radius: 16px;
   padding: 24px;
   display: grid;
   grid-template-columns: 1fr auto;
@@ -40,9 +32,9 @@
 
 .kicker {
   margin: 0 0 8px;
-  color: #9fffe7;
+  color: var(--admin-accent);
   font-size: 0.72rem;
-  font-weight: 950;
+  font-weight: 750;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -61,7 +53,7 @@
 .hero p {
   margin: 12px 0 0;
   max-width: 62ch;
-  color: rgba(255, 255, 255, 0.66);
+  color: var(--admin-muted);
   line-height: 1.55;
 }
 
@@ -69,21 +61,21 @@
 .primaryBtn,
 .errorBox button {
   min-height: 44px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid var(--admin-line);
   border-radius: 999px;
   padding: 0 16px;
-  color: #ffffff;
+  color: var(--admin-text);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
   font: inherit;
-  font-weight: 900;
+  font-weight: 750;
   cursor: pointer;
 }
 
 .refreshBtn {
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--admin-soft);
 }
 
 .primaryBtn {
@@ -100,9 +92,9 @@
 
 .errorBox {
   border-color: rgba(248, 113, 113, 0.22);
-  border-radius: 20px;
+  border-radius: 16px;
   padding: 16px;
-  color: #fecaca;
+  color: var(--admin-danger);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -111,7 +103,8 @@
 
 .errorBox button {
   border: 0;
-  background: #ef4444;
+  background: var(--color-error);
+  color: var(--color-on-error);
 }
 
 .grid {
@@ -122,7 +115,7 @@
 }
 
 .panel {
-  border-radius: 26px;
+  border-radius: 16px;
   padding: 18px;
   display: grid;
   gap: 16px;
@@ -140,7 +133,7 @@
 }
 
 .panelHead svg {
-  color: #9fffe7;
+  color: var(--admin-accent);
   font-size: 1.3rem;
 }
 
@@ -150,9 +143,9 @@
 }
 
 .field span {
-  color: rgba(255, 255, 255, 0.76);
+  color: var(--admin-muted);
   font-size: 0.78rem;
-  font-weight: 900;
+  font-weight: 750;
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -161,11 +154,11 @@
 .field input {
   width: 100%;
   min-height: 46px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid var(--admin-line);
   border-radius: 16px;
   padding: 0 14px;
-  background: rgba(0, 0, 0, 0.28);
-  color: #ffffff;
+  background: var(--admin-soft);
+  color: var(--admin-text);
   font: inherit;
   font-weight: 800;
   outline: none;
@@ -187,7 +180,7 @@
   }
 
   .hero {
-    border-radius: 22px;
+    border-radius: 16px;
     padding: 18px;
   }
 

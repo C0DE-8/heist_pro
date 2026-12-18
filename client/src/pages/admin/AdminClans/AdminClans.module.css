@@ -1,15 +1,12 @@
 .page {
-  min-height: 100vh;
-  color: #ffffff;
-  background:
-    radial-gradient(circle at 12% 8%, rgba(34, 211, 238, 0.16), transparent 28%),
-    radial-gradient(circle at 88% 12%, rgba(139, 92, 246, 0.16), transparent 30%),
-    radial-gradient(circle at 50% 80%, rgba(74, 222, 128, 0.08), transparent 34%),
-    linear-gradient(180deg, #070b14 0%, #0d111c 48%, #101722 100%);
+  min-height: 100dvh;
+  padding-left: var(--admin-rail);
+  background: var(--admin-bg);
+  color: var(--admin-text);
 }
 
 .main {
-  width: min(1180px, calc(100% - 32px));
+  width: min(1440px, calc(100% - clamp(28px, 4vw, 64px)));
   margin: 0 auto;
   padding: 18px 0 42px;
   display: grid;
@@ -22,15 +19,9 @@
 .error,
 .skeletonStat,
 .skeletonRow {
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.035)),
-    rgba(18, 24, 36, 0.72);
-  box-shadow:
-    0 22px 58px rgba(0, 0, 0, 0.32),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--admin-line);
+  background: var(--admin-panel);
+  box-shadow: var(--admin-shadow);
 }
 
 .grid {
@@ -42,7 +33,7 @@
 .stat,
 .skeletonStat {
   min-height: 138px;
-  border-radius: 24px;
+  border-radius: 16px;
   padding: 16px;
   display: grid;
   align-content: space-between;
@@ -51,20 +42,20 @@
 }
 
 .stat span {
-  color: rgba(255, 255, 255, 0.62);
+  color: var(--admin-muted);
   font-size: 0.78rem;
-  font-weight: 850;
+  font-weight: 750;
   text-transform: uppercase;
 }
 
 .stat strong {
-  color: #ffffff;
+  color: var(--admin-text);
   font-size: clamp(1.7rem, 4vw, 2.25rem);
   line-height: 1;
 }
 
 .panel {
-  border-radius: 24px;
+  border-radius: 16px;
   padding: 18px;
 }
 
@@ -92,9 +83,9 @@
 .form label {
   display: grid;
   gap: 7px;
-  color: rgba(255, 255, 255, 0.76);
+  color: var(--admin-muted);
   font-size: 0.84rem;
-  font-weight: 900;
+  font-weight: 750;
 }
 
 .form input,
@@ -103,11 +94,11 @@
 .table select {
   width: 100%;
   min-height: 42px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid var(--admin-line);
   border-radius: 14px;
   padding: 0 12px;
-  color: #ffffff;
-  background: rgba(255, 255, 255, 0.08);
+  color: var(--admin-text);
+  background: var(--admin-soft);
   font: inherit;
 }
 
@@ -134,7 +125,7 @@
 .secondaryBtn,
 .dangerBtn,
 .ghostBtn {
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid var(--admin-line);
   border-radius: 999px;
   min-height: 42px;
   padding: 0 14px;
@@ -143,29 +134,30 @@
   justify-content: center;
   gap: 8px;
   font: inherit;
-  font-weight: 900;
+  font-weight: 750;
   cursor: pointer;
-  color: #ffffff;
+  color: var(--admin-text);
 }
 
 .primaryBtn {
-  background: linear-gradient(135deg, #1a8f5c, #0f766e);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
   border-color: rgba(186, 255, 199, 0.28);
 }
 
 .secondaryBtn {
-  background: rgba(34, 211, 238, 0.12);
-  color: #d9fbff;
+  background: var(--color-accent-muted);
+  color: var(--admin-accent);
 }
 
 .dangerBtn {
   background: rgba(239, 68, 68, 0.13);
-  color: #fecaca;
+  color: var(--admin-danger);
   border-color: rgba(248, 113, 113, 0.25);
 }
 
 .ghostBtn {
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--admin-soft);
 }
 
 .primaryBtn:disabled,
@@ -187,14 +179,14 @@
 
 .table th,
 .table td {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid var(--admin-line);
   padding: 11px 9px;
   text-align: left;
   vertical-align: middle;
 }
 
 .table th {
-  color: rgba(255, 255, 255, 0.5);
+  color: var(--admin-muted);
   font-size: 0.74rem;
   text-transform: uppercase;
 }
@@ -205,7 +197,7 @@
 
 .nameCell span {
   display: block;
-  color: rgba(255, 255, 255, 0.62);
+  color: var(--admin-muted);
   font-size: 0.86rem;
   margin-top: 4px;
   line-height: 1.4;
@@ -221,26 +213,26 @@
   display: inline-flex;
   align-items: center;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.08);
-  color: rgba(255, 255, 255, 0.78);
+  background: var(--admin-soft);
+  color: var(--admin-muted);
   padding: 7px 10px;
   font-size: 0.76rem;
-  font-weight: 900;
+  font-weight: 750;
 }
 
 .notice,
 .error {
   border-radius: 18px;
   padding: 14px;
-  font-weight: 850;
+  font-weight: 750;
 }
 
 .notice {
-  color: #d8ffe1;
+  color: var(--admin-accent);
 }
 
 .error {
-  color: #fecaca;
+  color: var(--admin-danger);
   border-color: rgba(248, 113, 113, 0.22);
 }
 
@@ -259,7 +251,7 @@
 .skeletonPill {
   display: block;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.1);
+  background: var(--admin-soft);
 }
 
 .skeletonLine {

@@ -1,3 +1,4 @@
+import { Skeleton, SkeletonRows } from "../../../components/ui/Skeleton";
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import {
   FaBan,
@@ -164,22 +165,22 @@ export default function AdminGodEyes() {
           <div className={styles.statBox}>
             <FaUsers />
             <span>Total users</span>
-            <strong>{formatNum(totals?.total_users || pagination?.total || users.length)}</strong>
+            <strong>{loading ? <Skeleton width="2em" /> : formatNum(totals?.total_users || pagination?.total || users.length)}</strong>
           </div>
           <div className={styles.statBox}>
             <FaSignInAlt />
             <span>Logins shown</span>
-            <strong>{formatNum(shownTotals.logins)}</strong>
+            <strong>{loading ? <Skeleton width="2em" /> : formatNum(shownTotals.logins)}</strong>
           </div>
           <div className={styles.statBox}>
             <FaMousePointer />
             <span>Visits shown</span>
-            <strong>{formatNum(shownTotals.visits)}</strong>
+            <strong>{loading ? <Skeleton width="2em" /> : formatNum(shownTotals.visits)}</strong>
           </div>
           <div className={styles.statBox}>
             <FaShieldAlt />
             <span>Device risks</span>
-            <strong>{formatNum(shownTotals.risky)}</strong>
+            <strong>{loading ? <Skeleton width="2em" /> : formatNum(shownTotals.risky)}</strong>
           </div>
         </section>
 
@@ -226,14 +227,14 @@ export default function AdminGodEyes() {
             <div className={styles.panelHead}>
               <div>
                 <p className={styles.kicker}>Live Directory</p>
-                <h2>{loading ? "Loading users" : `${users.length} users shown`}</h2>
+                <h2>{loading ? <Skeleton /> : `${users.length} users shown`}</h2>
               </div>
               <FaEye />
             </div>
 
             <div className={styles.userList}>
               {loading ? (
-                <div className={styles.emptyState}>Loading activity...</div>
+                <SkeletonRows label="Loading activity" />
               ) : users.length ? (
                 users.map((user) => (
                   <button
@@ -288,7 +289,7 @@ export default function AdminGodEyes() {
             {!selected ? (
               <div className={styles.emptyState}>Open a user to see logins, visits, IPs, device links, and recent activity.</div>
             ) : detailLoading ? (
-              <div className={styles.emptyState}>Loading user breakdown...</div>
+              <SkeletonRows label="Loading user breakdown" />
             ) : (
               <>
                 <section className={styles.breakdownGrid}>

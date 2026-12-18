@@ -1,3 +1,4 @@
+import { Skeleton, SkeletonRows } from "../../components/ui/Skeleton";
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
@@ -351,29 +352,29 @@ export default function Referral() {
           <div>
             <FiLink />
             <span>Total links</span>
-            <strong>{loading ? "..." : formatNum(affiliateStats.total_links)}</strong>
+            <strong>{loading ? <Skeleton /> : formatNum(affiliateStats.total_links)}</strong>
           </div>
           <div>
             <FiTrendingUp />
             <span>Total clicks</span>
-            <strong>{loading ? "..." : formatNum(affiliateStats.total_clicks)}</strong>
+            <strong>{loading ? <Skeleton /> : formatNum(affiliateStats.total_clicks)}</strong>
           </div>
           <div>
             <FiUsers />
             <span>Users referred</span>
-            <strong>{loading ? "..." : formatNum(referredUsers.length)}</strong>
+            <strong>{loading ? <Skeleton /> : formatNum(referredUsers.length)}</strong>
           </div>
           {rewardSystemEnabled ? (
             <React.Fragment>
               <div>
                 <FiCheckCircle />
                 <span>Rewards earned</span>
-                <strong>{loading ? "..." : `${formatNum(taskStats.affiliate_rewards_earned)} CP`}</strong>
+                <strong>{loading ? <Skeleton /> : `${formatNum(taskStats.affiliate_rewards_earned)} CP`}</strong>
               </div>
               <div>
                 <FiTarget />
                 <span>Ready to claim</span>
-                <strong>{loading ? "..." : formatNum(claimableUsers.length)}</strong>
+                <strong>{loading ? <Skeleton /> : formatNum(claimableUsers.length)}</strong>
               </div>
             </React.Fragment>
           ) : null}
@@ -395,7 +396,7 @@ export default function Referral() {
 
         <section className={styles.referredPanel}>
           {loading ? (
-            <div className={styles.emptyState}>Loading referred users...</div>
+            <SkeletonRows label="Loading referred users" avatar />
           ) : referredUsers.length ? (
             rewardSystemEnabled ? (
               <div className={styles.referredScroller}>
@@ -539,7 +540,7 @@ export default function Referral() {
 
         <section className={styles.heistGrid}>
           {loading ? (
-            <div className={styles.emptyState}>Loading heists...</div>
+            <SkeletonRows label="Loading heists" />
           ) : activeHeists.length ? (
             activeHeists.map((heist) => {
               const link = linksByHeist[heist.id];
@@ -640,7 +641,7 @@ export default function Referral() {
 
         <section className={styles.progressPanel}>
           {loading ? (
-            <div className={styles.emptyState}>Loading task progress...</div>
+            <SkeletonRows label="Loading task progress" />
           ) : taskProgress.length ? (
             taskProgress.map((task) => {
               const pct = progressPercent(task.current_joins, task.required_joins);

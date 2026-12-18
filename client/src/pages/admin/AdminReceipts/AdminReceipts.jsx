@@ -10,7 +10,7 @@ import {
 } from "react-icons/fa";
 import AdminNavbar from "../../../components/admin/Navbar";
 import AdminPageHeader from "../../../components/admin/AdminPageHeader";
-import { ToastProvider, useToast } from "../../../components/ui/Toaster";
+import { useToast } from "../../../components/Toast/ToastContext";
 import { getFlutterwaveBanks, resolveFlutterwaveAccount } from "../../../lib/flutterwave";
 import successMarkImage from "../../../assets/banks/successmark.png";
 import styles from "./AdminReceipts.module.css";
@@ -79,7 +79,7 @@ function makeToken(prefix) {
   return `${prefix}${time}${random}`;
 }
 
-function AdminReceiptsPage() {
+export default function AdminReceipts() {
   const toast = useToast();
   const bankSelectRef = useRef(null);
   const [form, setForm] = useState(() => ({
@@ -517,13 +517,5 @@ function ReceiptRow({ label, value, pill }) {
         {value}
       </dd>
     </div>
-  );
-}
-
-export default function AdminReceipts() {
-  return (
-    <ToastProvider>
-      <AdminReceiptsPage />
-    </ToastProvider>
   );
 }

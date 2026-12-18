@@ -36,3 +36,10 @@
 - Admin: `/admin/heists`, `/admin/heists/question-bank`, and any destructive action dialog.
 - Mobile checks: open the user profile drawer, admin navigation menu, Cart, and Question Bank at a narrow viewport.
 - Theme checks: use the profile drawer's theme icon on user pages or the theme icon in admin navigation; reload to confirm the preference persists.
+
+## Heist Card Flow
+
+- [x] User cards at `/heist` keep their full image area reserved while the artwork blurs in, tilt up to 10 degrees toward a desktop pointer, and parallax the artwork and layered title/prize content.
+- [x] Use **Details** on a user heist card to expand from its list position; flip to the reverse for mission terms and player counts, then flip back or close. Join/Play/View remains available from both faces.
+- [x] Admin cards at `/admin/heists` use same-size loading skeletons, tilt and flip on selection, show operational stats on the reverse, and grow into the selected management panel.
+- [x] Reduced-motion preferences suppress card tilt and shorten card transition movement.

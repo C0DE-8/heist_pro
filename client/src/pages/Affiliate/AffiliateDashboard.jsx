@@ -1,3 +1,4 @@
+import { Skeleton } from "../../components/ui/Skeleton";
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
@@ -152,7 +153,7 @@ export default function AffiliateDashboard() {
 
           <div className={styles.balanceRow}>
             <h1 className={styles.balance}>
-              {loading ? "..." : hideWallet ? "••••••" : `${formatNum(copPoints)} CP`}
+              {loading ? <Skeleton /> : hideWallet ? "••••••" : `${formatNum(copPoints)} CP`}
             </h1>
             <button
               type="button"
@@ -175,7 +176,7 @@ export default function AffiliateDashboard() {
               <FiTrendingUp />
               <span>
                 {loading
-                  ? "Loading earnings..."
+                  ? <Skeleton />
                   : earningValue !== null
                     ? `${formatNum(estimatedEarning)} CP · ${formatMoney(earningValue, currency)}`
                     : `${formatNum(estimatedEarning)} CP estimated`}
@@ -238,7 +239,7 @@ export default function AffiliateDashboard() {
               <div className={styles.cardImageWrap}>{card.icon}</div>
               <div className={styles.cardText}>
                 <h3>{card.title}</h3>
-                <p>{loading ? "Loading..." : card.sub}</p>
+                <p>{loading ? <Skeleton /> : card.sub}</p>
               </div>
             </button>
           ))}

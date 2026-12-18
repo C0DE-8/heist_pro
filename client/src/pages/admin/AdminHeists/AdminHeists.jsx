@@ -1,5 +1,6 @@
+import { Skeleton, SkeletonRows } from "../../../components/ui/Skeleton";
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion as Motion } from "framer-motion";
 import { NavLink, useLocation } from "react-router-dom";
 import {
   FaArchive,
@@ -25,7 +26,7 @@ import AdminNavbar from "../../../components/admin/Navbar";
 import AdminDialog from "../../../components/admin/AdminDialog";
 import AdminPageHeader from "../../../components/admin/AdminPageHeader";
 import Modal from "../../../components/ui/Modal";
-import { ToastProvider, useToast } from "../../../components/ui/Toaster";
+import { useToast } from "../../../components/Toast/ToastContext";
 import {
   addAdminQuestionBankQuestions,
   assignAdminHeistQuestions,
@@ -303,12 +304,10 @@ function SchedulePicker({ label, value, onDateChange, onTimeChange }) {
   );
 }
 
-function AdminHeistsPage() {
+export default function AdminHeists() {
   const toast = useToast();
   const adminDialog = useAdminDialog();
   const location = useLocation();
-  const actionDragRef = useRef(null);
-  const actionIdleTimerRef = useRef(null);
   const draggedQuestionIndexRef = useRef(null);
 
   const [heists, setHeists] = useState([]);
@@ -362,13 +361,11 @@ function AdminHeistsPage() {
   const [activeWorkflow, setActiveWorkflow] = useState("details");
   const [collapsedSections, setCollapsedSections] = useState({
     automation: true,
-    selected: true,
-    marketing: true,
+    selected: false,
+    marketing: false,
   });
   const [heistSearch, setHeistSearch] = useState("");
   const [heistStatusFilter, setHeistStatusFilter] = useState("all");
-  const [mobileActionPosition, setMobileActionPosition] = useState(null);
-  const [mobileActionAwake, setMobileActionAwake] = useState(true);
   const pageMode = location.pathname.endsWith("/content-bank")
     ? "content"
     : location.pathname.endsWith("/question-bank")
@@ -626,6 +623,7 @@ function AdminHeistsPage() {
 
   useEffect(() => {
     setActiveWorkflow("details");
+    setCollapsedSections(prev => ({ ...prev, selected: false }));
   }, [selectedId]);
 
   useEffect(() => {
@@ -652,68 +650,6 @@ function AdminHeistsPage() {
     );
     if (!selectedIsCompleted) setSelectedId(completedHeists[0].id);
   }, [completedHeists, isArchivePage, selectedId]);
-
-  const wakeMobileActions = useCallback(() => {
-    setMobileActionAwake(true);
-    if (actionIdleTimerRef.current) window.clearTimeout(actionIdleTimerRef.current);
-    actionIdleTimerRef.current = window.setTimeout(() => {
-      setMobileActionAwake(false);
-    }, 2600);
-  }, []);
-
-  useEffect(() => {
-    wakeMobileActions();
-    return () => {
-      if (actionIdleTimerRef.current) window.clearTimeout(actionIdleTimerRef.current);
-    };
-  }, [wakeMobileActions]);
-
-  const startMobileActionDrag = useCallback(
-    (event) => {
-      if (event.button !== undefined && event.button !== 0) return;
-      const bar = event.currentTarget.parentElement;
-      if (!bar) return;
-
-      const rect = bar.getBoundingClientRect();
-      actionDragRef.current = {
-        offsetX: event.clientX - rect.left,
-        offsetY: event.clientY - rect.top,
-        width: rect.width,
-        height: rect.height,
-      };
-      setMobileActionPosition({ x: rect.left, y: rect.top });
-      wakeMobileActions();
-      event.currentTarget.setPointerCapture?.(event.pointerId);
-      event.preventDefault();
-    },
-    [wakeMobileActions]
-  );
-
-  const moveMobileActionBar = useCallback(
-    (event) => {
-      const drag = actionDragRef.current;
-      if (!drag) return;
-
-      const padding = 10;
-      const maxX = Math.max(padding, window.innerWidth - drag.width - padding);
-      const maxY = Math.max(padding, window.innerHeight - drag.height - padding);
-      const nextX = Math.min(Math.max(event.clientX - drag.offsetX, padding), maxX);
-      const nextY = Math.min(Math.max(event.clientY - drag.offsetY, padding), maxY);
-      setMobileActionPosition({ x: nextX, y: nextY });
-      wakeMobileActions();
-    },
-    [wakeMobileActions]
-  );
-
-  const stopMobileActionDrag = useCallback(
-    (event) => {
-      if (!actionDragRef.current) return;
-      actionDragRef.current = null;
-      event.currentTarget.releasePointerCapture?.(event.pointerId);
-      wakeMobileActions();
-    },
-    [wakeMobileActions]
-  );
 
   const updateCreateForm = (event) => {
     const { name, value } = event.target;
@@ -1746,12 +1682,49 @@ function AdminHeistsPage() {
     </article>
   );
 
+  const renderCardSkeletons = () => Array.from({ length: 3 }, (_, index) => (
+    <div key={index} className={styles.heistCard} aria-hidden="true">
+      <Skeleton width={75} height={28} />
+      <Skeleton width="80%" height={21} />
+      <Skeleton width="65%" height={14} />
+      <span className={styles.cardStats}>
+        {[70, 88, 60, 84].map(width => <Skeleton key={width} width={width} height={27} />)}
+      </span>
+    </div>
+  ));
+
+  const renderHeistCard = (heist) => {
+    const selected = Number(selectedId) === Number(heist.id);
+    return (
+      <button
+        type="button"
+        key={heist.id}
+        className={styles.heistCard}
+        aria-pressed={selected}
+        onClick={() => setSelectedId(selected && !isArchivePage ? null : heist.id)}
+      >
+        <span className={styles.status}>{heist.status}</span>
+        <strong>{heist.name}</strong>
+        <small>
+          {heist.reward_type === "product" ? heist.product_name || "Product" : `${formatNum(heist.prize_cop_points)} CP`} prize
+          {" · "}{formatNum(heist.total_questions)} questions
+        </small>
+        <span className={styles.cardStats}>
+          <em>{formatCapacity(heist)}</em>
+          <em>{formatNum(heist.total_submissions)} submitted</em>
+          <em>{formatNum(heist.total_demo_submissions)} demo</em>
+          <em>{formatTimerWindow(heist)}</em>
+        </span>
+      </button>
+    );
+  };
+
   return (
     <div className={styles.page}>
       <AdminNavbar />
       <main className={styles.main}>
         <AdminPageHeader
-          kicker="Admin Heists"
+          kicker="Heists"
           title={
             isContentPage
               ? "Name and description bank"
@@ -1761,7 +1734,7 @@ function AdminHeistsPage() {
                   ? "Promo codes"
                   : isArchivePage
                     ? "Completed heists"
-                    : "Heist control room"
+                    : "Manage heists"
           }
           description={
             isContentPage
@@ -1772,7 +1745,7 @@ function AdminHeistsPage() {
                   ? "Create CopUp Jr promo codes for heist-only entry credits."
                   : isArchivePage
                     ? "Review completed heists and past results."
-                    : "Create True/False heists, assign unused bank questions, start countdowns, finalize winners, and track affiliate tasks."
+                    : "Select a heist to manage players, assign questions or choose a winner."
           }
           onRefresh={loadHeists}
           refreshing={loading || busy}
@@ -1798,36 +1771,14 @@ function AdminHeistsPage() {
           ))}
         </nav>
 
-        <section className={styles.statsGrid}>
-          <button type="button" onClick={() => setHeistStatusFilter("all")}>
-            <span>Total</span>
-            <strong>{formatNum(totals.all)}</strong>
-          </button>
-          <button type="button" onClick={() => setHeistStatusFilter("pending")}>
-            <span>Pending</span>
-            <strong>{formatNum(totals.pending)}</strong>
-          </button>
-          <button type="button" onClick={() => setHeistStatusFilter("started")}>
-            <span>Started</span>
-            <strong>{formatNum(totals.started)}</strong>
-          </button>
-          <button type="button" onClick={() => setHeistStatusFilter("all")}>
-            <span>Completed</span>
-            <strong>{formatNum(totals.completed)}</strong>
-          </button>
-          <button type="button" onClick={() => setHeistStatusFilter("all")}>
-            <span>Unused bank</span>
-            <strong>{formatNum(unusedBankCount)}</strong>
-          </button>
-          <button type="button" onClick={() => setHeistStatusFilter("all")}>
-            <span>Content bank</span>
-            <strong>{formatNum(activeContentCount)}</strong>
-          </button>
-          <button type="button" onClick={() => setHeistStatusFilter("all")}>
-            <span>Promo codes</span>
-            <strong>{formatNum(activePromoCount)}</strong>
-          </button>
-        </section>
+        {isMainPage && (
+          <section className={styles.statsGrid} aria-label="Heist totals">
+            <div><span>Total</span><strong>{loading ? <Skeleton width="1.6em" /> : formatNum(totals.all)}</strong></div>
+            <div><span>Pending</span><strong>{loading ? <Skeleton width="1.6em" /> : formatNum(totals.pending)}</strong></div>
+            <div><span>Started</span><strong>{loading ? <Skeleton width="1.6em" /> : formatNum(totals.started)}</strong></div>
+            <div><span>Completed</span><strong>{loading ? <Skeleton width="1.6em" /> : formatNum(totals.completed)}</strong></div>
+          </section>
+        )}
 
         {isContentPage ? (
           <section className={styles.detailPanel}>
@@ -1904,10 +1855,10 @@ function AdminHeistsPage() {
 
             <AnimatePresence initial={false}>
               {selectedBankQuestionIds.length ? (
-                <motion.div className={styles.selectionBar} initial={{ opacity: 0, y: -8, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -8, scale: 0.98 }} layout>
+                <Motion.div className={styles.selectionBar} initial={{ opacity: 0, y: -8, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -8, scale: 0.98 }} layout>
                   <strong>{formatNum(selectedBankQuestionIds.length)} selected</strong>
                   <button type="button" onClick={deleteSelectedBankQuestions} disabled={busy}><FaTrash /> Delete selected</button>
-                </motion.div>
+                </Motion.div>
               ) : null}
             </AnimatePresence>
 
@@ -1920,7 +1871,7 @@ function AdminHeistsPage() {
             <div className={styles.rowsWide}>
               {questionBank.length ? (
                 questionBank.map((question) => (
-                  <motion.div layout className={`${styles.dataRow} ${styles.bankQuestionRow} ${selectedBankQuestionIds.includes(question.id) ? styles.dataRowSelected : ""}`} key={question.id} onTouchStart={(event) => { event.currentTarget.dataset.swipeStart = String(event.touches[0]?.clientX ?? ""); }} onTouchEnd={(event) => { const startX = Number(event.currentTarget.dataset.swipeStart); const endX = event.changedTouches[0]?.clientX; if (Number.isFinite(startX) && endX !== undefined && startX - endX > 70 && question.usage_status === "unused") toggleBankQuestion(question.id); delete event.currentTarget.dataset.swipeStart; }}>
+                  <Motion.div layout className={`${styles.dataRow} ${styles.bankQuestionRow} ${selectedBankQuestionIds.includes(question.id) ? styles.dataRowSelected : ""}`} key={question.id} onTouchStart={(event) => { event.currentTarget.dataset.swipeStart = String(event.touches[0]?.clientX ?? ""); }} onTouchEnd={(event) => { const startX = Number(event.currentTarget.dataset.swipeStart); const endX = event.changedTouches[0]?.clientX; if (Number.isFinite(startX) && endX !== undefined && startX - endX > 70 && question.usage_status === "unused") toggleBankQuestion(question.id); delete event.currentTarget.dataset.swipeStart; }}>
                     {question.usage_status === "unused" ? <input className={styles.bankQuestionCheck} type="checkbox" checked={selectedBankQuestionIds.includes(question.id)} onChange={() => toggleBankQuestion(question.id)} aria-label={`Select question ${question.question_text}`} /> : <span className={styles.bankQuestionCheckSpacer} />}
                     <span>
                       <strong>{question.question_text}</strong>
@@ -1938,7 +1889,7 @@ function AdminHeistsPage() {
                         </button>
                       ) : null}
                     </div>
-                  </motion.div>
+                  </Motion.div>
                 ))
               ) : (
                 <div className={styles.emptyState}>No bank questions yet.</div>
@@ -2059,7 +2010,8 @@ function AdminHeistsPage() {
                 <input
                   value={heistSearch}
                   onChange={(event) => setHeistSearch(event.target.value)}
-                  placeholder="Search heists, winners, status"
+                  aria-label="Search active heists"
+                  placeholder="Search by name or status"
                 />
               </label>
               <div className={styles.filterChips} aria-label="Filter heists by status">
@@ -2070,6 +2022,7 @@ function AdminHeistsPage() {
                     className={
                       heistStatusFilter === filter.value ? styles.filterChipActive : styles.filterChip
                     }
+                    aria-pressed={heistStatusFilter === filter.value}
                     onClick={() => setHeistStatusFilter(filter.value)}
                   >
                     {filter.label}
@@ -2080,28 +2033,9 @@ function AdminHeistsPage() {
 
             <div className={styles.heistGrid}>
               {loading ? (
-                <div className={styles.emptyState}>Loading heists...</div>
+                renderCardSkeletons()
               ) : filteredActiveHeists.length ? (
-                pagedActiveHeists.map((heist) => (
-                  <button
-                    type="button"
-                    key={heist.id}
-                    className={`${styles.heistCard} ${Number(selectedId) === Number(heist.id) ? styles.selectedCard : ""}`}
-                    onClick={() => setSelectedId(heist.id)}
-                  >
-                    <span className={styles.status}>{heist.status}</span>
-                    <strong>{heist.name}</strong>
-                    <small>
-                      {heist.reward_type === "product" ? `${heist.product_name || "Product"} prize` : `${formatNum(heist.prize_cop_points)} CP prize`} · {formatNum(heist.total_questions)} assigned questions
-                    </small>
-                    <span className={styles.cardStats}>
-                      <em>{formatCapacity(heist)}</em>
-                      <em>users {formatNum(heist.total_submissions)}</em>
-                      <em>demo {formatNum(heist.total_demo_submissions)}</em>
-                      <em>{formatTimerWindow(heist)}</em>
-                    </span>
-                  </button>
-                ))
+                pagedActiveHeists.map(renderHeistCard)
               ) : (
                 <div className={styles.emptyState}>No active heists match this view.</div>
               )}
@@ -2119,7 +2053,7 @@ function AdminHeistsPage() {
 	          <div className={styles.panelHead}>
 	            <div>
 	              <p className={styles.kicker}>Automation</p>
-	              <h2>Auto make heist</h2>
+	              <h2>Automatic heist creation</h2>
 	            </div>
 	            <div className={styles.inlineActions}>
 	              <label className={styles.switchField}>
@@ -2192,6 +2126,7 @@ function AdminHeistsPage() {
                 type="button"
                 key={item.id}
                 className={activeWorkflow === item.id ? styles.flowActive : styles.flowItem}
+                aria-pressed={activeWorkflow === item.id}
                 onClick={() => setActiveWorkflow(item.id)}
               >
                 {item.icon}
@@ -2207,6 +2142,7 @@ function AdminHeistsPage() {
         {activeDetailHeist ? (
           <section className={styles.detailGrid}>
             <article
+              key={`selected-heist-${activeDetailHeist.id}`}
               className={`${styles.detailPanel} ${
                 activeWorkflow !== "details" ? styles.flowHidden : ""
               }`}
@@ -2302,7 +2238,7 @@ function AdminHeistsPage() {
 	                  </div>
 	                </>
 	              ) : null}
-	            </article>
+              </article>
 
             <article
               className={`${styles.detailPanel} ${
@@ -2320,7 +2256,7 @@ function AdminHeistsPage() {
 
               <div className={styles.rows}>
                 {detailLoading ? (
-                  <div className={styles.emptyState}>Loading participants...</div>
+                  <SkeletonRows label="Loading participants" avatar className={styles.dataRow} />
                 ) : participants.length ? (
                   participants.map((participant) => (
                     <div className={styles.dataRow} key={participant.id}>
@@ -2348,7 +2284,7 @@ function AdminHeistsPage() {
                       </span>
                       <div className={styles.rowActions}>
                         <em>{participant.status}</em>
-                        {participant.submission_status ? <em>{participant.submission_status}</em> : null}
+                        {participant.submission_status && participant.submission_status !== participant.status ? <em>{participant.submission_status}</em> : null}
                       </div>
                     </div>
                   ))
@@ -2356,7 +2292,7 @@ function AdminHeistsPage() {
                   <div className={styles.emptyState}>No joined users yet.</div>
                 )}
               </div>
-            </article>
+              </article>
 
             {renderDemoPlayersPanel({
               id: "heist-demo",
@@ -2387,7 +2323,7 @@ function AdminHeistsPage() {
 
               <div className={styles.rows}>
                 {detailLoading ? (
-                  <div className={styles.emptyState}>Loading questions...</div>
+                  <SkeletonRows label="Loading questions" className={styles.dataRow} />
                 ) : questions.length ? (
                   questions.map((question) => (
                     <div className={styles.dataRow} key={question.id}>
@@ -2487,86 +2423,6 @@ function AdminHeistsPage() {
             </article>
           </section>
         ) : null}
-
-	        {activeDetailHeist ? (
-            <motion.section
-	            className={`${styles.mobileActionBar} ${
-	              mobileActionAwake ? "" : styles.mobileActionBarIdle
-	            }`}
-              initial={{ opacity: 0, y: 12, scale: 0.96 }}
-              animate={{ opacity: mobileActionAwake ? 1 : 0.42, y: 0, scale: mobileActionAwake ? 1 : 0.985 }}
-              transition={{ type: "spring", stiffness: 360, damping: 28 }}
-	            style={
-	              mobileActionPosition
-	                ? {
-	                    left: `${mobileActionPosition.x}px`,
-	                    top: `${mobileActionPosition.y}px`,
-	                    right: "auto",
-	                    bottom: "auto",
-	                  }
-	                : undefined
-	            }
-	            onPointerEnter={wakeMobileActions}
-	            onFocusCapture={wakeMobileActions}
-	            aria-label="Mobile heist actions"
-	          >
-	            <button
-	              type="button"
-	              className={styles.dragActionBtn}
-	              onPointerDown={startMobileActionDrag}
-	              onPointerMove={moveMobileActionBar}
-	              onPointerUp={stopMobileActionDrag}
-	              onPointerCancel={stopMobileActionDrag}
-	              aria-label="Move quick tools"
-	            >
-	              <FaGripVertical />
-	            </button>
-	            <button
-	              type="button"
-	              onClick={() => {
-	                wakeMobileActions();
-	                setCreateModalOpen(true);
-	              }}
-	              disabled={busy}
-	            >
-	              <FaPlus />
-	              <span>New</span>
-	            </button>
-	            <button
-	              type="button"
-	              onClick={() => {
-	                wakeMobileActions();
-	                openEditModal();
-	              }}
-	              disabled={busy}
-	            >
-	              <FaEdit />
-	              <span>Edit</span>
-	            </button>
-	            <button
-	              type="button"
-	              onClick={() => {
-	                wakeMobileActions();
-	                setActiveWorkflow("details");
-	              }}
-	              disabled={busy}
-	            >
-	              <FaTags />
-	              <span>Status</span>
-	            </button>
-	            <button
-	              type="button"
-	              onClick={() => {
-	                wakeMobileActions();
-	                requestFinalizeHeist();
-	              }}
-	              disabled={busy}
-	            >
-	              <FaTrophy />
-	              <span>Finalize</span>
-	            </button>
-            </motion.section>
-        ) : null}
           </>
         ) : null}
 
@@ -2595,28 +2451,9 @@ function AdminHeistsPage() {
 
                 <div className={styles.heistGrid}>
                   {loading ? (
-                    <div className={styles.emptyState}>Loading completed heists...</div>
+                    renderCardSkeletons()
                   ) : filteredCompletedHeists.length ? (
-                    pagedCompletedHeists.map((heist) => (
-                      <button
-                        type="button"
-                        key={heist.id}
-                        className={`${styles.heistCard} ${Number(selectedId) === Number(heist.id) ? styles.selectedCard : ""}`}
-                        onClick={() => setSelectedId(heist.id)}
-                      >
-                        <span className={styles.status}>{heist.status}</span>
-                        <strong>{heist.name}</strong>
-                        <small>
-                          {heist.reward_type === "product" ? `${heist.product_name || "Product"} prize` : `${formatNum(heist.prize_cop_points)} CP prize`} · {formatNum(heist.total_questions)} assigned questions
-                        </small>
-                        <span className={styles.cardStats}>
-                          <em>{formatCapacity(heist)}</em>
-                          <em>users {formatNum(heist.total_submissions)}</em>
-                          <em>demo {formatNum(heist.total_demo_submissions)}</em>
-                          <em>{formatTimerWindow(heist)}</em>
-                        </span>
-                      </button>
-                    ))
+                    pagedCompletedHeists.map(renderHeistCard)
                   ) : (
                     <div className={styles.emptyState}>No completed heists match this search.</div>
                   )}
@@ -3127,7 +2964,7 @@ function AdminHeistsPage() {
               </div>
             </div>
             {questionRows.map((row, index) => (
-              <motion.div layout transition={{ type: "spring", stiffness: 360, damping: 30 }} className={styles.questionRow} key={row.clientKey} onDragOver={(event) => event.preventDefault()} onDrop={() => reorderQuestionRows(index)}>
+              <Motion.div layout transition={{ type: "spring", stiffness: 360, damping: 30 }} className={styles.questionRow} key={row.clientKey} onDragOver={(event) => event.preventDefault()} onDrop={() => reorderQuestionRows(index)}>
                 <button
                   type="button"
                   className={styles.questionDragHandle}
@@ -3164,7 +3001,7 @@ function AdminHeistsPage() {
                 <button type="button" onClick={() => removeQuestionRow(index)} disabled={questionRows.length <= 1 || busy}>
                   <FaTrash />
                 </button>
-              </motion.div>
+              </Motion.div>
             ))}
           </form>
         </Modal>
@@ -3219,13 +3056,5 @@ function AdminHeistsPage() {
         <AdminDialog {...adminDialog.dialogProps} />
       </main>
     </div>
-  );
-}
-
-export default function AdminHeists() {
-  return (
-    <ToastProvider>
-      <AdminHeistsPage />
-    </ToastProvider>
   );
 }

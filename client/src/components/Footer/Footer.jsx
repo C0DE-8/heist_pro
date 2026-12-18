@@ -35,7 +35,7 @@ export default function Footer() {
           <img src={coinImg} alt="CopUpCoin" className={styles.logo} />
           <div>
             <div className={styles.title}>CopUpBid</div>
-            <div className={styles.sub}>Where Deals Meet Dreams</div>
+            <div className={styles.sub}>Heists, rewards and CopUpCoin</div>
           </div>
         </div>
 
@@ -62,7 +62,7 @@ export default function Footer() {
         </div>
       </div>
 
-      <div className={styles.copy}>© CopUpBid • Shop powered by CopUpCoin</div>
+      <div className={styles.copy}>© CopUpBid</div>
     </footer>
   );
 }
